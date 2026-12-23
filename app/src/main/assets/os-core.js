@@ -1,11 +1,13 @@
 /* =========================================================
-   SmartPC - Authentic Windows 7 Aero (Win7 Simu OS Core)
+   SmartPC - Authentic Win7 Simu OS Core
+   (BIOS, 4-Orb Boot, Logon, Aero Glass, Live Flyouts,
+    Direct Long-Press / 1-Click Mouse, VFS & Window Manager)
    ========================================================= */
 (function () {
   "use strict";
 
   const STORAGE_KEYS = {
-    SETTINGS: "smartpc_settings_w7_v3",
+    SETTINGS: "smartpc_settings_w7simu_v4",
     FS: "smartpc_fs_v1"
   };
 
@@ -13,24 +15,32 @@
   const AERO_COLORS = ["sky", "twilight", "sea", "leaf", "ruby", "graphite", "frost"];
 
   const DEFAULT_SETTINGS = {
-    username: "SmartPC User",
+    username: "Guest",
     pin: "",
     wallpaper: "wp-win7",
     customWallpaper: "",
     aero: "sky",
     winstyle: "aero",
-    showGadgets: true
+    showGadgets: false,
+    iconSize: "medium",
+    showDesktopIcons: true,
+    brightness: 100,
+    powerPlan: "balanced",
+    volume: 80,
+    muted: false
   };
 
   const SYSTEM_FOLDERS = [
     { id: "computer", name: "Computer", iconKey: "files" },
     { id: "desktop", name: "Desktop", iconKey: "folder" },
     { id: "documents", name: "Documents", iconKey: "folder" },
-    { id: "downloads", name: "Downloads", iconKey: "folder" },
     { id: "pictures", name: "Pictures", iconKey: "file_img" },
+    { id: "music", name: "Music", iconKey: "media" },
+    { id: "downloads", name: "Downloads", iconKey: "folder" },
     { id: "recycle", name: "Recycle Bin", iconKey: "recycle" }
   ];
 
+  const DESKTOP_MAIN_ORDER = ["recycle", "files", "excel", "tally", "typing"];
   const TASKBAR_PINNED = ["files", "excel", "tally", "typing", "media"];
   const START_PINNED_ORDER = [
     "excel",
@@ -65,7 +75,7 @@
 
     recycle:
       '<svg viewBox="0 0 36 36" aria-hidden="true">' +
-      '<path d="M9,9 L27,9 L24.5,31 L11.5,31 Z" fill="#e0f2fe" fill-opacity="0.85" stroke="#64748b" stroke-width="1.4"/>' +
+      '<path d="M9,9 L27,9 L24.5,31 L11.5,31 Z" fill="#e0f2fe" fill-opacity="0.86" stroke="#64748b" stroke-width="1.4"/>' +
       '<ellipse cx="18" cy="9" rx="9.5" ry="2.5" fill="#bae6fd" stroke="#475569" stroke-width="1.1"/>' +
       '<line x1="14" y1="12.5" x2="14.7" y2="28.5" stroke="#64748b" stroke-width="1.2"/>' +
       '<line x1="18" y1="12.5" x2="18" y2="28.5" stroke="#64748b" stroke-width="1.2"/>' +
@@ -136,7 +146,7 @@
       '<svg viewBox="0 0 36 36" aria-hidden="true">' +
       '<rect x="4" y="6" width="28" height="24" rx="2" fill="#111111" stroke="#94a3b8" stroke-width="1.4"/>' +
       '<rect x="4" y="6" width="28" height="5" fill="#3b82f6"/>' +
-      '<text x="8" y="22" fill="#f8fafc" font-family="Consolas,monospace" font-size="10" font-weight="700">C:\_</text>' +
+      '<text x="8" y="22" fill="#f8fafc" font-family="Consolas,monospace" font-size="10" font-weight="700">C:\\_</text>' +
       "</svg>",
 
     sticky:
@@ -222,7 +232,7 @@
     const d = new Date();
     const dd = String(d.getDate()).padStart(2, "0");
     const mm = String(d.getMonth() + 1).padStart(2, "0");
-    return dd + "-" + mm + "-" + d.getFullYear();
+    return dd + "/" + mm + "/" + d.getFullYear();
   }
 
   function uid(prefix) {
@@ -334,7 +344,7 @@
     container.appendChild(el);
     setTimeout(function () {
       el.remove();
-    }, duration || 2500);
+    }, duration || 2400);
   }
 
   function showModal(opts) {
@@ -618,11 +628,33 @@
     }
   }
 
-  /* ================= SETTINGS, AERO & GADGETS ================= */
+  /* ================= SETTINGS, BRIGHTNESS, VOLUME & GADGETS ================= */
+  function applyMediaVolume() {
+    const effective = state.settings.muted ? 0 : Math.max(0, Math.min(1, (Number(state.settings.volume) || 0) / 100));
+    document.querySelectorAll("audio, video").forEach(function (el) {
+      try {
+        el.volume = effective;
+        el.muted = !!state.settings.muted;
+      } catch (e) {}
+    });
+  }
+
+  function updateContextDots() {
+    const size = state.settings.iconSize || "medium";
+    const show = state.settings.showDesktopIcons !== false;
+    ["large", "medium", "small"].forEach(function (sz) {
+      const el = document.querySelector('[data-dot="' + sz + '"]');
+      if (el) el.innerHTML = size === sz ? "&#x2022;" : "";
+    });
+    const showEl = document.querySelector('[data-dot="show"]');
+    if (showEl) showEl.innerHTML = show ? "&#x2713;" : "";
+  }
+
   function applySettings() {
     document.body.setAttribute("data-wallpaper", state.settings.wallpaper || "wp-win7");
     document.body.setAttribute("data-aero", state.settings.aero || "sky");
     document.body.setAttribute("data-winstyle", state.settings.winstyle || "aero");
+    document.body.setAttribute("data-iconsize", state.settings.iconSize || "medium");
 
     const desktop = document.getElementById("desktop");
     if (desktop) {
@@ -633,16 +665,49 @@
       }
     }
 
-    const gadgets = document.getElementById("desktop-gadgets");
-    if (gadgets) {
-      gadgets.classList.toggle("hidden", state.settings.showGadgets === false);
+    const iconsGrid = document.getElementById("desktop-icons");
+    if (iconsGrid) {
+      iconsGrid.classList.toggle("hidden", state.settings.showDesktopIcons === false);
     }
 
-    const uname = state.settings.username || "SmartPC User";
-    const sUser = document.getElementById("start-username");
+    const gadgets = document.getElementById("desktop-gadgets");
+    if (gadgets) {
+      gadgets.classList.toggle("hidden", !state.settings.showGadgets);
+    }
+
+    // Live Brightness Overlay
+    const bright = Math.max(35, Math.min(100, Number(state.settings.brightness) || 100));
+    const dimOverlay = document.getElementById("brightness-overlay");
+    if (dimOverlay) {
+      const dimOpacity = ((100 - bright) / 65) * 0.62;
+      dimOverlay.style.opacity = String(Math.max(0, Math.min(0.65, dimOpacity)));
+    }
+    const bSlider = document.getElementById("brightness-slider");
+    const bVal = document.getElementById("bright-val");
+    if (bSlider) bSlider.value = String(bright);
+    if (bVal) bVal.textContent = bright + "%";
+
+    // Power Plan Radio
+    document.querySelectorAll('input[name="powerplan"]').forEach(function (r) {
+      r.checked = r.value === (state.settings.powerPlan || "balanced");
+    });
+
+    // Volume Mixer UI
+    const vol = Math.max(0, Math.min(100, Number(state.settings.volume != null ? state.settings.volume : 80)));
+    const vSlider = document.getElementById("volume-slider");
+    const vVal = document.getElementById("vol-val");
+    const vMute = document.getElementById("btn-vol-mute");
+    if (vSlider) vSlider.value = String(vol);
+    if (vVal) vVal.textContent = state.settings.muted ? "Mute" : String(vol);
+    if (vMute) vMute.classList.toggle("muted", !!state.settings.muted);
+    applyMediaVolume();
+
+    // Username
+    const uname = state.settings.username || "Guest";
     const lUser = document.getElementById("lock-username");
-    if (sUser) sUser.textContent = uname;
     if (lUser) lUser.textContent = uname;
+
+    updateContextDots();
   }
 
   function updateSettings(partial) {
@@ -659,14 +724,26 @@
   }
 
   function toggleGadgets(forceState) {
-    const next = typeof forceState === "boolean" ? forceState : state.settings.showGadgets === false;
+    const next = typeof forceState === "boolean" ? forceState : !state.settings.showGadgets;
     updateSettings({ showGadgets: next });
-    toast(next ? "Desktop Gadgets shown" : "Desktop Gadgets hidden");
+    toast(next ? "Desktop Gadgets enabled" : "Desktop Gadgets hidden");
   }
 
-  /* ================= POPUPS & MENUS ================= */
+  /* ================= POPUPS & TRAY FLYOUTS ================= */
+  const ALL_POPUPS = [
+    "start-menu",
+    "ac-popup",
+    "battery-popup",
+    "volume-popup",
+    "calendar-popup",
+    "context-menu",
+    "power-flyout",
+    "ctx-sub-view",
+    "ctx-sub-new"
+  ];
+
   function closeAllPopups() {
-    ["start-menu", "quick-panel", "calendar-popup", "context-menu", "power-flyout"].forEach(function (id) {
+    ALL_POPUPS.forEach(function (id) {
       const el = document.getElementById(id);
       if (el) el.classList.add("hidden");
     });
@@ -690,13 +767,13 @@
         renderStartMenu("");
       } else if (id === "calendar-popup") {
         renderCalendar();
-      } else if (id === "quick-panel") {
+      } else if (id === "battery-popup") {
         updateBattery();
       }
     }
   }
 
-  /* ================= APP REGISTRY & DESKTOP ICONS ================= */
+  /* ================= APP REGISTRY & CLEAN DESKTOP ICONS ================= */
   function registerApp(appDef) {
     if (!appDef || !appDef.id) return;
     state.apps[appDef.id] = appDef;
@@ -710,9 +787,10 @@
     if (!grid) return;
     grid.innerHTML = "";
 
-    state.appOrder.forEach(function (appId) {
+    // Keep desktop clean like Win7 Simu: Recycle Bin, Computer + Office Suite (Excel, Tally, Typing)
+    DESKTOP_MAIN_ORDER.forEach(function (appId) {
       const app = state.apps[appId];
-      if (!app || app.hideOnDesktop) return;
+      if (!app) return;
       const item = document.createElement("div");
       item.className = "desktop-icon";
       item.innerHTML =
@@ -726,6 +804,7 @@
       grid.appendChild(item);
     });
 
+    // User files/folders created on Desktop
     const desktopNodes = fsAPI.list("desktop");
     desktopNodes.forEach(function (node) {
       const item = document.createElement("div");
@@ -815,7 +894,6 @@
 
     if (allBtn) allBtn.classList.remove("hidden");
 
-    // Populate Pinned Programs (Default Win7 Left Pane)
     START_PINNED_ORDER.forEach(function (id) {
       const app = state.apps[id];
       if (!app) return;
@@ -827,7 +905,6 @@
       );
     });
 
-    // Populate All Programs (Alphabetical)
     const sortedApps = state.appOrder
       .map(function (id) { return state.apps[id]; })
       .filter(Boolean)
@@ -880,7 +957,7 @@
 
     const layer = document.getElementById("windows-layer");
     const layerW = layer.clientWidth || window.innerWidth;
-    const layerH = layer.clientHeight || (window.innerHeight - 42);
+    const layerH = layer.clientHeight || (window.innerHeight - 40);
 
     const winId = uid("win");
     const offset = (state.windowOrder.length % 5) * 18;
@@ -961,7 +1038,7 @@
     setupDrag(titlebar, el, winObj);
     setupResize(el.querySelector(".win-resize-handle"), el, winObj);
 
-    if (app.defaultMaximized || layerH < 330) {
+    if (app.defaultMaximized || layerH < 325) {
       winObj.maximized = true;
       el.classList.add("maximized");
     }
@@ -974,6 +1051,7 @@
       if (api && typeof api.onClose === "function") winObj.onClose = api.onClose;
       if (api && typeof api.onKeyDown === "function") winObj.onKeyDown = api.onKeyDown;
       if (api && typeof api.onRelaunch === "function") winObj.onRelaunch = api.onRelaunch;
+      applyMediaVolume();
     } catch (err) {
       winObj.bodyEl.innerHTML =
         '<div style="padding:16px;color:#c62828;">App load error: ' + escapeHtml(err.message) + "</div>";
@@ -1001,7 +1079,7 @@
       if (!dragging) return;
       const layer = document.getElementById("windows-layer");
       const maxL = (layer.clientWidth || window.innerWidth) - 80;
-      const maxT = (layer.clientHeight || window.innerHeight - 42) - 34;
+      const maxT = (layer.clientHeight || window.innerHeight - 40) - 34;
       const nl = Math.max(-winEl.offsetWidth + 80, Math.min(maxL, origL + (e.clientX - startX)));
       const nt = Math.max(0, Math.min(maxT, origT + (e.clientY - startY)));
       winEl.style.left = nl + "px";
@@ -1195,10 +1273,9 @@
     const secs = now.getSeconds();
     const minsStr = String(mins).padStart(2, "0");
     const secsStr = String(secs).padStart(2, "0");
-    const ampm = hours >= 12 ? "PM" : "AM";
-    const h12 = hours % 12 || 12;
+    const h24 = String(hours).padStart(2, "0");
 
-    const timeShort = h12 + ":" + minsStr + " " + ampm;
+    const timeTray = h24 + ":" + minsStr;
     const dateShort = todayStr();
     const dateLong = now.toLocaleDateString("en-IN", {
       weekday: "long",
@@ -1214,21 +1291,16 @@
 
     const elTrayClock = document.getElementById("tray-clock");
     const elTrayDate = document.getElementById("tray-date");
-    const elLockTime = document.getElementById("lock-time");
-    const elLockDate = document.getElementById("lock-date");
     const elCalClock = document.getElementById("cal-clock-big");
     const elCalDate = document.getElementById("cal-date-big");
     const elGDate = document.getElementById("gadget-date");
 
-    if (elTrayClock) elTrayClock.textContent = timeShort;
+    if (elTrayClock) elTrayClock.textContent = timeTray;
     if (elTrayDate) elTrayDate.textContent = dateShort;
-    if (elLockTime) elLockTime.textContent = timeShort;
-    if (elLockDate) elLockDate.textContent = dateGadget;
-    if (elCalClock) elCalClock.textContent = h12 + ":" + minsStr + ":" + secsStr + " " + ampm;
+    if (elCalClock) elCalClock.textContent = h24 + ":" + minsStr + ":" + secsStr;
     if (elCalDate) elCalDate.textContent = dateLong;
     if (elGDate) elGDate.textContent = dateGadget;
 
-    // Live Analog Clock Gadget hands
     const hrDeg = (hours % 12) * 30 + mins * 0.5;
     const minDeg = mins * 6 + secs * 0.1;
     const secDeg = secs * 6;
@@ -1247,15 +1319,29 @@
         pct = window.AndroidBridge.getBatteryLevel();
       } catch (e) {}
     }
-    const label = pct + "%";
-    const tb = document.getElementById("tray-battery");
-    const qb = document.getElementById("qp-battery");
+    pct = Math.max(1, Math.min(100, Number(pct) || 100));
+
+    const popPct = document.getElementById("batt-pop-pct");
+    const popFill = document.getElementById("batt-pop-fill");
+    const trayBar = document.getElementById("tray-batt-bar");
     const gb = document.getElementById("gadget-batt");
     const gfill = document.getElementById("gadget-batt-fill");
-    if (tb) tb.textContent = label;
-    if (qb) qb.textContent = label;
-    if (gb) gb.textContent = label;
-    if (gfill) gfill.style.width = Math.max(5, Math.min(100, pct)) + "%";
+
+    if (popPct) popPct.textContent = pct + "% remaining";
+    if (popFill) {
+      const h = Math.round((pct / 100) * 17);
+      popFill.setAttribute("y", String(24 - h));
+      popFill.setAttribute("height", String(h));
+      popFill.setAttribute("fill", pct <= 20 ? "#ef4444" : "#22c55e");
+    }
+    if (trayBar) {
+      const th = Math.max(2, Math.round((pct / 100) * 10));
+      trayBar.setAttribute("y", String(16 - th));
+      trayBar.setAttribute("height", String(th));
+      trayBar.setAttribute("fill", pct <= 20 ? "#fca5a5" : "#86efac");
+    }
+    if (gb) gb.textContent = pct + "%";
+    if (gfill) gfill.style.width = pct + "%";
   }
 
   function renderCalendar() {
@@ -1323,11 +1409,7 @@
 
   function restartPC() {
     closeAllPopups();
-    const boot = document.getElementById("boot-screen");
-    boot.classList.remove("hidden", "fade-out");
-    setTimeout(function () {
-      location.reload();
-    }, 650);
+    location.reload();
   }
 
   function shutDownPC() {
@@ -1347,46 +1429,65 @@
     });
   }
 
-  /* ================= DESKTOP CONTEXT MENU ================= */
+  /* ================= DESKTOP CONTEXT MENU (NO RING, 1-CLICK MOUSE) ================= */
   function openContextMenu(x, y) {
     closeAllPopups();
     const menu = document.getElementById("context-menu");
     if (!menu) return;
+    updateContextDots();
     menu.classList.remove("hidden");
-    const mw = menu.offsetWidth || 196;
-    const mh = menu.offsetHeight || 225;
+
+    const mw = menu.offsetWidth || 192;
+    const mh = menu.offsetHeight || 220;
     const left = Math.min(window.innerWidth - mw - 6, Math.max(6, x));
-    const top = Math.min(window.innerHeight - 42 - mh - 6, Math.max(6, y));
+    const top = Math.min(window.innerHeight - 40 - mh - 6, Math.max(6, y));
     menu.style.left = left + "px";
     menu.style.top = top + "px";
+
+    // Flip submenus to the left if near right edge
+    const openLeft = left + mw + 172 > window.innerWidth;
+    ["ctx-sub-view", "ctx-sub-new"].forEach(function (sid) {
+      const sub = document.getElementById(sid);
+      if (sub) {
+        sub.classList.add("hidden");
+        sub.classList.toggle("open-left", openLeft);
+      }
+    });
   }
 
   function bindGlobalEvents() {
     const desktop = document.getElementById("desktop");
 
+    // Click empty desktop closes popups
     desktop.addEventListener("click", function (e) {
       if (!e.target.closest(".start-menu") && !e.target.closest(".taskbar") &&
-          !e.target.closest(".quick-panel") && !e.target.closest(".calendar-popup") &&
-          !e.target.closest(".context-menu")) {
+          !e.target.closest(".w7-tray-flyout") && !e.target.closest(".context-menu")) {
         closeAllPopups();
       }
     });
 
+    // Mouse: Instant single right-click opens context menu immediately
     desktop.addEventListener("contextmenu", function (e) {
       if (e.target.closest(".os-window") || e.target.closest(".taskbar")) return;
       e.preventDefault();
       openContextMenu(e.clientX, e.clientY);
     });
 
+    // Touch: Clean direct long-press (NO ring animation)
     let pressTimer = null;
     desktop.addEventListener("touchstart", function (e) {
       if (e.target.closest(".os-window") || e.target.closest(".taskbar") ||
-          e.target.closest(".desktop-icon") || e.target.closest(".w7-gadgets")) return;
+          e.target.closest(".desktop-icon") || e.target.closest(".w7-gadgets") ||
+          e.target.closest(".context-menu") || e.target.closest(".start-menu") ||
+          e.target.closest(".w7-tray-flyout")) return;
       const touch = e.touches[0];
       if (!touch) return;
+      const tx = touch.clientX;
+      const ty = touch.clientY;
       pressTimer = setTimeout(function () {
-        openContextMenu(touch.clientX, touch.clientY);
-      }, 520);
+        pressTimer = null;
+        openContextMenu(tx, ty);
+      }, 380);
     }, { passive: true });
 
     ["touchend", "touchmove", "touchcancel"].forEach(function (ev) {
@@ -1398,11 +1499,42 @@
       }, { passive: true });
     });
 
-    document.querySelectorAll(".ctx-item").forEach(function (btn) {
+    // Context Menu Submenu toggles (works on both mouse hover and touch tap)
+    document.querySelectorAll("[data-sub-toggle]").forEach(function (btn) {
+      const key = btn.getAttribute("data-sub-toggle");
+      const subId = "ctx-sub-" + key;
+      const otherId = key === "view" ? "ctx-sub-new" : "ctx-sub-view";
+
+      btn.addEventListener("mouseenter", function () {
+        const sub = document.getElementById(subId);
+        const other = document.getElementById(otherId);
+        if (other) other.classList.add("hidden");
+        if (sub) sub.classList.remove("hidden");
+      });
+
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        const sub = document.getElementById(subId);
+        const other = document.getElementById(otherId);
+        if (other) other.classList.add("hidden");
+        if (sub) sub.classList.toggle("hidden");
+      });
+    });
+
+    // Context Menu Actions
+    document.querySelectorAll(".ctx-item[data-ctx]").forEach(function (btn) {
       btn.onclick = function () {
         const action = btn.getAttribute("data-ctx");
         closeAllPopups();
-        if (action === "refresh") {
+        if (action === "view-large") {
+          updateSettings({ iconSize: "large", showDesktopIcons: true });
+        } else if (action === "view-medium") {
+          updateSettings({ iconSize: "medium", showDesktopIcons: true });
+        } else if (action === "view-small") {
+          updateSettings({ iconSize: "small", showDesktopIcons: true });
+        } else if (action === "toggle-icons") {
+          updateSettings({ showDesktopIcons: state.settings.showDesktopIcons === false });
+        } else if (action === "refresh") {
           renderDesktopIcons();
           toast("Desktop refreshed");
         } else if (action === "new-folder") {
@@ -1430,14 +1562,12 @@
               openApp("notepad", { fileId: node.id });
             }
           });
+        } else if (action === "open-display") {
+          togglePopup("battery-popup");
         } else if (action === "toggle-gadgets") {
           toggleGadgets();
-        } else if (action === "next-wallpaper") {
-          nextWallpaper();
         } else if (action === "open-personalize") {
           openApp("personalize");
-        } else if (action === "open-control") {
-          openApp("settings");
         }
       };
     });
@@ -1477,13 +1607,23 @@
       btn.onclick = function () {
         const place = btn.getAttribute("data-start-place");
         closeAllPopups();
-        if (place === "user") openApp("files", { folderId: "desktop" });
-        else if (place === "documents") openApp("files", { folderId: "documents" });
+        if (place === "documents") openApp("files", { folderId: "documents" });
         else if (place === "pictures") openApp("files", { folderId: "pictures" });
+        else if (place === "music") openApp("files", { folderId: "music" });
         else if (place === "computer") openApp("files", { folderId: "computer" });
         else if (place === "control") openApp("settings");
         else if (place === "personalize") openApp("personalize");
         else if (place === "cmd") openApp("cmd");
+        else if (place === "help") {
+          showModal({
+            type: "alert",
+            title: "SmartPC Windows 7 Help",
+            message:
+              "• Desktop par mouse se 1 right-click (ya touch long-press) se View, Refresh, New, Gadgets aur Personalize khulta hai.\n" +
+              "• Battery icon se Screen Brightness aur Power Plan badal sakte hain.\n" +
+              "• Start Menu ya Taskbar se Excel, Tally GST aur Sonma Typing 1 click mein chalayein."
+          });
+        }
       };
     });
 
@@ -1510,10 +1650,18 @@
       };
     }
 
-    // Tray buttons
-    document.getElementById("btn-quick-panel").onclick = function (e) {
+    // Tray Flyout Triggers (Action Center Flag, Battery, Volume, Clock, Show Desktop)
+    document.getElementById("btn-tray-ac").onclick = function (e) {
       e.stopPropagation();
-      togglePopup("quick-panel");
+      togglePopup("ac-popup");
+    };
+    document.getElementById("btn-tray-batt").onclick = function (e) {
+      e.stopPropagation();
+      togglePopup("battery-popup");
+    };
+    document.getElementById("btn-tray-vol").onclick = function (e) {
+      e.stopPropagation();
+      togglePopup("volume-popup");
     };
     document.getElementById("btn-tray-clock").onclick = function (e) {
       e.stopPropagation();
@@ -1524,21 +1672,59 @@
       minimizeAllWindows();
     };
 
-    // Quick Panel buttons
-    document.getElementById("qp-personalize").onclick = function () {
-      closeAllPopups();
-      openApp("personalize");
-    };
-    document.getElementById("qp-control").onclick = function () {
-      closeAllPopups();
-      openApp("settings");
-    };
-    document.getElementById("qp-wallpaper").onclick = nextWallpaper;
-    document.getElementById("qp-gadgets").onclick = function () {
-      toggleGadgets();
-    };
+    // Action Center Links
+    document.querySelectorAll("[data-ac]").forEach(function (btn) {
+      btn.onclick = function () {
+        const target = btn.getAttribute("data-ac");
+        closeAllPopups();
+        if (target === "control") openApp("settings");
+        else openApp(target);
+      };
+    });
 
-    // Lock Screen controls
+    // Battery Flyout Controls (Live Brightness Slider & Power Plans)
+    const brightSlider = document.getElementById("brightness-slider");
+    if (brightSlider) {
+      brightSlider.addEventListener("input", function () {
+        updateSettings({ brightness: Number(brightSlider.value) || 100 });
+      });
+    }
+    document.querySelectorAll('input[name="powerplan"]').forEach(function (r) {
+      r.onchange = function () {
+        if (!r.checked) return;
+        const plan = r.value;
+        const nextBright = plan === "saver" ? 70 : 100;
+        updateSettings({ powerPlan: plan, brightness: nextBright });
+      };
+    });
+
+    // Volume Flyout Controls
+    const volSlider = document.getElementById("volume-slider");
+    if (volSlider) {
+      volSlider.addEventListener("input", function () {
+        const v = Number(volSlider.value) || 0;
+        updateSettings({ volume: v, muted: v === 0 });
+      });
+    }
+    const muteBtn = document.getElementById("btn-vol-mute");
+    if (muteBtn) {
+      muteBtn.onclick = function () {
+        updateSettings({ muted: !state.settings.muted });
+      };
+    }
+
+    // Lock Screen controls (1-click on Avatar OR Log on button)
+    const avatarBtn = document.getElementById("btn-avatar-logon");
+    if (avatarBtn) {
+      avatarBtn.onclick = function () {
+        if (!state.settings.pin) {
+          unlockPC();
+        } else {
+          const inp = document.getElementById("lock-pin-input");
+          if (inp) inp.focus();
+        }
+      };
+    }
     document.getElementById("btn-unlock").onclick = unlockPC;
     document.getElementById("lock-pin-input").addEventListener("keydown", function (e) {
       if (e.key === "Enter") unlockPC();
@@ -1581,7 +1767,7 @@
       state.modalResolve();
       return true;
     }
-    const anyPopupOpen = ["start-menu", "quick-panel", "calendar-popup", "context-menu", "power-flyout"].some(function (id) {
+    const anyPopupOpen = ALL_POPUPS.some(function (id) {
       const el = document.getElementById(id);
       return el && !el.classList.contains("hidden");
     });
@@ -1596,7 +1782,64 @@
     return false;
   };
 
-  /* ================= BOOT & INIT ================= */
+  /* ================= BIOS -> 4-ORB BOOT -> LOGON SEQUENCE ================= */
+  function runBootSequence() {
+    const bios = document.getElementById("bios-screen");
+    const biosText = document.getElementById("bios-text");
+    const boot = document.getElementById("boot-screen");
+    let skipped = false;
+
+    const lines = [
+      "SmartPC BIOS v4.9.0 - Windows 7 Simulator",
+      "Copyright (C) SmartPC Systems. All Rights Reserved.",
+      "",
+      "Main Processor : Octa-Core 64-bit Mobile CPU",
+      "Memory Testing : 8192M OK",
+      "Detecting Primary Master ... Local Disk (C:) 128 GB",
+      "Detecting Secondary Slave ... Data & Export (D:) 64 GB",
+      "USB OTG Keyboard & Mouse ... Ready",
+      "",
+      "Booting from Local Disk (C:)..."
+    ];
+
+    function startWin7Boot() {
+      if (skipped) return;
+      skipped = true;
+      if (bios) bios.classList.add("hidden");
+      if (boot) boot.classList.remove("hidden");
+
+      setTimeout(function () {
+        if (boot) {
+          boot.classList.add("fade-out");
+          setTimeout(function () {
+            boot.classList.add("hidden");
+            lockPC();
+          }, 360);
+        }
+      }, 1950);
+    }
+
+    if (bios) {
+      bios.onclick = startWin7Boot;
+    }
+
+    let idx = 0;
+    const stepTimer = setInterval(function () {
+      if (skipped) {
+        clearInterval(stepTimer);
+        return;
+      }
+      if (idx < lines.length) {
+        if (biosText) biosText.textContent += lines[idx] + "\n";
+        idx++;
+      } else {
+        clearInterval(stepTimer);
+        setTimeout(startWin7Boot, 260);
+      }
+    }, 115);
+  }
+
+  /* ================= INIT ================= */
   function init() {
     applySettings();
     renderDesktopIcons();
@@ -1609,18 +1852,7 @@
     setInterval(updateClock, 1000);
     setInterval(updateBattery, 30000);
 
-    setTimeout(function () {
-      const boot = document.getElementById("boot-screen");
-      if (boot) {
-        boot.classList.add("fade-out");
-        setTimeout(function () {
-          boot.classList.add("hidden");
-          if (state.settings.pin) {
-            lockPC();
-          }
-        }, 400);
-      }
-    }, 1050);
+    runBootSequence();
   }
 
   document.addEventListener("DOMContentLoaded", init);
