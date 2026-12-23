@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SmartPC OS</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-theme="win11" data-wallpaper="wp-blue">
+
+  <!-- 1. BOOT SCREEN -->
+  <div id="boot-screen" class="boot-screen">
+    <div class="boot-logo">
+      <svg viewBox="0 0 108 108" width="96" height="96" aria-hidden="true">
+        <rect x="18" y="18" width="72" height="48" rx="6" fill="#0F294A" stroke="#FFFFFF" stroke-width="4" />
+        <polygon points="46,66 62,66 65,78 43,78" fill="#CFE8FF" />
+        <rect x="34" y="78" width="40" height="6" rx="3" fill="#FFFFFF" />
+        <rect x="39" y="29" width="12" height="12" rx="2" fill="#38BDF8" />
+        <rect x="57" y="29" width="12" height="12" rx="2" fill="#7DD3FC" />
+        <rect x="39" y="46" width="12" height="12" rx="2" fill="#7DD3FC" />
+        <rect x="57" y="46" width="12" height="12" rx="2" fill="#38BDF8" />
+      </svg>
+    </div>
+    <div class="boot-title">SmartPC</div>
+    <div class="boot-spinner"></div>
+    <div class="boot-sub">Starting SmartPC Desktop...</div>
+  </div>
+
+  <!-- 2. LOCK SCREEN -->
+  <div id="lock-screen" class="lock-screen hidden">
+    <div class="lock-clock-box">
+      <div id="lock-time" class="lock-time">12:00</div>
+      <div id="lock-date" class="lock-date">Wednesday, 23 December</div>
+    </div>
+    <div class="lock-card">
+      <div class="lock-avatar">PC</div>
+      <div id="lock-username" class="lock-username">SmartPC User</div>
+      <div id="lock-pin-wrap" class="lock-pin-wrap hidden">
+        <input id="lock-pin-input" type="password" inputmode="numeric" maxlength="12" placeholder="Enter PIN" autocomplete="off" />
+      </div>
+      <div id="lock-error" class="lock-error hidden">Incorrect PIN</div>
+      <button id="btn-unlock" class="btn-primary" type="button">Sign In</button>
+    </div>
+  </div>
+
+  <!-- 3. MAIN DESKTOP -->
+  <div id="desktop" class="desktop">
+    <!-- Desktop Icons Grid -->
+    <div id="desktop-icons" class="desktop-icons"></div>
+
+    <!-- Active Windows Layer -->
+    <div id="windows-layer" class="windows-layer"></div>
+
+    <!-- Desktop Right-Click / Long-Press Context Menu -->
+    <div id="context-menu" class="context-menu hidden">
+      <button class="ctx-item" data-ctx="refresh" type="button"><span>&#x21bb;</span> Refresh</button>
+      <div class="ctx-sep"></div>
+      <button class="ctx-item" data-ctx="new-folder" type="button"><span>&#x1F4C1;</span> New Folder</button>
+      <button class="ctx-item" data-ctx="new-file" type="button"><span>&#x1F4C4;</span> New Text Document</button>
+      <div class="ctx-sep"></div>
+      <button class="ctx-item" data-ctx="next-wallpaper" type="button"><span>&#x1F5BC;</span> Next Wallpaper</button>
+      <button class="ctx-item" data-ctx="cycle-theme" type="button"><span>&#x1F3A8;</span> Switch Theme</button>
+      <button class="ctx-item" data-ctx="open-settings" type="button"><span>&#x2699;</span> Personalize</button>
+    </div>
+
+    <!-- START MENU -->
+    <div id="start-menu" class="start-menu hidden">
+      <div class="start-search-wrap">
+        <span class="search-icon">&#x1F50D;</span>
+        <input id="start-search" type="text" placeholder="Search apps (Excel, Tally, Typing, Paint...)" autocomplete="off" />
+      </div>
+
+      <div class="start-section-title">Pinned &amp; Office Apps</div>
+      <div id="start-pinned" class="start-grid"></div>
+
+      <div class="start-section-title">All Computer Tools</div>
+      <div id="start-all" class="start-list"></div>
+
+      <div class="start-footer">
+        <div class="start-user">
+          <div class="start-avatar">PC</div>
+          <div>
+            <div id="start-username" class="start-uname">SmartPC User</div>
+            <div class="start-ustatus">Offline Ready</div>
+          </div>
+        </div>
+        <div class="start-power">
+          <button id="btn-power-lock" class="power-btn" title="Lock" type="button">&#x1F512;</button>
+          <button id="btn-power-restart" class="power-btn" title="Restart" type="button">&#x21bb;</button>
+          <button id="btn-power-shutdown" class="power-btn danger" title="Shut Down" type="button">&#x23FB;</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUICK SETTINGS POPUP -->
+    <div id="quick-panel" class="quick-panel hidden">
+      <div class="qp-header">Quick Settings</div>
+      <div class="qp-label">Desktop Theme</div>
+      <div class="qp-btn-row">
+        <button class="qp-chip" data-set-theme="win11" type="button">Win 11</button>
+        <button class="qp-chip" data-set-theme="win10" type="button">Win 10</button>
+        <button class="qp-chip" data-set-theme="dark" type="button">Dark Pro</button>
+      </div>
+      <div class="qp-label">Quick Actions</div>
+      <div class="qp-btn-row">
+        <button id="qp-wallpaper" class="qp-chip" type="button">Wallpaper</button>
+        <button id="qp-settings" class="qp-chip" type="button">Settings</button>
+        <button id="qp-lock" class="qp-chip" type="button">Lock PC</button>
+      </div>
+      <div class="qp-info-row">
+        <span>Battery: <strong id="qp-battery">100%</strong></span>
+        <span>Mode: <strong>Offline APK</strong></span>
+      </div>
+    </div>
+
+    <!-- CALENDAR POPUP -->
+    <div id="calendar-popup" class="calendar-popup hidden">
+      <div class="cal-clock-big" id="cal-clock-big">12:00:00</div>
+      <div class="cal-date-big" id="cal-date-big">Wednesday, December 23, 2026</div>
+      <div class="cal-nav">
+        <button id="cal-prev" class="cal-nav-btn" type="button">&lsaquo;</button>
+        <span id="cal-month-label" class="cal-month-label">December 2026</span>
+        <button id="cal-next" class="cal-nav-btn" type="button">&rsaquo;</button>
+      </div>
+      <div class="cal-weekdays">
+        <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+      </div>
+      <div id="cal-days" class="cal-days"></div>
+    </div>
+
+    <!-- TASKBAR -->
+    <div id="taskbar" class="taskbar">
+      <div class="taskbar-main">
+        <button id="btn-start" class="tb-start" title="Start" type="button">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <rect x="2" y="2" width="9" height="9" rx="1.5" fill="#38BDF8" />
+            <rect x="13" y="2" width="9" height="9" rx="1.5" fill="#7DD3FC" />
+            <rect x="2" y="13" width="9" height="9" rx="1.5" fill="#7DD3FC" />
+            <rect x="13" y="13" width="9" height="9" rx="1.5" fill="#38BDF8" />
+          </svg>
+        </button>
+        <button id="btn-tb-search" class="tb-icon-btn" title="Search Apps" type="button">&#x1F50D;</button>
+        <div id="taskbar-apps" class="taskbar-apps"></div>
+      </div>
+
+      <div class="taskbar-tray">
+        <button id="btn-quick-panel" class="tray-btn" title="Quick Settings" type="button">
+          <span class="tray-pill">PC</span>
+          <span id="tray-battery" class="tray-batt">100%</span>
+        </button>
+        <button id="btn-tray-clock" class="tray-clock-btn" title="Clock & Calendar" type="button">
+          <span id="tray-clock">12:00 PM</span>
+          <span id="tray-date">23/12/2026</span>
+        </button>
+        <button id="btn-show-desktop" class="tray-desktop-sliver" title="Show Desktop" type="button"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. COMPUTER MODAL DIALOG (Prompt / Confirm / Alert) -->
+  <div id="os-modal-backdrop" class="os-modal-backdrop hidden">
+    <div id="os-modal" class="os-modal">
+      <div id="os-modal-title" class="os-modal-title">SmartPC</div>
+      <div id="os-modal-message" class="os-modal-message"></div>
+      <input id="os-modal-input" class="os-modal-input hidden" type="text" autocomplete="off" />
+      <div class="os-modal-actions">
+        <button id="os-modal-cancel" class="btn-secondary hidden" type="button">Cancel</button>
+        <button id="os-modal-ok" class="btn-primary" type="button">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. TOAST NOTIFICATIONS -->
+  <div id="os-toast-container" class="os-toast-container"></div>
+
+  <!-- 6. OFFLINE OS & APPS SCRIPTS -->
+  <script src="os-core.js"></script>
+  <script src="apps-basic.js"></script>
+  <script src="apps-typing-excel.js"></script>
+  <script src="apps-tally.js"></script>
+</body>
+</html>
