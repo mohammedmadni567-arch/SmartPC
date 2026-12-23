@@ -3,47 +3,48 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>SmartPC OS</title>
+  <title>SmartPC - Windows 10</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body data-theme="win11" data-wallpaper="wp-blue">
+<body data-wallpaper="wp-win10">
 
-  <!-- 1. BOOT SCREEN -->
+  <!-- 1. WINDOWS 10 BOOT SCREEN -->
   <div id="boot-screen" class="boot-screen">
     <div class="boot-logo">
-      <svg viewBox="0 0 108 108" width="96" height="96" aria-hidden="true">
-        <rect x="18" y="18" width="72" height="48" rx="6" fill="#0F294A" stroke="#FFFFFF" stroke-width="4" />
-        <polygon points="46,66 62,66 65,78 43,78" fill="#CFE8FF" />
-        <rect x="34" y="78" width="40" height="6" rx="3" fill="#FFFFFF" />
-        <rect x="39" y="29" width="12" height="12" rx="2" fill="#38BDF8" />
-        <rect x="57" y="29" width="12" height="12" rx="2" fill="#7DD3FC" />
-        <rect x="39" y="46" width="12" height="12" rx="2" fill="#7DD3FC" />
-        <rect x="57" y="46" width="12" height="12" rx="2" fill="#38BDF8" />
+      <svg viewBox="0 0 24 24" width="84" height="84" aria-hidden="true">
+        <path fill="#00ADEF" d="M2,5.3 L10.5,4.1 L10.5,11.5 L2,11.5 Z"/>
+        <path fill="#00ADEF" d="M11.6,4 L22,2.5 L22,11.5 L11.6,11.5 Z"/>
+        <path fill="#00ADEF" d="M2,12.6 L10.5,12.6 L10.5,19.9 L2,18.7 Z"/>
+        <path fill="#00ADEF" d="M11.6,12.6 L22,12.6 L22,21.5 L11.6,20.1 Z"/>
       </svg>
     </div>
-    <div class="boot-title">SmartPC</div>
     <div class="boot-spinner"></div>
-    <div class="boot-sub">Starting SmartPC Desktop...</div>
+    <div class="boot-sub">SmartPC Windows 10</div>
   </div>
 
-  <!-- 2. LOCK SCREEN -->
+  <!-- 2. WINDOWS 10 LOCK SCREEN -->
   <div id="lock-screen" class="lock-screen hidden">
     <div class="lock-clock-box">
       <div id="lock-time" class="lock-time">12:00</div>
       <div id="lock-date" class="lock-date">Wednesday, 23 December</div>
     </div>
     <div class="lock-card">
-      <div class="lock-avatar">PC</div>
+      <div class="lock-avatar">
+        <svg viewBox="0 0 24 24" width="38" height="38" fill="#ffffff" aria-hidden="true">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4,20 C4,15.5 7.5,13 12,13 C16.5,13 20,15.5 20,20 Z"/>
+        </svg>
+      </div>
       <div id="lock-username" class="lock-username">SmartPC User</div>
       <div id="lock-pin-wrap" class="lock-pin-wrap hidden">
-        <input id="lock-pin-input" type="password" inputmode="numeric" maxlength="12" placeholder="Enter PIN" autocomplete="off" />
+        <input id="lock-pin-input" type="password" inputmode="numeric" maxlength="12" placeholder="PIN" autocomplete="off" />
       </div>
-      <div id="lock-error" class="lock-error hidden">Incorrect PIN</div>
-      <button id="btn-unlock" class="btn-primary" type="button">Sign In</button>
+      <div id="lock-error" class="lock-error hidden">The PIN is incorrect. Try again.</div>
+      <button id="btn-unlock" class="w10-signin-btn" type="button">Sign in</button>
     </div>
   </div>
 
-  <!-- 3. MAIN DESKTOP -->
+  <!-- 3. WINDOWS 10 DESKTOP -->
   <div id="desktop" class="desktop">
     <!-- Desktop Icons Grid -->
     <div id="desktop-icons" class="desktop-icons"></div>
@@ -51,76 +52,129 @@
     <!-- Active Windows Layer -->
     <div id="windows-layer" class="windows-layer"></div>
 
-    <!-- Desktop Right-Click / Long-Press Context Menu -->
+    <!-- Windows 10 Desktop Right-Click / Long-Press Menu -->
     <div id="context-menu" class="context-menu hidden">
-      <button class="ctx-item" data-ctx="refresh" type="button"><span>&#x21bb;</span> Refresh</button>
+      <button class="ctx-item" data-ctx="refresh" type="button">Refresh</button>
       <div class="ctx-sep"></div>
-      <button class="ctx-item" data-ctx="new-folder" type="button"><span>&#x1F4C1;</span> New Folder</button>
-      <button class="ctx-item" data-ctx="new-file" type="button"><span>&#x1F4C4;</span> New Text Document</button>
+      <button class="ctx-item" data-ctx="new-folder" type="button">New &rsaquo; Folder</button>
+      <button class="ctx-item" data-ctx="new-file" type="button">New &rsaquo; Text Document</button>
       <div class="ctx-sep"></div>
-      <button class="ctx-item" data-ctx="next-wallpaper" type="button"><span>&#x1F5BC;</span> Next Wallpaper</button>
-      <button class="ctx-item" data-ctx="cycle-theme" type="button"><span>&#x1F3A8;</span> Switch Theme</button>
-      <button class="ctx-item" data-ctx="open-settings" type="button"><span>&#x2699;</span> Personalize</button>
+      <button class="ctx-item" data-ctx="next-wallpaper" type="button">Next desktop background</button>
+      <button class="ctx-item" data-ctx="open-settings" type="button">Personalize</button>
     </div>
 
-    <!-- START MENU -->
+    <!-- AUTHENTIC 3-COLUMN WINDOWS 10 START MENU -->
     <div id="start-menu" class="start-menu hidden">
-      <div class="start-search-wrap">
-        <span class="search-icon">&#x1F50D;</span>
-        <input id="start-search" type="text" placeholder="Search apps (Excel, Tally, Typing, Paint...)" autocomplete="off" />
+      <!-- Column 1: Left Slim Action Rail -->
+      <div class="w10-start-rail">
+        <button class="w10-rail-btn" title="Start" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+
+        <div class="w10-rail-bottom">
+          <button id="btn-rail-user" class="w10-rail-btn" title="SmartPC User" type="button">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="8" r="3.8"/><path d="M5,20 C5,16 8,13.8 12,13.8 C16,13.8 19,16 19,20"/>
+            </svg>
+          </button>
+          <button id="btn-rail-files" class="w10-rail-btn" title="File Explorer" type="button">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M3,6 L9,6 L11,8 L21,8 L21,19 L3,19 Z"/>
+            </svg>
+          </button>
+          <button id="btn-rail-settings" class="w10-rail-btn" title="Settings" type="button">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="3.2"/>
+              <path d="M12,2.5 L12,5 M12,19 L12,21.5 M2.5,12 L5,12 M19,12 L21.5,12 M5.3,5.3 L7.1,7.1 M16.9,16.9 L18.7,18.7 M18.7,5.3 L16.9,7.1 M7.1,16.9 L5.3,18.7"/>
+            </svg>
+          </button>
+          <button id="btn-rail-power" class="w10-rail-btn" title="Power" type="button">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="3" x2="12" y2="12"/>
+              <path d="M7.5,6.2 A7.5,7.5 0 1,0 16.5,6.2"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Power Submenu Popup -->
+        <div id="power-flyout" class="w10-power-flyout hidden">
+          <div id="start-username" class="w10-power-user">SmartPC User</div>
+          <button id="btn-power-lock" class="w10-power-item" type="button">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8,11 L8,7 A4,4 0 0,1 16,7 L16,11"/></svg>
+            Lock
+          </button>
+          <button id="btn-power-restart" class="w10-power-item" type="button">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M20,12 A8,8 0 1,1 17.5,6.2"/><polyline points="20,4 20,9 15,9"/></svg>
+            Restart
+          </button>
+          <button id="btn-power-shutdown" class="w10-power-item" type="button">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="3" x2="12" y2="12"/><path d="M7.5,6.2 A7.5,7.5 0 1,0 16.5,6.2"/></svg>
+            Shut down
+          </button>
+        </div>
       </div>
 
-      <div class="start-section-title">Pinned &amp; Office Apps</div>
-      <div id="start-pinned" class="start-grid"></div>
+      <!-- Column 2: All Apps Vertical List -->
+      <div class="w10-start-list-col">
+        <div id="start-list-heading" class="w10-col-title">All Apps</div>
+        <div id="start-all" class="start-list"></div>
+      </div>
 
-      <div class="start-section-title">All Computer Tools</div>
-      <div id="start-all" class="start-list"></div>
-
-      <div class="start-footer">
-        <div class="start-user">
-          <div class="start-avatar">PC</div>
-          <div>
-            <div id="start-username" class="start-uname">SmartPC User</div>
-            <div class="start-ustatus">Offline Ready</div>
-          </div>
-        </div>
-        <div class="start-power">
-          <button id="btn-power-lock" class="power-btn" title="Lock" type="button">&#x1F512;</button>
-          <button id="btn-power-restart" class="power-btn" title="Restart" type="button">&#x21bb;</button>
-          <button id="btn-power-shutdown" class="power-btn danger" title="Shut Down" type="button">&#x23FB;</button>
-        </div>
+      <!-- Column 3: Windows 10 Metro Live Tiles -->
+      <div class="w10-start-tiles-col">
+        <div class="w10-col-title">Office &amp; Productivity</div>
+        <div id="start-tiles-office" class="w10-tiles-grid"></div>
+        <div class="w10-col-title" style="margin-top:10px;">Windows Accessories</div>
+        <div id="start-tiles-tools" class="w10-tiles-grid"></div>
       </div>
     </div>
 
-    <!-- QUICK SETTINGS POPUP -->
+    <!-- WINDOWS 10 ACTION CENTER (Right Slide Panel) -->
     <div id="quick-panel" class="quick-panel hidden">
-      <div class="qp-header">Quick Settings</div>
-      <div class="qp-label">Desktop Theme</div>
-      <div class="qp-btn-row">
-        <button class="qp-chip" data-set-theme="win11" type="button">Win 11</button>
-        <button class="qp-chip" data-set-theme="win10" type="button">Win 10</button>
-        <button class="qp-chip" data-set-theme="dark" type="button">Dark Pro</button>
+      <div class="qp-header">Action Center</div>
+      <div class="qp-noti-area">
+        <div class="qp-noti-card">
+          <div class="qp-noti-title">SmartPC Windows 10</div>
+          <div class="qp-noti-text">System offline mode mein ready hai. OTG Keyboard &amp; Mouse direct support active hai.</div>
+        </div>
+        <div class="qp-info-row">
+          <span>Battery: <strong id="qp-battery">100%</strong></span>
+          <span>Edition: <strong>Win 10 Pro</strong></span>
+        </div>
       </div>
-      <div class="qp-label">Quick Actions</div>
-      <div class="qp-btn-row">
-        <button id="qp-wallpaper" class="qp-chip" type="button">Wallpaper</button>
-        <button id="qp-settings" class="qp-chip" type="button">Settings</button>
-        <button id="qp-lock" class="qp-chip" type="button">Lock PC</button>
-      </div>
-      <div class="qp-info-row">
-        <span>Battery: <strong id="qp-battery">100%</strong></span>
-        <span>Mode: <strong>Offline APK</strong></span>
+      <div class="qp-tiles-grid">
+        <button id="qp-wallpaper" class="qp-tile" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21,16 L15,11 L5,20"/></svg>
+          <span>Wallpaper</span>
+        </button>
+        <button id="qp-settings" class="qp-tile" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12,3 L12,5 M12,19 L12,21 M3,12 L5,12 M19,12 L21,12"/></svg>
+          <span>All settings</span>
+        </button>
+        <button id="qp-lock" class="qp-tile" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10"/><path d="M8,11 L8,7 A4,4 0 0,1 16,7 L16,11"/></svg>
+          <span>Lock PC</span>
+        </button>
+        <button id="qp-shutdown" class="qp-tile" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="12" y1="3" x2="12" y2="12"/><path d="M7.5,6.2 A7.5,7.5 0 1,0 16.5,6.2"/></svg>
+          <span>Shut down</span>
+        </button>
       </div>
     </div>
 
-    <!-- CALENDAR POPUP -->
+    <!-- WINDOWS 10 CALENDAR & CLOCK FLYOUT -->
     <div id="calendar-popup" class="calendar-popup hidden">
-      <div class="cal-clock-big" id="cal-clock-big">12:00:00</div>
+      <div class="cal-clock-big" id="cal-clock-big">12:00:00 PM</div>
       <div class="cal-date-big" id="cal-date-big">Wednesday, December 23, 2026</div>
+      <div class="cal-divider"></div>
       <div class="cal-nav">
-        <button id="cal-prev" class="cal-nav-btn" type="button">&lsaquo;</button>
         <span id="cal-month-label" class="cal-month-label">December 2026</span>
-        <button id="cal-next" class="cal-nav-btn" type="button">&rsaquo;</button>
+        <div class="cal-nav-arrows">
+          <button id="cal-prev" class="cal-nav-btn" type="button">&lsaquo;</button>
+          <button id="cal-next" class="cal-nav-btn" type="button">&rsaquo;</button>
+        </div>
       </div>
       <div class="cal-weekdays">
         <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
@@ -128,36 +182,76 @@
       <div id="cal-days" class="cal-days"></div>
     </div>
 
-    <!-- TASKBAR -->
+    <!-- AUTHENTIC WINDOWS 10 TASKBAR -->
     <div id="taskbar" class="taskbar">
       <div class="taskbar-main">
+        <!-- Classic Slanted Windows 10 Start Button -->
         <button id="btn-start" class="tb-start" title="Start" type="button">
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-            <rect x="2" y="2" width="9" height="9" rx="1.5" fill="#38BDF8" />
-            <rect x="13" y="2" width="9" height="9" rx="1.5" fill="#7DD3FC" />
-            <rect x="2" y="13" width="9" height="9" rx="1.5" fill="#7DD3FC" />
-            <rect x="13" y="13" width="9" height="9" rx="1.5" fill="#38BDF8" />
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+            <path fill="currentColor" d="M2,5.3 L10.5,4.1 L10.5,11.5 L2,11.5 Z"/>
+            <path fill="currentColor" d="M11.6,4 L22,2.5 L22,11.5 L11.6,11.5 Z"/>
+            <path fill="currentColor" d="M2,12.6 L10.5,12.6 L10.5,19.9 L2,18.7 Z"/>
+            <path fill="currentColor" d="M11.6,12.6 L22,12.6 L22,21.5 L11.6,20.1 Z"/>
           </svg>
         </button>
-        <button id="btn-tb-search" class="tb-icon-btn" title="Search Apps" type="button">&#x1F50D;</button>
+
+        <!-- Classic Windows 10 Search Box -->
+        <div class="tb-search-box" id="tb-search-box">
+          <svg class="tb-search-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/>
+          </svg>
+          <input id="start-search" type="text" placeholder="Type here to search" autocomplete="off" />
+        </div>
+
+        <!-- Pinned & Running Apps -->
         <div id="taskbar-apps" class="taskbar-apps"></div>
       </div>
 
+      <!-- Windows 10 System Tray -->
       <div class="taskbar-tray">
-        <button id="btn-quick-panel" class="tray-btn" title="Quick Settings" type="button">
-          <span class="tray-pill">PC</span>
-          <span id="tray-battery" class="tray-batt">100%</span>
-        </button>
-        <button id="btn-tray-clock" class="tray-clock-btn" title="Clock & Calendar" type="button">
+        <div class="tray-icons-group" title="System Status">
+          <!-- Battery Icon + % -->
+          <span class="tray-svg-wrap">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="2" y="7" width="17" height="10" rx="1"/><rect x="4" y="9" width="11" height="6" fill="currentColor"/><line x1="21" y1="10" x2="21" y2="14" stroke-width="2.2"/>
+            </svg>
+            <span id="tray-battery" class="tray-batt">100%</span>
+          </span>
+          <!-- Network Icon -->
+          <span class="tray-svg-wrap">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="4" width="18" height="12"/><line x1="8" y1="20" x2="16" y2="20"/><line x1="12" y1="16" x2="12" y2="20"/>
+            </svg>
+          </span>
+          <!-- Volume Icon -->
+          <span class="tray-svg-wrap">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8">
+              <polygon points="4,9 9,9 14,5 14,19 9,15 4,15" fill="currentColor"/>
+              <path d="M17,9 A4.5,4.5 0 0,1 17,15"/>
+            </svg>
+          </span>
+        </div>
+
+        <span class="tray-lang" title="Keyboard Layout">ENG</span>
+
+        <button id="btn-tray-clock" class="tray-clock-btn" title="Clock &amp; Calendar" type="button">
           <span id="tray-clock">12:00 PM</span>
-          <span id="tray-date">23/12/2026</span>
+          <span id="tray-date">23-12-2026</span>
         </button>
+
+        <button id="btn-quick-panel" class="tray-ac-btn" title="Action Center" type="button">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M3,4 L21,4 L21,16 L10,16 L6,20 L6,16 L3,16 Z"/>
+            <line x1="7" y1="8.5" x2="17" y2="8.5"/><line x1="7" y1="12" x2="14" y2="12"/>
+          </svg>
+        </button>
+
         <button id="btn-show-desktop" class="tray-desktop-sliver" title="Show Desktop" type="button"></button>
       </div>
     </div>
   </div>
 
-  <!-- 4. COMPUTER MODAL DIALOG (Prompt / Confirm / Alert) -->
+  <!-- 4. WINDOWS 10 MODAL DIALOG -->
   <div id="os-modal-backdrop" class="os-modal-backdrop hidden">
     <div id="os-modal" class="os-modal">
       <div id="os-modal-title" class="os-modal-title">SmartPC</div>
@@ -170,7 +264,7 @@
     </div>
   </div>
 
-  <!-- 5. TOAST NOTIFICATIONS -->
+  <!-- 5. WINDOWS 10 NOTIFICATIONS -->
   <div id="os-toast-container" class="os-toast-container"></div>
 
   <!-- 6. OFFLINE OS & APPS SCRIPTS -->
