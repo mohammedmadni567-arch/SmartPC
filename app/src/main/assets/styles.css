@@ -1,24 +1,95 @@
 /* =========================================================
-   SmartPC - Authentic Windows 10 Stylesheet (100% Offline)
+   SmartPC - Authentic Windows 7 Aero (Win7 Simu Edition)
    ========================================================= */
 :root {
-  --w10-blue: #0078d7;
-  --w10-blue-hover: #0063b1;
-  --w10-blue-light: #4cc2ff;
-  --win-bg: #f3f3f3;
+  --aero-glass: rgba(116, 184, 240, 0.68);
+  --aero-glass-dark: rgba(15, 42, 74, 0.84);
+  --aero-border: rgba(35, 86, 138, 0.9);
+  --aero-tb: rgba(14, 42, 74, 0.82);
+  --bg-accent: #1d70b8;
+  --win-bg: #f0f0f0;
   --win-surface: #ffffff;
-  --win-border: #b8b8b8;
-  --win-titlebar: #e6e6e6;
-  --win-titlebar-active: #0078d7;
+  --win-border: #828790;
   --win-text: #111111;
   --win-muted: #555555;
-  --bg-accent: #0078d7;
-  --tb-bg: rgba(16, 16, 16, 0.96);
-  --tb-height: 40px;
-  --menu-bg: rgba(31, 31, 31, 0.97);
-  --menu-border: rgba(255, 255, 255, 0.14);
-  --shadow-win: 0 10px 30px rgba(0, 0, 0, 0.45);
-  --shadow-pop: 0 6px 22px rgba(0, 0, 0, 0.5);
+  --tb-height: 42px;
+  --shadow-win: 0 12px 32px rgba(0, 0, 0, 0.52);
+  --shadow-pop: 0 8px 26px rgba(0, 0, 0, 0.55);
+}
+
+/* Windows 7 Aero Glass Color Schemes */
+body[data-aero="sky"] {
+  --aero-glass: rgba(116, 184, 240, 0.68);
+  --aero-glass-dark: rgba(15, 42, 74, 0.85);
+  --aero-border: rgba(32, 86, 142, 0.92);
+  --aero-tb: rgba(14, 42, 74, 0.82);
+  --bg-accent: #1d70b8;
+}
+body[data-aero="twilight"] {
+  --aero-glass: rgba(74, 118, 204, 0.72);
+  --aero-glass-dark: rgba(18, 28, 68, 0.88);
+  --aero-border: rgba(35, 55, 122, 0.92);
+  --aero-tb: rgba(16, 28, 66, 0.86);
+  --bg-accent: #2b579a;
+}
+body[data-aero="sea"] {
+  --aero-glass: rgba(72, 188, 178, 0.68);
+  --aero-glass-dark: rgba(12, 58, 62, 0.86);
+  --aero-border: rgba(20, 102, 102, 0.92);
+  --aero-tb: rgba(10, 56, 60, 0.84);
+  --bg-accent: #008272;
+}
+body[data-aero="leaf"] {
+  --aero-glass: rgba(112, 194, 96, 0.68);
+  --aero-glass-dark: rgba(22, 62, 24, 0.86);
+  --aero-border: rgba(42, 108, 42, 0.92);
+  --aero-tb: rgba(20, 58, 24, 0.84);
+  --bg-accent: #2e7d32;
+}
+body[data-aero="ruby"] {
+  --aero-glass: rgba(214, 92, 104, 0.7);
+  --aero-glass-dark: rgba(74, 18, 26, 0.86);
+  --aero-border: rgba(132, 34, 44, 0.92);
+  --aero-tb: rgba(68, 16, 24, 0.84);
+  --bg-accent: #b71c1c;
+}
+body[data-aero="graphite"] {
+  --aero-glass: rgba(120, 128, 138, 0.72);
+  --aero-glass-dark: rgba(28, 32, 38, 0.9);
+  --aero-border: rgba(60, 66, 74, 0.95);
+  --aero-tb: rgba(24, 28, 34, 0.88);
+  --bg-accent: #455a64;
+}
+body[data-aero="frost"] {
+  --aero-glass: rgba(210, 232, 248, 0.78);
+  --aero-glass-dark: rgba(34, 58, 84, 0.86);
+  --aero-border: rgba(105, 140, 175, 0.92);
+  --aero-tb: rgba(30, 52, 76, 0.82);
+  --bg-accent: #0284c7;
+}
+
+/* Windows Classic Theme Mode (Optional from Personalize) */
+body[data-winstyle="classic"] .os-window {
+  border-radius: 0;
+  background: #d4d0c8;
+  border: 2px outset #ffffff;
+  padding: 2px;
+}
+body[data-winstyle="classic"] .win-titlebar {
+  background: linear-gradient(90deg, #0a246a 0%, #a6caf0 100%);
+  color: #ffffff;
+  text-shadow: none;
+  border-radius: 0;
+}
+body[data-winstyle="classic"] .taskbar {
+  background: #d4d0c8;
+  border-top: 2px solid #ffffff;
+  color: #111111;
+}
+body[data-winstyle="classic"] .tray-btn,
+body[data-winstyle="classic"] .tray-clock-btn,
+body[data-winstyle="classic"] .tb-app-btn {
+  color: #111111;
 }
 
 * {
@@ -32,10 +103,10 @@ html, body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
-  font-size: 13px;
+  font-family: "Segoe UI", Tahoma, -apple-system, Roboto, sans-serif;
+  font-size: 12.5px;
   color: var(--win-text);
-  background: #001833;
+  background: #000000;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -51,67 +122,66 @@ input, textarea, select {
 }
 
 /* =========================================================
-   AUTHENTIC WINDOWS 10 WALLPAPERS (100% Offline CSS/SVG)
+   AUTHENTIC WINDOWS 7 WALLPAPERS (100% Offline)
    ========================================================= */
-body[data-wallpaper="wp-win10"] .desktop {
-  background-color: #001a3a;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3CradialGradient id='g1' cx='62%25' cy='48%25' r='62%25'%3E%3Cstop offset='0%25' stop-color='%232bb2ff' stop-opacity='0.95'/%3E%3Cstop offset='32%25' stop-color='%230068c8' stop-opacity='0.72'/%3E%3Cstop offset='70%25' stop-color='%2300214d' stop-opacity='0.96'/%3E%3Cstop offset='100%25' stop-color='%23000c1e'/%3E%3C/radialGradient%3E%3ClinearGradient id='beam' x1='0' y1='0' x2='1' y2='0.3'%3E%3Cstop offset='0%25' stop-color='%23000d24' stop-opacity='0'/%3E%3Cstop offset='45%25' stop-color='%231890ff' stop-opacity='0.28'/%3E%3Cstop offset='100%25' stop-color='%238ce0ff' stop-opacity='0.82'/%3E%3C/linearGradient%3E%3ClinearGradient id='pane' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2388e5ff'/%3E%3Cstop offset='55%25' stop-color='%231da1f2'/%3E%3Cstop offset='100%25' stop-color='%23004ea8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1280' height='720' fill='url(%23g1)'/%3E%3Cpolygon points='280,0 820,175 820,545 280,720' fill='url(%23beam)'/%3E%3Cpolygon points='460,55 960,115 960,605 460,665' fill='%23004c99' fill-opacity='0.25'/%3E%3Cg transform='translate(590,150)'%3E%3Cpolygon points='10,62 175,36 175,202 10,202' fill='url(%23pane)' stroke='%23bceeff' stroke-opacity='0.45' stroke-width='2'/%3E%3Cpolygon points='196,33 410,0 410,202 196,202' fill='url(%23pane)' stroke='%23bceeff' stroke-opacity='0.5' stroke-width='2'/%3E%3Cpolygon points='10,222 175,222 175,388 10,362' fill='url(%23pane)' stroke='%23bceeff' stroke-opacity='0.45' stroke-width='2'/%3E%3Cpolygon points='196,222 410,222 410,424 196,391' fill='url(%23pane)' stroke='%23bceeff' stroke-opacity='0.5' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E");
+body[data-wallpaper="wp-win7"] .desktop {
+  background-color: #0e6fc4;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3CradialGradient id='sky' cx='50%25' cy='48%25' r='68%25'%3E%3Cstop offset='0%25' stop-color='%238ef0ff'/%3E%3Cstop offset='28%25' stop-color='%232fb2f5'/%3E%3Cstop offset='66%25' stop-color='%230c67c2'/%3E%3Cstop offset='100%25' stop-color='%23052b6b'/%3E%3C/radialGradient%3E%3ClinearGradient id='swirl1' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0'/%3E%3Cstop offset='50%25' stop-color='%23bdf4ff' stop-opacity='0.34'/%3E%3Cstop offset='100%25' stop-color='%23ffffff' stop-opacity='0'/%3E%3C/linearGradient%3E%3ClinearGradient id='swirl2' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23003b8e' stop-opacity='0.45'/%3E%3Cstop offset='60%25' stop-color='%2363e2ff' stop-opacity='0.28'/%3E%3Cstop offset='100%25' stop-color='%23002561' stop-opacity='0.5'/%3E%3C/linearGradient%3E%3CradialGradient id='aura' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.78'/%3E%3Cstop offset='45%25' stop-color='%2378e8ff' stop-opacity='0.35'/%3E%3Cstop offset='100%25' stop-color='%231080e0' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='1280' height='720' fill='url(%23sky)'/%3E%3Cpath d='M-60,540 C280,310 560,620 1340,200 L1340,390 C680,680 340,470 -60,690 Z' fill='url(%23swirl1)'/%3E%3Cpath d='M-80,140 C380,420 790,120 1340,470 L1340,620 C760,260 360,540 -80,290 Z' fill='url(%23swirl2)'/%3E%3Ccircle cx='640' cy='350' r='220' fill='url(%23aura)'/%3E%3Cg transform='translate(545,255) scale(3)'%3E%3Cpath d='M12,17 C19,11 26,11 31,15 L27,31 C22,28 15,28 8,33 Z' fill='%23f25022' fill-opacity='0.9'/%3E%3Cpath d='M35,17 C42,21 49,21 56,16 L52,32 C45,37 38,37 31,33 Z' fill='%237fba00' fill-opacity='0.9'/%3E%3Cpath d='M7,37 C14,32 21,32 26,35 L22,51 C17,48 10,48 3,53 Z' fill='%2300a4ef' fill-opacity='0.9'/%3E%3Cpath d='M30,37 C37,41 44,41 51,36 L47,52 C40,57 33,57 26,53 Z' fill='%23ffb900' fill-opacity='0.9'/%3E%3C/g%3E%3C/svg%3E");
   background-size: cover;
   background-position: center;
 }
-body[data-wallpaper="wp-win10-light"] .desktop {
-  background: linear-gradient(135deg, #0078d7 0%, #37b4ff 48%, #c7eeff 100%);
+body[data-wallpaper="wp-nature"] .desktop {
+  background: linear-gradient(180deg, #3b9eff 0%, #8ad5ff 42%, #52b755 68%, #1e6b2a 100%);
 }
-body[data-wallpaper="wp-blue"] .desktop {
-  background: linear-gradient(135deg, #0b2447 0%, #19376d 50%, #005a9e 100%);
+body[data-wallpaper="wp-sunset"] .desktop {
+  background: radial-gradient(circle at 72% 30%, #ffb74d 0%, #e65100 35%, #4a148c 78%, #120030 100%);
 }
-body[data-wallpaper="wp-teal"] .desktop {
-  background: linear-gradient(135deg, #002b36 0%, #006666 55%, #004e64 100%);
+body[data-wallpaper="wp-night"] .desktop {
+  background: radial-gradient(circle at 30% 25%, #1e4d7b 0%, #0a1e38 55%, #020812 100%);
 }
-body[data-wallpaper="wp-dark"] .desktop {
-  background: linear-gradient(135deg, #111111 0%, #1f2937 60%, #0b1120 100%);
+body[data-wallpaper="wp-classic"] .desktop {
+  background: #008080;
 }
 
-/* Windows 10 Flat Crisp Buttons */
+/* Windows 7 Aero Buttons */
 .btn-primary, .btn-secondary, .btn-danger, .btn-sm {
-  border-radius: 0;
-  padding: 5px 12px;
+  border-radius: 3px;
+  padding: 5px 11px;
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
-  border: 1px solid transparent;
-  transition: background 0.12s;
+  border: 1px solid #707070;
+  transition: filter 0.12s;
 }
 .btn-primary {
-  background: var(--w10-blue);
-  color: #ffffff;
+  background: linear-gradient(180deg, #eaf6fd 0%, #d9f0fc 49%, #bee6fd 50%, #a7d9f5 100%);
+  color: #002e5b;
+  border-color: #3c7fb1;
 }
 .btn-primary:hover {
-  background: var(--w10-blue-hover);
+  filter: brightness(1.04);
 }
 .btn-secondary {
-  background: #e1e1e1;
+  background: linear-gradient(180deg, #f2f2f2 0%, #ebebeb 49%, #dddddd 50%, #cfcfcf 100%);
   color: #111111;
-  border-color: #adadad;
+  border-color: #8e8f8f;
 }
 .btn-secondary:hover {
-  background: #d5e8fa;
-  border-color: var(--w10-blue);
+  background: linear-gradient(180deg, #eaf6fd 0%, #bee6fd 100%);
+  border-color: #3c7fb1;
 }
 .btn-danger {
-  background: #d13438;
+  background: linear-gradient(180deg, #f48686 0%, #df4949 50%, #c62828 100%);
   color: #ffffff;
-}
-.btn-danger:hover {
-  background: #a4262c;
+  border-color: #8e1c1c;
 }
 .btn-sm {
-  padding: 4px 8px;
+  padding: 3px 8px;
   font-size: 11px;
 }
 
 /* =========================================================
-   1. WINDOWS 10 BOOT SCREEN
+   1. WINDOWS 7 BOOT SCREEN
    ========================================================= */
 .boot-screen {
   position: fixed;
@@ -123,71 +193,64 @@ body[data-wallpaper="wp-dark"] .desktop {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 24px;
-  transition: opacity 0.35s ease;
+  gap: 14px;
+  transition: opacity 0.4s ease;
 }
 .boot-screen.fade-out {
   opacity: 0;
   pointer-events: none;
 }
-.boot-spinner {
-  width: 28px;
-  height: 28px;
-  border: 3px dotted rgba(255, 255, 255, 0.35);
-  border-top-color: #ffffff;
-  border-right-color: #ffffff;
-  border-radius: 50%;
-  animation: spin 1s linear infinite;
+.w7-boot-flag {
+  animation: w7pulse 1.5s ease-in-out infinite;
+  filter: drop-shadow(0 0 18px rgba(72, 198, 255, 0.7));
 }
-.boot-sub {
-  font-size: 12px;
-  color: #a6a6a6;
-  letter-spacing: 0.4px;
+.w7-boot-text {
+  font-size: 20px;
+  font-weight: 300;
+  letter-spacing: 0.6px;
 }
-@keyframes spin {
-  to { transform: rotate(360deg); }
+.w7-boot-sub {
+  font-size: 11px;
+  color: #9ca3af;
+}
+@keyframes w7pulse {
+  0%, 100% { transform: scale(0.96); opacity: 0.88; }
+  50% { transform: scale(1.05); opacity: 1; }
 }
 
 /* =========================================================
-   2. WINDOWS 10 LOCK SCREEN
+   2. WINDOWS 7 LOGON / LOCK SCREEN
    ========================================================= */
 .lock-screen {
   position: fixed;
   inset: 0;
   z-index: 9000;
-  background: linear-gradient(135deg, #001833 0%, #004e8c 55%, #001f3f 100%);
+  background: radial-gradient(circle at 50% 35%, #2ba8e8 0%, #0c5da5 52%, #04254a 100%);
   color: #ffffff;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  padding: 36px 54px;
+  justify-content: center;
 }
-.lock-clock-box {
-  align-self: flex-end;
-}
-.lock-time {
-  font-size: 62px;
-  font-weight: 300;
-  line-height: 1;
-}
-.lock-date {
-  font-size: 20px;
-  font-weight: 300;
-  margin-top: 6px;
-}
-.lock-card {
+.w7-logon-center {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  width: 240px;
 }
-.lock-avatar {
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.22);
-  border: 2px solid rgba(255, 255, 255, 0.65);
+.w7-avatar-frame {
+  padding: 5px;
+  border-radius: 9px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(140, 210, 255, 0.25));
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+.w7-avatar-inner {
+  width: 66px;
+  height: 66px;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #0d6efd;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -195,39 +258,70 @@ body[data-wallpaper="wp-dark"] .desktop {
 .lock-username {
   font-size: 20px;
   font-weight: 400;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
 }
 .lock-pin-wrap input {
   width: 190px;
-  padding: 7px 10px;
-  border: 2px solid rgba(255, 255, 255, 0.7);
-  background: rgba(0, 0, 0, 0.45);
-  color: #ffffff;
-  font-size: 13px;
-  outline: none;
-}
-.lock-pin-wrap input:focus {
-  border-color: #ffffff;
+  padding: 6px 9px;
+  border-radius: 3px;
+  border: 1px solid #9bd2f5;
   background: #ffffff;
   color: #111111;
+  font-size: 13px;
+  outline: none;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
 }
 .lock-error {
-  color: #ffd6d6;
+  color: #ffe4e6;
   font-size: 12px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
 }
-.w10-signin-btn {
-  padding: 7px 26px;
-  background: rgba(255, 255, 255, 0.22);
+.w7-signin-btn {
+  padding: 6px 22px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  background: linear-gradient(180deg, #5cc2ff 0%, #1982d8 52%, #0f5fa8 100%);
   color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.75);
   font-size: 13px;
+  font-weight: 600;
   cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
 }
-.w10-signin-btn:hover {
-  background: rgba(255, 255, 255, 0.35);
+.w7-signin-btn:hover {
+  filter: brightness(1.1);
+}
+.w7-logon-footer {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.w7-logon-clock {
+  font-size: 12px;
+  color: #dbeafe;
+}
+.w7-logon-brand {
+  font-size: 16px;
+  font-weight: 300;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+}
+.w7-logon-power {
+  width: 34px;
+  height: 28px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  background: linear-gradient(180deg, #ee6e6e 0%, #c62828 100%);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* =========================================================
-   3. WINDOWS 10 DESKTOP & PURE DESKTOP ICONS (NO MOBILE BOXES)
+   3. WINDOWS 7 DESKTOP, ICONS & DESKTOP GADGETS
    ========================================================= */
 .desktop {
   position: relative;
@@ -241,7 +335,7 @@ body[data-wallpaper="wp-dark"] .desktop {
   position: absolute;
   top: 6px;
   left: 6px;
-  right: 6px;
+  right: 145px;
   bottom: calc(var(--tb-height) + 6px);
   display: flex;
   flex-direction: column;
@@ -253,23 +347,20 @@ body[data-wallpaper="wp-dark"] .desktop {
 .desktop-icon {
   width: 74px;
   padding: 5px 4px;
-  border-radius: 0;
+  border-radius: 3px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
   cursor: pointer;
   color: #ffffff;
   text-align: center;
   border: 1px solid transparent;
 }
 .desktop-icon:hover {
-  background: rgba(255, 255, 255, 0.14);
-  border-color: rgba(255, 255, 255, 0.32);
-}
-.desktop-icon.selected {
-  background: rgba(0, 120, 215, 0.35);
-  border-color: rgba(120, 198, 255, 0.8);
+  background: linear-gradient(180deg, rgba(220, 240, 255, 0.34), rgba(155, 205, 250, 0.2));
+  border-color: rgba(210, 235, 255, 0.72);
+  box-shadow: inset 0 0 2px rgba(255, 255, 255, 0.55);
 }
 .desktop-icon-glyph {
   width: 38px;
@@ -277,24 +368,85 @@ body[data-wallpaper="wp-dark"] .desktop {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: transparent;
   filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
 }
 .desktop-icon-glyph svg {
-  width: 34px;
-  height: 34px;
+  width: 35px;
+  height: 35px;
   display: block;
 }
 .desktop-icon-label {
   font-size: 11px;
   line-height: 1.2;
   color: #ffffff;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95), 0 0 4px rgba(0, 0, 0, 0.85);
+  text-shadow: 0 1px 2px #000000, 0 0 4px rgba(0, 0, 0, 0.9);
   word-break: break-word;
 }
 
+/* Windows 7 Desktop Gadgets */
+.w7-gadgets {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 2;
+  width: 126px;
+}
+.w7-gadget-card {
+  background: rgba(12, 26, 44, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 8px;
+  padding: 8px;
+  color: #ffffff;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+.w7-gadget-close {
+  position: absolute;
+  top: 2px;
+  right: 5px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 14px;
+  cursor: pointer;
+}
+.w7-gadget-close:hover {
+  color: #ff6b6b;
+}
+.w7-gadget-sub {
+  font-size: 10.5px;
+  color: #e2e8f0;
+  margin-top: 2px;
+}
+.w7-meter-title {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #7dd3fc;
+  margin-bottom: 5px;
+}
+.w7-meter-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+}
+.w7-meter-bar {
+  height: 7px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 3px;
+}
+.w7-meter-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #22c55e, #86efac);
+}
+
 /* =========================================================
-   4. SHARP WINDOWS 10 MULTI-WINDOW SYSTEM
+   4. AUTHENTIC WINDOWS 7 AERO GLASS WINDOWS
    ========================================================= */
 .windows-layer {
   position: absolute;
@@ -307,11 +459,11 @@ body[data-wallpaper="wp-dark"] .desktop {
 }
 .os-window {
   position: absolute;
-  background: var(--win-bg);
-  color: var(--win-text);
-  border: 1px solid #767676;
-  border-radius: 0;
-  box-shadow: var(--shadow-win);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, var(--aero-glass) 28px, var(--aero-glass) 100%);
+  border: 1px solid var(--aero-border);
+  border-radius: 7px 7px 4px 4px;
+  box-shadow: var(--shadow-win), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  padding: 0 5px 5px 5px;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -319,35 +471,28 @@ body[data-wallpaper="wp-dark"] .desktop {
   min-width: 280px;
   min-height: 200px;
 }
-.os-window.focused {
-  border-color: var(--w10-blue);
-}
 .os-window.maximized {
   top: 0 !important;
   left: 0 !important;
   width: 100% !important;
   height: 100% !important;
-  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 2px 2px 2px;
 }
 .os-window.minimized {
   display: none !important;
 }
 .win-titlebar {
-  height: 30px;
-  background: var(--win-titlebar);
-  color: #444444;
+  height: 28px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 0 0 8px;
+  padding: 0 2px 0 5px;
   cursor: move;
   flex-shrink: 0;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  color: #0a1f36;
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.9), 0 0 10px rgba(255, 255, 255, 0.85);
   touch-action: none;
-}
-.os-window.focused .win-titlebar {
-  background: var(--win-titlebar-active);
-  color: #ffffff;
 }
 .win-title-left {
   display: flex;
@@ -364,41 +509,57 @@ body[data-wallpaper="wp-dark"] .desktop {
   flex-shrink: 0;
 }
 .win-title-icon svg {
-  width: 15px;
-  height: 15px;
+  width: 16px;
+  height: 16px;
 }
 .win-title-text {
   font-size: 12px;
-  font-weight: 400;
+  font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* Iconic Windows 7 Joined Aero Control Buttons */
 .win-controls {
   display: flex;
-  align-items: stretch;
-  height: 100%;
+  align-items: flex-start;
+  height: 21px;
+  margin-top: -6px;
+  border: 1px solid rgba(0, 0, 0, 0.45);
+  border-top: none;
+  border-radius: 0 0 4px 4px;
+  overflow: hidden;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 .win-ctrl-btn {
-  width: 38px;
-  height: 100%;
+  width: 28px;
+  height: 20px;
   border: none;
-  border-radius: 0;
-  background: transparent;
-  color: inherit;
-  font-size: 12px;
+  border-right: 1px solid rgba(0, 0, 0, 0.32);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(190, 218, 240, 0.45) 50%, rgba(145, 185, 218, 0.5) 100%);
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+  font-size: 11px;
+  font-weight: 700;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 .win-ctrl-btn:hover {
-  background: rgba(255, 255, 255, 0.18);
+  background: linear-gradient(180deg, #b8e2ff 0%, #3aa0f0 52%, #1d75c4 100%);
+}
+.win-ctrl-btn.close {
+  width: 40px;
+  border-right: none;
+  background: linear-gradient(180deg, #f0958b 0%, #e04c3e 48%, #c72b1e 52%, #d84b3e 100%);
 }
 .win-ctrl-btn.close:hover {
-  background: #e81123;
-  color: #ffffff;
+  background: linear-gradient(180deg, #ffb4ab 0%, #f23c2c 50%, #b71c1c 100%);
+  box-shadow: 0 0 8px rgba(255, 80, 70, 0.85);
 }
+
 .win-body {
   flex: 1;
   overflow: hidden;
@@ -406,6 +567,8 @@ body[data-wallpaper="wp-dark"] .desktop {
   flex-direction: column;
   position: relative;
   background: var(--win-bg);
+  border: 1px solid rgba(25, 55, 90, 0.55);
+  border-radius: 2px;
 }
 .win-resize-handle {
   position: absolute;
@@ -416,14 +579,13 @@ body[data-wallpaper="wp-dark"] .desktop {
   cursor: nwse-resize;
   touch-action: none;
   z-index: 20;
-  background: linear-gradient(135deg, transparent 58%, rgba(0, 0, 0, 0.28) 58%);
 }
 .os-window.maximized .win-resize-handle {
   display: none;
 }
 
 /* =========================================================
-   5. AUTHENTIC WINDOWS 10 TASKBAR
+   5. AUTHENTIC WINDOWS 7 AERO GLASS TASKBAR & START ORB
    ========================================================= */
 .taskbar {
   position: absolute;
@@ -431,324 +593,88 @@ body[data-wallpaper="wp-dark"] .desktop {
   right: 0;
   bottom: 0;
   height: var(--tb-height);
-  background: var(--tb-bg);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, var(--aero-tb) 14%, rgba(6, 20, 38, 0.92) 55%, var(--aero-tb) 100%);
   color: #ffffff;
   display: flex;
-  align-items: stretch;
+  align-items: center;
   justify-content: space-between;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(205, 236, 255, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
   z-index: 500;
 }
 .taskbar-main {
   flex: 1;
+  height: 100%;
   display: flex;
-  align-items: stretch;
+  align-items: center;
   justify-content: flex-start;
+  gap: 4px;
+  padding-left: 4px;
   overflow-x: auto;
   scrollbar-width: none;
 }
 .taskbar-main::-webkit-scrollbar {
   display: none;
 }
-.tb-start {
-  width: 44px;
-  height: 100%;
+
+/* Iconic Round Windows 7 Start Orb */
+.w7-start-orb {
+  width: 40px;
+  height: 40px;
   border: none;
-  border-radius: 0;
+  border-radius: 50%;
   background: transparent;
-  color: #ffffff;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  margin-right: 4px;
+  transition: filter 0.15s, transform 0.1s;
 }
-.tb-start:hover, .tb-start.active {
-  background: rgba(255, 255, 255, 0.12);
-  color: #4cc2ff;
-}
-
-/* Classic White Windows 10 Taskbar Search Box */
-.tb-search-box {
-  width: 158px;
-  background: #ffffff;
-  color: #111111;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 0 9px;
-  border-top: 1px solid #d1d1d1;
-  border-right: 1px solid #333333;
-  flex-shrink: 0;
-}
-.tb-search-icon {
-  color: #444444;
-  flex-shrink: 0;
-}
-.tb-search-box input {
-  width: 100%;
-  border: none;
-  outline: none;
-  background: transparent;
-  color: #111111;
-  font-size: 12px;
-}
-.tb-search-box input::placeholder {
-  color: #666666;
+.w7-start-orb:hover, .w7-start-orb.active {
+  filter: drop-shadow(0 0 8px rgba(100, 215, 255, 0.95)) brightness(1.12);
 }
 
 .taskbar-apps {
   display: flex;
-  align-items: stretch;
+  align-items: center;
+  gap: 3px;
   height: 100%;
 }
 .tb-app-btn {
-  height: 100%;
-  min-width: 42px;
-  max-width: 136px;
-  padding: 0 10px;
-  border: none;
-  border-radius: 0;
+  height: 36px;
+  min-width: 44px;
+  max-width: 132px;
+  padding: 0 9px;
+  border-radius: 3px;
+  border: 1px solid transparent;
   background: transparent;
-  color: #f3f3f3;
+  color: #ffffff;
   font-size: 11px;
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
   cursor: pointer;
-  position: relative;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .tb-app-btn:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.38), rgba(145, 210, 255, 0.2));
+  border-color: rgba(255, 255, 255, 0.45);
 }
-.tb-app-btn.running::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 6px;
-  right: 6px;
-  height: 2px;
-  background: #76b9ed;
+.tb-app-btn.running {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.25), rgba(100, 165, 225, 0.16));
+  border-color: rgba(255, 255, 255, 0.35);
 }
 .tb-app-btn.active {
-  background: rgba(255, 255, 255, 0.18);
-}
-.tb-app-btn.active::after {
-  left: 0;
-  right: 0;
-  height: 2.5px;
-  background: #4cc2ff;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.56) 0%, rgba(125, 198, 255, 0.42) 52%, rgba(65, 148, 225, 0.45) 100%);
+  border-color: rgba(220, 245, 255, 0.85);
+  box-shadow: inset 0 0 4px rgba(255, 255, 255, 0.65);
 }
 .tb-app-icon {
-  width: 18px;
-  height: 18px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-.tb-app-icon svg {
-  width: 18px;
-  height: 18px;
-}
-
-/* Windows 10 System Tray */
-.taskbar-tray {
-  display: flex;
-  align-items: stretch;
-  flex-shrink: 0;
-}
-.tray-icons-group {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 0 6px;
-  color: #ffffff;
-}
-.tray-svg-wrap {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  font-size: 11px;
-}
-.tray-batt {
-  font-size: 11px;
-}
-.tray-lang {
-  display: flex;
-  align-items: center;
-  padding: 0 6px;
-  font-size: 11px;
-  color: #ffffff;
-}
-.tray-clock-btn {
-  border: none;
-  border-radius: 0;
-  background: transparent;
-  color: #ffffff;
-  padding: 0 8px;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  line-height: 1.25;
-}
-.tray-clock-btn:hover, .tray-ac-btn:hover {
-  background: rgba(255, 255, 255, 0.12);
-}
-#tray-clock {
-  font-size: 11px;
-}
-#tray-date {
-  font-size: 10px;
-}
-.tray-ac-btn {
-  width: 34px;
-  border: none;
-  border-radius: 0;
-  background: transparent;
-  color: #ffffff;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.tray-desktop-sliver {
-  width: 6px;
-  border: none;
-  border-left: 1px solid rgba(255, 255, 255, 0.25);
-  background: transparent;
-  cursor: pointer;
-}
-.tray-desktop-sliver:hover {
-  background: rgba(255, 255, 255, 0.2);
-}
-
-/* =========================================================
-   6. AUTHENTIC 3-COLUMN WINDOWS 10 START MENU
-   ========================================================= */
-.start-menu {
-  position: absolute;
-  left: 0;
-  bottom: var(--tb-height);
-  width: min(555px, 100vw);
-  height: min(322px, calc(100vh - var(--tb-height)));
-  background: var(--menu-bg);
-  color: #ffffff;
-  border-top: 1px solid var(--menu-border);
-  border-right: 1px solid var(--menu-border);
-  border-radius: 0;
-  box-shadow: var(--shadow-pop);
-  display: flex;
-  z-index: 600;
-}
-
-/* Column 1: Slim Rail */
-.w10-start-rail {
-  width: 44px;
-  background: rgba(18, 18, 18, 0.92);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  position: relative;
-  flex-shrink: 0;
-}
-.w10-rail-bottom {
-  display: flex;
-  flex-direction: column;
-}
-.w10-rail-btn {
-  width: 44px;
-  height: 40px;
-  border: none;
-  background: transparent;
-  color: #ffffff;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.w10-rail-btn:hover {
-  background: rgba(255, 255, 255, 0.14);
-}
-.w10-power-flyout {
-  position: absolute;
-  left: 0;
-  bottom: 40px;
-  width: 165px;
-  background: #2b2b2b;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow: var(--shadow-pop);
-  z-index: 620;
-}
-.w10-power-user {
-  padding: 8px 12px;
-  font-size: 11px;
-  color: #a6a6a6;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-.w10-power-item {
-  width: 100%;
-  border: none;
-  background: transparent;
-  color: #ffffff;
-  padding: 9px 12px;
-  font-size: 12px;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  cursor: pointer;
-  text-align: left;
-}
-.w10-power-item:hover {
-  background: var(--w10-blue);
-}
-
-/* Column 2: All Apps Vertical List */
-.w10-start-list-col {
-  width: 196px;
-  padding: 10px 6px 8px 10px;
-  display: flex;
-  flex-direction: column;
-  border-right: 1px solid rgba(255, 255, 255, 0.08);
-  overflow: hidden;
-  flex-shrink: 0;
-}
-.w10-col-title {
-  font-size: 11px;
-  font-weight: 600;
-  color: #d4d4d4;
-  padding: 2px 4px 6px;
-}
-.start-list {
-  flex: 1;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.start-list-item {
-  width: 100%;
-  border: none;
-  border-radius: 0;
-  background: transparent;
-  color: #ffffff;
-  padding: 5px 6px;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  cursor: pointer;
-  text-align: left;
-  font-size: 12px;
-}
-.start-list-item:hover {
-  background: rgba(255, 255, 255, 0.12);
-}
-.start-list-icon {
   width: 22px;
   height: 22px;
   display: inline-flex;
@@ -756,187 +682,370 @@ body[data-wallpaper="wp-dark"] .desktop {
   justify-content: center;
   flex-shrink: 0;
 }
-.start-list-icon svg {
-  width: 20px;
-  height: 20px;
+.tb-app-icon svg {
+  width: 22px;
+  height: 22px;
 }
 
-/* Column 3: Windows 10 Live Tiles */
-.w10-start-tiles-col {
-  flex: 1;
-  padding: 10px 12px;
-  overflow-y: auto;
+/* Windows 7 Notification Area */
+.taskbar-tray {
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+  flex-shrink: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
 }
-.w10-tiles-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-}
-.w10-tile {
-  height: 76px;
-  border: 2px solid transparent;
-  border-radius: 0;
+.tray-btn {
+  border: none;
+  background: transparent;
   color: #ffffff;
-  padding: 7px;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 11px;
+}
+.tray-btn:hover, .tray-clock-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+.tray-clock-btn {
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  padding: 0 9px;
+  cursor: pointer;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   align-items: center;
-  justify-content: space-between;
+  line-height: 1.2;
+}
+#tray-clock {
+  font-size: 11px;
+  font-weight: 600;
+}
+#tray-date {
+  font-size: 10px;
+}
+.tray-desktop-sliver {
+  width: 12px;
+  border: none;
+  border-left: 1px solid rgba(255, 255, 255, 0.5);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.08));
   cursor: pointer;
-  position: relative;
 }
-.w10-tile:hover {
-  border-color: rgba(255, 255, 255, 0.65);
+.tray-desktop-sliver:hover {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(140, 210, 255, 0.35));
 }
-.w10-tile-icon {
+
+/* =========================================================
+   6. AUTHENTIC 2-PANE WINDOWS 7 START MENU
+   ========================================================= */
+.start-menu {
+  position: absolute;
+  left: 2px;
+  bottom: var(--tb-height);
+  width: min(392px, calc(100vw - 4px));
+  height: min(334px, calc(100vh - var(--tb-height) - 4px));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.32) 0%, var(--aero-glass-dark) 18%, var(--aero-glass-dark) 100%);
+  border: 1px solid rgba(200, 234, 255, 0.72);
+  border-radius: 7px 7px 0 0;
+  padding: 6px;
+  box-shadow: var(--shadow-pop), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  display: flex;
+  gap: 6px;
+  z-index: 600;
+}
+
+/* Left White Pane */
+.w7-start-left {
   flex: 1;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.32);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.w7-start-programs {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.w7-prog-item {
+  width: 100%;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  color: #111111;
+  padding: 4px 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  text-align: left;
+  font-size: 12px;
+}
+.w7-prog-item:hover {
+  background: linear-gradient(180deg, #eff7ff 0%, #cde6ff 100%);
+  border-color: #7da2ce;
+}
+.w7-prog-icon {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.w7-prog-icon svg {
+  width: 21px;
+  height: 21px;
+}
+.w7-all-prog-btn {
+  border: none;
+  border-top: 1px solid #d9d9d9;
+  background: #f5f7fa;
+  color: #111111;
+  padding: 6px 10px;
+  text-align: left;
+  font-size: 11.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+.w7-all-prog-btn:hover {
+  background: #dbeeff;
+}
+.w7-all-arrow {
+  color: #1d70b8;
+  font-size: 12px;
+}
+.w7-search-wrap {
+  background: #eef3f8;
+  border-top: 1px solid #cfd8e3;
+  padding: 5px 6px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.w7-search-wrap input {
+  flex: 1;
+  border: 1px solid #9db4cc;
+  background: #ffffff;
+  color: #111111;
+  padding: 4px 6px;
+  font-size: 11.5px;
+  font-style: italic;
+  outline: none;
+}
+.w7-search-wrap input:focus {
+  font-style: normal;
+  border-color: #3c7fb1;
+}
+
+/* Right Aero Glass Pane */
+.w7-start-right {
+  width: 148px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  padding-top: 30px;
+  flex-shrink: 0;
+}
+.w7-start-avatar-box {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48px;
+  height: 48px;
+  padding: 3px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(145, 210, 255, 0.4));
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.w10-tile-icon svg {
-  width: 28px;
-  height: 28px;
+.w7-places-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  overflow-y: auto;
 }
-.w10-tile-label {
+.w7-place-item {
   width: 100%;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+  padding: 5px 8px;
   text-align: left;
-  font-size: 11px;
-  font-weight: 400;
-  white-space: nowrap;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+.w7-place-item:hover {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(140, 200, 255, 0.18));
+  border-color: rgba(220, 244, 255, 0.65);
+}
+.w7-place-sep {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.2);
+  margin: 4px 6px;
+}
+
+/* Shut Down Split Button */
+.w7-shutdown-wrap {
+  position: relative;
+  padding-top: 6px;
+}
+.w7-shutdown-group {
+  display: flex;
+  border: 1px solid rgba(205, 236, 255, 0.68);
+  border-radius: 3px;
   overflow: hidden;
-  text-overflow: ellipsis;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.32), rgba(20, 58, 98, 0.55));
+}
+.w7-shut-main {
+  flex: 1;
+  border: none;
+  border-right: 1px solid rgba(255, 255, 255, 0.3);
+  background: transparent;
+  color: #ffffff;
+  padding: 5px 8px;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+.w7-shut-arrow {
+  width: 24px;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 11px;
+}
+.w7-shut-main:hover, .w7-shut-arrow:hover {
+  background: rgba(120, 205, 255, 0.32);
+}
+.w7-power-flyout {
+  position: absolute;
+  right: 0;
+  bottom: 30px;
+  width: 132px;
+  background: #f5f5f5;
+  border: 1px solid #707070;
+  box-shadow: var(--shadow-pop);
+  padding: 3px;
+  z-index: 620;
+}
+.w7-power-item {
+  width: 100%;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #111111;
+  padding: 5px 10px;
+  text-align: left;
+  font-size: 12px;
+  cursor: pointer;
+}
+.w7-power-item:hover {
+  background: #d8ecff;
+  border-color: #7da2ce;
 }
 
 /* =========================================================
-   7. WINDOWS 10 ACTION CENTER, CALENDAR & CONTEXT MENU
+   7. FLYOUTS (Quick Control, Calendar, Context Menu, Dialog)
    ========================================================= */
-.quick-panel {
+.quick-panel, .calendar-popup {
   position: absolute;
-  top: 0;
-  right: 0;
-  bottom: var(--tb-height);
-  width: 285px;
-  background: var(--menu-bg);
-  color: #ffffff;
-  border-left: 1px solid var(--menu-border);
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  box-shadow: var(--shadow-pop);
+  right: 6px;
+  bottom: calc(var(--tb-height) + 4px);
+  width: 248px;
+  background: #ffffff;
+  color: #111111;
+  border: 4px solid var(--aero-glass);
+  border-radius: 6px;
+  padding: 10px;
+  box-shadow: var(--shadow-pop), inset 0 0 0 1px rgba(0, 0, 0, 0.25);
   z-index: 600;
 }
 .qp-header {
-  font-size: 13px;
-  font-weight: 600;
-  padding-bottom: 8px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-.qp-noti-area {
-  flex: 1;
-  padding: 10px 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.qp-noti-card {
-  background: rgba(255, 255, 255, 0.08);
-  padding: 9px 10px;
-  border-left: 3px solid var(--w10-blue);
-}
-.qp-noti-title {
-  font-size: 12px;
-  font-weight: 600;
-  margin-bottom: 3px;
-}
-.qp-noti-text {
-  font-size: 11px;
-  color: #cccccc;
-  line-height: 1.4;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #003399;
+  padding-bottom: 6px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #d9d9d9;
 }
 .qp-info-row {
   display: flex;
   justify-content: space-between;
-  font-size: 11px;
-  color: #d4d4d4;
-  padding-top: 6px;
+  font-size: 11.5px;
+  margin-bottom: 5px;
 }
-.qp-tiles-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 6px;
-}
-.qp-tile {
-  height: 56px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
-  padding: 7px 9px;
+.qp-btn-stack {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  align-items: flex-start;
-  cursor: pointer;
-  font-size: 11px;
+  gap: 5px;
+  margin-top: 8px;
 }
-.qp-tile:hover {
-  background: var(--w10-blue);
-  border-color: var(--w10-blue-light);
+.w7-aero-btn {
+  padding: 5px 8px;
+  border-radius: 3px;
+  border: 1px solid #8e8f8f;
+  background: linear-gradient(180deg, #f5f5f5 0%, #dfdfdf 100%);
+  color: #111111;
+  font-size: 11.5px;
+  cursor: pointer;
+  text-align: left;
+}
+.w7-aero-btn:hover {
+  background: linear-gradient(180deg, #eaf6fd 0%, #bee6fd 100%);
+  border-color: #3c7fb1;
 }
 
-/* Windows 10 Calendar Flyout */
-.calendar-popup {
-  position: absolute;
-  right: 0;
-  bottom: var(--tb-height);
-  width: 280px;
-  background: var(--menu-bg);
-  color: #ffffff;
-  border-top: 1px solid var(--menu-border);
-  border-left: 1px solid var(--menu-border);
-  padding: 14px;
-  box-shadow: var(--shadow-pop);
-  z-index: 600;
+/* Calendar Flyout */
+.cal-top {
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #d9d9d9;
 }
 .cal-clock-big {
-  font-size: 28px;
-  font-weight: 300;
+  font-size: 20px;
+  font-weight: 600;
+  color: #003399;
 }
 .cal-date-big {
-  font-size: 12px;
-  color: #76b9ed;
-  margin-top: 2px;
-}
-.cal-divider {
-  height: 1px;
-  background: rgba(255, 255, 255, 0.12);
-  margin: 10px 0;
+  font-size: 11px;
+  color: #555555;
 }
 .cal-nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 .cal-month-label {
-  font-size: 13px;
-  font-weight: 600;
-}
-.cal-nav-arrows {
-  display: flex;
-  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
 }
 .cal-nav-btn {
-  width: 26px;
-  height: 24px;
-  border: none;
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
+  width: 24px;
+  height: 22px;
+  border: 1px solid #b5b5b5;
+  background: #f3f3f3;
   cursor: pointer;
-}
-.cal-nav-btn:hover {
-  background: rgba(255, 255, 255, 0.22);
 }
 .cal-weekdays, .cal-days {
   display: grid;
@@ -946,42 +1055,44 @@ body[data-wallpaper="wp-dark"] .desktop {
   font-size: 11px;
 }
 .cal-weekdays span {
-  color: #aaaaaa;
-  padding: 3px 0;
+  font-weight: 700;
+  color: #555555;
 }
 .cal-day {
-  padding: 5px 0;
+  padding: 4px 0;
+  border-radius: 2px;
 }
 .cal-day.today {
-  background: var(--w10-blue);
-  color: #ffffff;
+  background: #d8ecff;
+  border: 1px solid #3c7fb1;
   font-weight: 700;
+  color: #003399;
 }
 
-/* Windows 10 Classic Light Context Menu */
+/* Classic Windows 7 Context Menu */
 .context-menu {
   position: absolute;
-  width: 195px;
-  background: #f2f2f2;
+  width: 196px;
+  background: #f5f5f5;
   color: #111111;
-  border: 1px solid #a0a0a0;
-  border-radius: 0;
-  padding: 3px 0;
-  box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.35);
+  border: 1px solid #979797;
+  padding: 3px;
+  box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.38);
   z-index: 700;
 }
 .ctx-item {
   width: 100%;
-  border: none;
+  border: 1px solid transparent;
   background: transparent;
   color: #111111;
   text-align: left;
-  padding: 6px 16px;
+  padding: 5px 14px;
   cursor: pointer;
   font-size: 12px;
 }
 .ctx-item:hover {
-  background: #91c9f7;
+  background: linear-gradient(180deg, #eff7ff 0%, #d1e8ff 100%);
+  border-color: #7da2ce;
 }
 .ctx-sep {
   height: 1px;
@@ -989,11 +1100,11 @@ body[data-wallpaper="wp-dark"] .desktop {
   margin: 3px 6px;
 }
 
-/* Modal & Toast */
+/* Windows 7 Aero Dialog */
 .os-modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.45);
+  background: rgba(0, 0, 0, 0.42);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1001,47 +1112,52 @@ body[data-wallpaper="wp-dark"] .desktop {
 }
 .os-modal {
   width: min(350px, 90vw);
-  background: #ffffff;
-  color: #111111;
-  border: 1px solid var(--w10-blue);
-  border-radius: 0;
-  padding: 16px;
+  background: var(--aero-glass);
+  border: 1px solid var(--aero-border);
+  border-radius: 6px;
+  padding: 0 5px 5px 5px;
   box-shadow: var(--shadow-win);
 }
 .os-modal-title {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--w10-blue);
-  margin-bottom: 6px;
+  padding: 6px 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #0a1f36;
+  text-shadow: 0 0 6px #ffffff;
+}
+.os-modal-body {
+  background: #ffffff;
+  border: 1px solid #828790;
+  border-bottom: none;
+  padding: 12px;
 }
 .os-modal-message {
   font-size: 12px;
-  color: #333333;
-  margin-bottom: 10px;
+  color: #222222;
+  margin-bottom: 8px;
   line-height: 1.4;
   white-space: pre-line;
 }
 .os-modal-input {
   width: 100%;
-  padding: 7px 9px;
-  border-radius: 0;
-  border: 1px solid #888888;
+  padding: 6px 8px;
+  border: 1px solid #7f9db9;
   background: #ffffff;
   color: #111111;
-  margin-bottom: 12px;
   outline: none;
 }
-.os-modal-input:focus {
-  border-color: var(--w10-blue);
-}
 .os-modal-actions {
+  background: #f0f0f0;
+  border: 1px solid #828790;
+  border-top: 1px solid #dfdfdf;
+  padding: 8px 10px;
   display: flex;
   justify-content: flex-end;
   gap: 8px;
 }
 .os-toast-container {
   position: fixed;
-  bottom: calc(var(--tb-height) + 10px);
+  bottom: calc(var(--tb-height) + 8px);
   right: 10px;
   z-index: 8500;
   display: flex;
@@ -1050,40 +1166,40 @@ body[data-wallpaper="wp-dark"] .desktop {
   pointer-events: none;
 }
 .os-toast {
-  background: #1f1f1f;
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-left: 3px solid var(--w10-blue);
-  padding: 9px 14px;
+  background: linear-gradient(180deg, #fffff0 0%, #f5f5dc 100%);
+  color: #111111;
+  border: 1px solid #767676;
+  border-radius: 4px;
+  padding: 7px 12px;
   font-size: 12px;
-  box-shadow: var(--shadow-pop);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
 }
 
 /* =========================================================
-   8. BASIC COMPUTER APPS (File Explorer, Notepad, Calc, Paint, Media, Settings)
+   8. WINDOWS 7 BUILT-IN APPS (Computer, Control Panel, Personalize, CMD, Sticky, Calc, Paint, Notepad, Media)
    ========================================================= */
 .app-toolbar {
   display: flex;
   align-items: center;
   gap: 5px;
   padding: 5px 8px;
-  background: #f5f6f7;
-  border-bottom: 1px solid #d9d9d9;
+  background: linear-gradient(180deg, #f7fbff 0%, #e4effa 100%);
+  border-bottom: 1px solid #b6c8dc;
   flex-wrap: wrap;
   flex-shrink: 0;
 }
 .app-statusbar {
   padding: 3px 10px;
   font-size: 11px;
-  color: #444444;
-  background: #f0f0f0;
-  border-top: 1px solid #d9d9d9;
+  color: #333333;
+  background: #f1f5fb;
+  border-top: 1px solid #c6d3e3;
   display: flex;
   justify-content: space-between;
   flex-shrink: 0;
 }
 
-/* File Explorer */
+/* Computer / Windows Explorer */
 .fm-layout {
   flex: 1;
   display: flex;
@@ -1092,8 +1208,8 @@ body[data-wallpaper="wp-dark"] .desktop {
 }
 .fm-sidebar {
   width: 142px;
-  background: #f7f7f7;
-  border-right: 1px solid #d9d9d9;
+  background: #f1f5fb;
+  border-right: 1px solid #c6d3e3;
   padding: 6px 4px;
   display: flex;
   flex-direction: column;
@@ -1101,22 +1217,25 @@ body[data-wallpaper="wp-dark"] .desktop {
   overflow-y: auto;
 }
 .fm-side-btn {
-  border: none;
+  border: 1px solid transparent;
   background: transparent;
   color: #111111;
   text-align: left;
-  padding: 6px 8px;
-  font-size: 12px;
+  padding: 5px 7px;
+  font-size: 11.5px;
   cursor: pointer;
   display: flex;
   align-items: center;
   gap: 7px;
+  border-radius: 2px;
 }
 .fm-side-btn:hover {
   background: #e5f3ff;
+  border-color: #b8d6fb;
 }
 .fm-side-btn.active {
-  background: #cce8ff;
+  background: linear-gradient(180deg, #dceeff 0%, #c1dfff 100%);
+  border-color: #7da2ce;
   font-weight: 600;
 }
 .fm-content {
@@ -1128,10 +1247,10 @@ body[data-wallpaper="wp-dark"] .desktop {
 .fm-path-bar {
   flex: 1;
   min-width: 120px;
-  padding: 4px 8px;
-  border: 1px solid #c8c8c8;
+  padding: 3px 8px;
+  border: 1px solid #a0b4c8;
   background: #ffffff;
-  font-size: 11px;
+  font-size: 11.5px;
 }
 .fm-grid {
   display: grid;
@@ -1140,20 +1259,22 @@ body[data-wallpaper="wp-dark"] .desktop {
 }
 .fm-item {
   border: 1px solid transparent;
-  padding: 8px 5px;
+  border-radius: 3px;
+  padding: 7px 5px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   cursor: pointer;
   text-align: center;
 }
 .fm-item:hover {
-  background: #e5f3ff;
+  background: #eff7ff;
+  border-color: #b8d6fb;
 }
 .fm-item.selected {
-  background: #cce8ff;
-  border-color: #99d1ff;
+  background: #d1e8ff;
+  border-color: #7da2ce;
 }
 .fm-item-icon {
   width: 34px;
@@ -1163,12 +1284,66 @@ body[data-wallpaper="wp-dark"] .desktop {
   justify-content: center;
 }
 .fm-item-icon svg {
-  width: 32px;
-  height: 32px;
+  width: 33px;
+  height: 33px;
 }
 .fm-item-name {
   font-size: 11px;
   word-break: break-word;
+}
+
+/* Windows 7 Hard Disk Drive Card in Computer */
+.w7-drive-section-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #1e395b;
+  border-bottom: 1px solid #d6e4f2;
+  padding-bottom: 3px;
+  margin-bottom: 8px;
+}
+.w7-drive-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.w7-drive-card {
+  width: 215px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.w7-drive-card:hover {
+  background: #eff7ff;
+  border-color: #7da2ce;
+}
+.w7-drive-info {
+  flex: 1;
+}
+.w7-drive-name {
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.w7-drive-bar {
+  height: 11px;
+  background: #e6e6e6;
+  border: 1px solid #b5b5b5;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 3px;
+}
+.w7-drive-fill {
+  height: 100%;
+  background: linear-gradient(180deg, #56c2ff 0%, #1b87d6 50%, #1368ad 100%);
+}
+.w7-drive-meta {
+  font-size: 10.5px;
+  color: #555555;
 }
 
 /* Notepad */
@@ -1181,32 +1356,35 @@ body[data-wallpaper="wp-dark"] .desktop {
   padding: 10px;
   background: #ffffff;
   color: #111111;
-  font-family: Consolas, ui-monospace, monospace;
+  font-family: Consolas, "Lucida Console", monospace;
   font-size: 13px;
   line-height: 1.5;
 }
 
-/* Windows 10 Calculator */
+/* Windows 7 Glossy Calculator */
 .calc-wrap {
   flex: 1;
   display: flex;
   flex-direction: column;
-  padding: 8px;
-  gap: 6px;
-  background: #f2f2f2;
+  padding: 9px;
+  gap: 8px;
+  background: linear-gradient(180deg, #edf4fc 0%, #d9e4f1 100%);
 }
 .calc-display {
-  background: transparent;
-  padding: 6px 8px;
+  background: linear-gradient(180deg, #e5effb 0%, #ffffff 100%);
+  border: 1px solid #8e9cad;
+  border-radius: 3px;
+  padding: 6px 10px;
   text-align: right;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12);
 }
 .calc-expr {
-  font-size: 12px;
-  color: #666666;
-  min-height: 16px;
+  font-size: 11px;
+  color: #556677;
+  min-height: 15px;
 }
 .calc-val {
-  font-size: 30px;
+  font-size: 26px;
   font-weight: 600;
   color: #111111;
   overflow: hidden;
@@ -1216,31 +1394,27 @@ body[data-wallpaper="wp-dark"] .desktop {
   flex: 1;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 3px;
+  gap: 5px;
 }
 .calc-btn {
-  border: 1px solid #e0e0e0;
-  border-radius: 0;
-  background: #fafafa;
-  color: #111111;
-  font-size: 16px;
+  border: 1px solid #8797aa;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #f7fbff 0%, #e5eef8 49%, #d5e2f0 50%, #e7f0fa 100%);
+  color: #1e395b;
+  font-size: 15px;
   font-weight: 600;
   cursor: pointer;
 }
 .calc-btn:hover {
-  background: #dadada;
+  background: linear-gradient(180deg, #fff5dc 0%, #ffe39e 50%, #ffd066 100%);
+  border-color: #d49a2a;
 }
 .calc-btn.op, .calc-btn.fn {
-  background: #f0f0f0;
-  font-weight: 400;
+  background: linear-gradient(180deg, #eef4fb 0%, #d5e1ef 50%, #c6d6e8 100%);
 }
 .calc-btn.eq {
-  background: var(--w10-blue);
-  color: #ffffff;
-  border-color: transparent;
-}
-.calc-btn.eq:hover {
-  background: var(--w10-blue-hover);
+  background: linear-gradient(180deg, #dbeeff 0%, #a9d4f7 50%, #8ec2f0 100%);
+  border-color: #3c7fb1;
 }
 
 /* Paint */
@@ -1266,14 +1440,14 @@ body[data-wallpaper="wp-dark"] .desktop {
   cursor: pointer;
 }
 .paint-swatch.active {
-  outline: 2px solid var(--w10-blue);
+  outline: 2px solid #0078d7;
   outline-offset: 1px;
 }
 
-/* Media Player */
+/* Windows Media Player */
 .media-stage {
   flex: 1;
-  background: #0c0c0c;
+  background: radial-gradient(circle at center, #0e2c4e 0%, #050d18 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1290,7 +1464,7 @@ body[data-wallpaper="wp-dark"] .desktop {
   max-width: 420px;
 }
 
-/* Settings */
+/* Control Panel & Personalize */
 .set-scroll {
   flex: 1;
   overflow-y: auto;
@@ -1298,31 +1472,143 @@ body[data-wallpaper="wp-dark"] .desktop {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  background: #f3f3f3;
+  background: #ffffff;
+}
+.cp-header {
+  font-size: 16px;
+  font-weight: 400;
+  color: #003399;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #d6e4f2;
+}
+.cp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  gap: 10px;
+}
+.cp-item {
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  padding: 8px;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  text-align: left;
+  cursor: pointer;
+}
+.cp-item:hover {
+  background: #eff7ff;
+  border-color: #b8d6fb;
+}
+.cp-item-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #0066cc;
+}
+.cp-item-desc {
+  font-size: 11px;
+  color: #555555;
+  margin-top: 2px;
 }
 .set-card {
-  background: #ffffff;
-  border: 1px solid #d9d9d9;
-  padding: 12px;
+  background: #f8fbff;
+  border: 1px solid #c6d3e3;
+  border-radius: 4px;
+  padding: 10px 12px;
 }
 .set-card h4 {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--w10-blue);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #003399;
   margin-bottom: 8px;
 }
 .set-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   flex-wrap: wrap;
 }
 .set-input {
   padding: 5px 8px;
-  border: 1px solid #999999;
+  border: 1px solid #7f9db9;
   background: #ffffff;
   color: #111111;
   font-size: 12px;
+}
+.pers-swatch {
+  width: 28px;
+  height: 24px;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+.pers-swatch.active {
+  outline: 2px solid #0066cc;
+  outline-offset: 2px;
+}
+
+/* Command Prompt (CMD) */
+.cmd-wrap {
+  flex: 1;
+  background: #0c0c0c;
+  color: #cccccc;
+  font-family: Consolas, "Lucida Console", monospace;
+  font-size: 12.5px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.cmd-output {
+  flex: 1;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  line-height: 1.45;
+}
+.cmd-input-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+.cmd-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Sticky Notes */
+.sticky-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #fff799;
+}
+.sticky-bar {
+  background: #f5e663;
+  padding: 4px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e0cf4a;
+}
+.sticky-area {
+  flex: 1;
+  width: 100%;
+  border: none;
+  outline: none;
+  resize: none;
+  padding: 10px;
+  background: transparent;
+  color: #222222;
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 /* =========================================================
@@ -1333,7 +1619,7 @@ body[data-wallpaper="wp-dark"] .desktop {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: #f3f3f3;
+  background: #f3f6fb;
 }
 .typ-controls {
   display: flex;
@@ -1341,13 +1627,13 @@ body[data-wallpaper="wp-dark"] .desktop {
   gap: 6px;
   flex-wrap: wrap;
   padding: 6px 10px;
-  background: #004e8c;
+  background: #0f3d6e;
   color: #ffffff;
   font-size: 11px;
 }
 .typ-controls select, .typ-controls button {
   padding: 4px 7px;
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.35);
   background: rgba(255, 255, 255, 0.14);
   color: #ffffff;
   font-size: 11px;
@@ -1363,11 +1649,11 @@ body[data-wallpaper="wp-dark"] .desktop {
   gap: 6px;
   padding: 6px 10px;
   background: #ffffff;
-  border-bottom: 1px solid #d9d9d9;
+  border-bottom: 1px solid #c6d3e3;
 }
 .typ-stat {
-  background: #f7f7f7;
-  border: 1px solid #d9d9d9;
+  background: #f4f8fd;
+  border: 1px solid #c6d3e3;
   padding: 4px 6px;
   text-align: center;
 }
@@ -1378,7 +1664,7 @@ body[data-wallpaper="wp-dark"] .desktop {
 .typ-stat-val {
   font-size: 15px;
   font-weight: 700;
-  color: var(--w10-blue);
+  color: #005a9e;
 }
 .typ-body {
   flex: 1;
@@ -1394,7 +1680,7 @@ body[data-wallpaper="wp-dark"] .desktop {
   max-height: 155px;
   overflow-y: auto;
   background: #ffffff;
-  border: 1px solid #b8b8b8;
+  border: 1px solid #9db4cc;
   padding: 10px 12px;
   font-size: 17px;
   line-height: 1.75;
@@ -1410,15 +1696,15 @@ body[data-wallpaper="wp-dark"] .desktop {
   font-weight: 700;
 }
 .typ-word.current-err {
-  background: #e81123;
+  background: #d32f2f;
   color: #ffffff;
   font-weight: 700;
 }
 .typ-word.done-ok {
-  color: #107c10;
+  color: #1b8a2f;
 }
 .typ-word.done-err {
-  color: #d13438;
+  color: #d32f2f;
   text-decoration: underline;
 }
 .typ-input-row {
@@ -1430,14 +1716,14 @@ body[data-wallpaper="wp-dark"] .desktop {
   flex: 1;
   padding: 8px 10px;
   font-size: 16px;
-  border: 2px solid var(--w10-blue);
+  border: 2px solid #1d70b8;
   background: #ffffff;
   color: #111111;
   outline: none;
 }
 .typ-result-card {
   background: #ffffff;
-  border: 2px solid #107c10;
+  border: 2px solid #2e7d32;
   padding: 10px 12px;
   display: flex;
   flex-direction: column;
@@ -1469,7 +1755,7 @@ body[data-wallpaper="wp-dark"] .desktop {
 }
 .xl-ribbon button, .xl-ribbon select {
   padding: 4px 7px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   background: rgba(255, 255, 255, 0.14);
   color: #ffffff;
   font-size: 11px;
@@ -1484,26 +1770,26 @@ body[data-wallpaper="wp-dark"] .desktop {
   align-items: center;
   gap: 6px;
   padding: 4px 8px;
-  background: #f3f3f3;
-  border-bottom: 1px solid #d4d4d4;
+  background: #eef3f8;
+  border-bottom: 1px solid #c6d3e3;
 }
 .xl-cell-ref {
   width: 52px;
   text-align: center;
   font-weight: 700;
   font-size: 12px;
-  padding: 4px;
-  border: 1px solid #c8c8c8;
+  padding: 3px;
+  border: 1px solid #a0b4c8;
   background: #ffffff;
   color: #217346;
 }
 .xl-fx-input {
   flex: 1;
   padding: 4px 8px;
-  border: 1px solid #c8c8c8;
+  border: 1px solid #a0b4c8;
   background: #ffffff;
   color: #111111;
-  font-family: Consolas, ui-monospace, monospace;
+  font-family: Consolas, monospace;
   font-size: 12px;
   outline: none;
 }
@@ -1519,9 +1805,9 @@ body[data-wallpaper="wp-dark"] .desktop {
   font-size: 12px;
 }
 .xl-table th {
-  background: #e6e6e6;
-  color: #333333;
-  border: 1px solid #c8c8c8;
+  background: linear-gradient(180deg, #f3f7fc 0%, #dfe8f3 100%);
+  color: #334155;
+  border: 1px solid #b8c6d8;
   padding: 3px 6px;
   font-weight: 600;
   position: sticky;
@@ -1536,7 +1822,7 @@ body[data-wallpaper="wp-dark"] .desktop {
   z-index: 3;
 }
 .xl-table td {
-  border: 1px solid #d4d4d4;
+  border: 1px solid #d4dde8;
   padding: 3px 6px;
   height: 25px;
   white-space: nowrap;
