@@ -1,5 +1,5 @@
 /* =========================================================
-   SmartPC OS - Basic Computer Apps
+   SmartPC - Windows 10 Built-in Apps
    (This PC, Recycle Bin, Notepad, Calculator, Paint, Media, Settings)
    ========================================================= */
 (function () {
@@ -8,8 +8,14 @@
   const OS = window.SmartPC;
   if (!OS) return;
 
+  function smallIcon(key) {
+    return '<span style="width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">' +
+      OS.getIconSvg(key) +
+      "</span>";
+  }
+
   /* =========================================================
-     1. THIS PC (FILE MANAGER) & RECYCLE BIN
+     1. THIS PC (FILE EXPLORER) & RECYCLE BIN
      ========================================================= */
   function mountFileManager(body, winObj, launchParams, defaultFolder) {
     let currentFolder = (launchParams && launchParams.folderId) || defaultFolder || "documents";
@@ -20,8 +26,8 @@
       '<div class="app-toolbar">' +
       '  <button class="btn-secondary btn-sm" data-fm="up" type="button">&uarr; Up</button>' +
       '  <div class="fm-path-bar" data-fm="path">This PC</div>' +
-      '  <button class="btn-primary btn-sm" data-fm="new-folder" type="button">+ Folder</button>' +
-      '  <button class="btn-secondary btn-sm" data-fm="new-file" type="button">+ Text</button>' +
+      '  <button class="btn-primary btn-sm" data-fm="new-folder" type="button">+ New Folder</button>' +
+      '  <button class="btn-secondary btn-sm" data-fm="new-file" type="button">+ Text File</button>' +
       '  <button class="btn-secondary btn-sm" data-fm="open" type="button">Open</button>' +
       '  <button class="btn-secondary btn-sm" data-fm="rename" type="button">Rename</button>' +
       '  <button class="btn-secondary btn-sm" data-fm="export" type="button">Export</button>' +
@@ -83,7 +89,7 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "fm-side-btn" + (currentFolder === sf.id ? " active" : "");
-        btn.innerHTML = sf.icon + " " + OS.escapeHtml(sf.name);
+        btn.innerHTML = smallIcon(sf.iconKey || "folder") + "<span>" + OS.escapeHtml(sf.name) + "</span>";
         btn.onclick = function () {
           folderHistory = [];
           currentFolder = sf.id;
@@ -98,7 +104,7 @@
       const isRecycle = currentFolder === "recycle";
       renderSidebar();
       pathEl.textContent = getFullPath(currentFolder);
-      winObj.setTitle(isRecycle ? "Recycle Bin" : "This PC - " + getFolderName(currentFolder));
+      winObj.setTitle(isRecycle ? "Recycle Bin" : "File Explorer - " + getFolderName(currentFolder));
 
       btnNewFolder.classList.toggle("hidden", isRecycle);
       btnNewFile.classList.toggle("hidden", isRecycle);
@@ -118,7 +124,7 @@
       if (items.length === 0) {
         gridEl.innerHTML =
           '<div style="grid-column:1/-1;padding:26px;text-align:center;color:var(--win-muted);">' +
-          (isRecycle ? "Recycle Bin khali hai." : "Yeh folder abhi khali hai. Upar + Folder ya + Text se naya banayein.") +
+          (isRecycle ? "Recycle Bin is empty." : "This folder is empty.") +
           "</div>";
         return;
       }
@@ -126,16 +132,16 @@
       items.forEach(function (node) {
         const card = document.createElement("div");
         card.className = "fm-item" + (selectedId === node.id ? " selected" : "");
-        const icon =
+        const iconKey =
           node.type === "folder"
-            ? "&#x1F4C1;"
+            ? "folder"
             : node.ext === "csv"
-            ? "&#x1F4CA;"
+            ? "file_csv"
             : node.ext === "png" || node.ext === "jpg"
-            ? "&#x1F5BC;"
-            : "&#x1F4C4;";
+            ? "file_img"
+            : "file_txt";
         card.innerHTML =
-          '<div class="fm-item-icon">' + icon + "</div>" +
+          '<div class="fm-item-icon">' + OS.getIconSvg(iconKey) + "</div>" +
           '<div class="fm-item-name">' + OS.escapeHtml(node.name) + "</div>";
 
         card.onclick = function () {
@@ -194,18 +200,18 @@
       OS.prompt("New Folder", "Folder ka naam likhein:", "New Folder").then(function (name) {
         if (name && name.trim()) {
           OS.fs.createFolder(currentFolder, name.trim());
-          OS.toast("Folder bana diya gaya");
+          OS.toast("New folder created");
         }
       });
     };
 
     btnNewFile.onclick = function () {
-      OS.prompt("New Text File", "File ka naam likhein (.txt):", "Note.txt").then(function (name) {
+      OS.prompt("New Text Document", "File ka naam likhein (.txt):", "New Text Document.txt").then(function (name) {
         if (name && name.trim()) {
           const clean = name.trim().includes(".") ? name.trim() : name.trim() + ".txt";
           const created = OS.fs.saveFile(currentFolder, clean, "");
           selectedId = created.id;
-          OS.toast("File ban gayi");
+          OS.toast("Text file created");
         }
       });
     };
@@ -222,7 +228,7 @@
       OS.prompt("Rename", "Naya naam likhein:", node.name).then(function (name) {
         if (name && name.trim()) {
           OS.fs.rename(node.id, name.trim());
-          OS.toast("Naam badal diya gaya");
+          OS.toast("Renamed successfully");
         }
       });
     };
@@ -252,7 +258,7 @@
       }
       OS.fs.restore(selectedId);
       selectedId = null;
-      OS.toast("Item wapas restore ho gaya");
+      OS.toast("Item restored");
     };
 
     btnDelete.onclick = function () {
@@ -273,21 +279,21 @@
       } else {
         OS.fs.moveToRecycle(node.id);
         selectedId = null;
-        OS.toast("Recycle Bin mein bhej diya gaya");
+        OS.toast("Moved to Recycle Bin");
       }
     };
 
     btnEmpty.onclick = function () {
       const items = OS.fs.list("recycle");
       if (items.length === 0) {
-        OS.toast("Recycle Bin pehle se khali hai");
+        OS.toast("Recycle Bin is already empty");
         return;
       }
       OS.confirm("Empty Recycle Bin", "Saari " + items.length + " files hamesha ke liye delete karein?", "Empty Bin").then(function (ok) {
         if (ok) {
           OS.fs.emptyRecycle();
           selectedId = null;
-          OS.toast("Recycle Bin khali ho gaya");
+          OS.toast("Recycle Bin emptied");
         }
       });
     };
@@ -313,11 +319,9 @@
     id: "files",
     title: "This PC",
     shortTitle: "This PC",
-    keywords: "file manager explorer folder documents",
-    icon: "&#x1F4BB;",
-    color: "#0284c7",
+    keywords: "file explorer manager folder documents computer",
     width: 660,
-    height: 360,
+    height: 350,
     singleInstance: true,
     mount: function (body, winObj, params) {
       return mountFileManager(body, winObj, params, "documents");
@@ -329,10 +333,8 @@
     title: "Recycle Bin",
     shortTitle: "Recycle Bin",
     keywords: "trash bin delete restore",
-    icon: "&#x1F5D1;",
-    color: "#475569",
     width: 620,
-    height: 350,
+    height: 340,
     singleInstance: true,
     mount: function (body, winObj, params) {
       return mountFileManager(body, winObj, params, "recycle");
@@ -347,10 +349,8 @@
     title: "Notepad",
     shortTitle: "Notepad",
     keywords: "text editor notes write txt",
-    icon: "&#x1F4DD;",
-    color: "#2563eb",
     width: 580,
-    height: 350,
+    height: 345,
     mount: function (body, winObj, launchParams) {
       let currentFileId = null;
       let currentFileName = "Untitled.txt";
@@ -362,12 +362,12 @@
         '  <button class="btn-primary btn-sm" data-np="save" type="button">Save</button>' +
         '  <button class="btn-secondary btn-sm" data-np="saveas" type="button">Save As</button>' +
         '  <button class="btn-secondary btn-sm" data-np="export" type="button">Export .txt</button>' +
-        '  <button class="btn-secondary btn-sm" data-np="wrap" type="button">Wrap: ON</button>' +
+        '  <button class="btn-secondary btn-sm" data-np="wrap" type="button">Word Wrap: ON</button>' +
         "</div>" +
         '<textarea class="np-textarea" placeholder="Yahaan apna text ya notes likhein..."></textarea>' +
         '<div class="app-statusbar">' +
         '  <span data-np="file">Untitled.txt</span>' +
-        '  <span data-np="stats">Lines: 1 | Words: 0 | Chars: 0</span>' +
+        '  <span data-np="stats">Ln 1 | Words: 0 | Chars: 0</span>' +
         "</div>";
 
       const ta = body.querySelector(".np-textarea");
@@ -379,9 +379,9 @@
         const text = ta.value;
         const lines = text ? text.split("\n").length : 1;
         const words = text.trim() ? text.trim().split(/\s+/).length : 0;
-        statsLabel.textContent = "Lines: " + lines + " | Words: " + words + " | Chars: " + text.length;
+        statsLabel.textContent = "Ln " + lines + " | Words: " + words + " | Chars: " + text.length;
         fileLabel.textContent = currentFileName;
-        winObj.setTitle("Notepad - " + currentFileName);
+        winObj.setTitle(currentFileName + " - Notepad");
       }
 
       function loadFileById(fid) {
@@ -403,7 +403,7 @@
           OS.toast("Saved: " + currentFileName);
           return;
         }
-        OS.prompt("Save Document", "Documents folder mein kis naam se save karein?", currentFileName).then(function (name) {
+        OS.prompt("Save As", "Documents folder mein kis naam se save karein?", currentFileName).then(function (name) {
           if (!name || !name.trim()) return;
           const clean = name.trim().includes(".") ? name.trim() : name.trim() + ".txt";
           const saved = OS.fs.saveFile("documents", clean, ta.value, forceAsk ? null : currentFileId);
@@ -430,7 +430,7 @@
       wrapBtn.onclick = function () {
         wrapEnabled = !wrapEnabled;
         ta.style.whiteSpace = wrapEnabled ? "pre-wrap" : "pre";
-        wrapBtn.textContent = "Wrap: " + (wrapEnabled ? "ON" : "OFF");
+        wrapBtn.textContent = "Word Wrap: " + (wrapEnabled ? "ON" : "OFF");
       };
 
       if (launchParams && launchParams.fileId) {
@@ -453,22 +453,26 @@
   });
 
   /* =========================================================
-     3. CALCULATOR
+     3. WINDOWS 10 CALCULATOR
      ========================================================= */
   OS.registerApp({
     id: "calculator",
     title: "Calculator",
     shortTitle: "Calculator",
     keywords: "calc math numbers addition gst",
-    icon: "&#x1F5A9;",
-    color: "#0f766e",
-    width: 310,
-    height: 360,
+    width: 300,
+    height: 350,
     mount: function (body) {
       let current = "0";
       let previous = null;
       let operator = null;
       let resetNext = false;
+
+      const bsSvg =
+        '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;">' +
+        '<path d="M9,5 L21,5 L21,19 L9,19 L3,12 Z"/>' +
+        '<line x1="12" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="12" y2="15"/>' +
+        "</svg>";
 
       body.innerHTML =
         '<div class="calc-wrap">' +
@@ -478,7 +482,7 @@
         "  </div>" +
         '  <div class="calc-grid">' +
         '    <button class="calc-btn fn" data-k="C" type="button">C</button>' +
-        '    <button class="calc-btn fn" data-k="BS" type="button">&#x232B;</button>' +
+        '    <button class="calc-btn fn" data-k="BS" type="button" title="Backspace">' + bsSvg + "</button>" +
         '    <button class="calc-btn op" data-k="%" type="button">%</button>' +
         '    <button class="calc-btn op" data-k="/" type="button">&divide;</button>' +
         '    <button class="calc-btn" data-k="7" type="button">7</button>' +
@@ -622,21 +626,19 @@
   });
 
   /* =========================================================
-     4. PAINT (DRAWING STUDIO)
+     4. PAINT
      ========================================================= */
   OS.registerApp({
     id: "paint",
     title: "Paint",
     shortTitle: "Paint",
     keywords: "draw sketch canvas image png",
-    icon: "&#x1F3A8;",
-    color: "#db2777",
     width: 660,
-    height: 370,
+    height: 360,
     mount: function (body) {
-      const COLORS = ["#0f172a", "#dc2626", "#16a34a", "#2563eb", "#ca8a04", "#9333ea", "#ea580c", "#0891b2", "#ffffff"];
+      const COLORS = ["#000000", "#d13438", "#107c10", "#0078d7", "#ffb900", "#881798", "#ea580c", "#008272", "#ffffff"];
       let tool = "brush";
-      let color = "#0f172a";
+      let color = "#000000";
       let size = 4;
       let drawing = false;
       let lastX = 0;
@@ -647,8 +649,8 @@
         '  <button class="btn-primary btn-sm" data-pt="brush" type="button">Brush</button>' +
         '  <button class="btn-secondary btn-sm" data-pt="eraser" type="button">Eraser</button>' +
         '  <label style="font-size:11px;display:flex;align-items:center;gap:4px;">Size <input data-pt="size" type="range" min="1" max="28" value="4" style="width:70px;"></label>' +
-        '  <div data-pt="swatches" style="display:flex;align-items:center;gap:5px;"></div>' +
-        '  <input data-pt="picker" type="color" value="#0f172a" title="Custom Color" style="width:26px;height:24px;border:none;background:none;cursor:pointer;">' +
+        '  <div data-pt="swatches" style="display:flex;align-items:center;gap:4px;"></div>' +
+        '  <input data-pt="picker" type="color" value="#000000" title="Edit colors" style="width:24px;height:22px;border:1px solid #999;background:none;cursor:pointer;">' +
         '  <button class="btn-secondary btn-sm" data-pt="clear" type="button">Clear</button>' +
         '  <button class="btn-secondary btn-sm" data-pt="savepc" type="button">Save to PC</button>' +
         '  <button class="btn-primary btn-sm" data-pt="export" type="button">Export PNG</button>' +
@@ -753,7 +755,7 @@
       colorPicker.oninput = function () { color = colorPicker.value; tool = "brush"; updateToolButtons(); renderSwatches(); };
       body.querySelector('[data-pt="clear"]').onclick = function () {
         fillWhite();
-        OS.toast("Canvas saaf ho gaya");
+        OS.toast("Canvas cleared");
       };
       body.querySelector('[data-pt="savepc"]').onclick = function () {
         OS.prompt("Save Drawing", "Pictures folder mein file naam likhein:", "Drawing.png").then(function (name) {
@@ -780,20 +782,18 @@
     title: "Media Player",
     shortTitle: "Media",
     keywords: "music audio video photo gallery player",
-    icon: "&#x25B6;",
-    color: "#7c3aed",
     width: 600,
-    height: 360,
+    height: 350,
     mount: function (body, winObj, launchParams) {
       let activeObjectUrl = null;
 
       body.innerHTML =
         '<div class="app-toolbar">' +
         '  <label class="btn-primary btn-sm" style="cursor:pointer;">Open Audio / Video / Photo<input data-mp="file" type="file" accept="audio/*,video/*,image/*" class="hidden"></label>' +
-        '  <span data-mp="name" style="font-size:11px;color:var(--win-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Koi file select nahi hai</span>' +
+        '  <span data-mp="name" style="font-size:11px;color:var(--win-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">No file selected</span>' +
         "</div>" +
         '<div class="media-stage" data-mp="stage">' +
-        '  <div style="color:#94a3b8;text-align:center;font-size:13px;">Upar button dabakar phone se koi bhi Audio, Video ya Photo chala sakte hain.</div>' +
+        '  <div style="color:#a6a6a6;text-align:center;font-size:13px;">Upar button dabakar phone se koi bhi Audio, Video ya Photo chala sakte hain.</div>' +
         "</div>";
 
       const fileInput = body.querySelector('[data-mp="file"]');
@@ -821,8 +821,10 @@
         } else if (mime.startsWith("audio/")) {
           const box = document.createElement("div");
           box.style.textAlign = "center";
-          box.style.color = "#e2e8f0";
-          box.innerHTML = '<div style="font-size:44px;margin-bottom:8px;">&#x1F3B5;</div><div style="margin-bottom:12px;font-weight:700;">' + OS.escapeHtml(title) + "</div>";
+          box.style.color = "#ffffff";
+          box.innerHTML =
+            '<div style="margin-bottom:10px;"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#4cc2ff" stroke-width="1.8"><path d="M9,18 V5 L21,3 V16"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>' +
+            '<div style="margin-bottom:12px;font-weight:600;">' + OS.escapeHtml(title) + "</div>";
           const a = document.createElement("audio");
           a.src = url;
           a.controls = true;
@@ -858,17 +860,15 @@
   });
 
   /* =========================================================
-     6. SETTINGS (CONTROL PANEL)
+     6. WINDOWS 10 SETTINGS
      ========================================================= */
   OS.registerApp({
     id: "settings",
     title: "Settings",
     shortTitle: "Settings",
-    keywords: "control panel theme wallpaper pin password reset",
-    icon: "&#x2699;",
-    color: "#334155",
+    keywords: "control panel personalize wallpaper pin password reset",
     width: 600,
-    height: 365,
+    height: 355,
     singleInstance: true,
     mount: function (body) {
       const s = OS.getSettings();
@@ -876,42 +876,33 @@
       body.innerHTML =
         '<div class="set-scroll">' +
         '  <div class="set-card">' +
-        '    <h4>User Profile &amp; Lock PIN</h4>' +
+        '    <h4>Accounts &amp; Sign-in PIN</h4>' +
         '    <div class="set-row">' +
         '      <input class="set-input" data-st="username" value="' + OS.escapeHtml(s.username) + '" placeholder="User Name">' +
-        '      <input class="set-input" data-st="pin" type="password" inputmode="numeric" maxlength="12" value="' + OS.escapeHtml(s.pin) + '" placeholder="PIN (Khali = No Lock)">' +
+        '      <input class="set-input" data-st="pin" type="password" inputmode="numeric" maxlength="12" value="' + OS.escapeHtml(s.pin) + '" placeholder="PIN (Empty = No Lock)">' +
         '      <button class="btn-primary btn-sm" data-st="save-user" type="button">Save Profile</button>' +
         '      <button class="btn-secondary btn-sm" data-st="clear-pin" type="button">Remove PIN</button>' +
         "    </div>" +
         "  </div>" +
 
         '  <div class="set-card">' +
-        '    <h4>Desktop Theme</h4>' +
+        '    <h4>Personalization &mdash; Desktop Background</h4>' +
         '    <div class="set-row">' +
-        '      <button class="btn-secondary btn-sm" data-st-theme="win11" type="button">Windows 11 Modern</button>' +
-        '      <button class="btn-secondary btn-sm" data-st-theme="win10" type="button">Windows 10 Classic</button>' +
-        '      <button class="btn-secondary btn-sm" data-st-theme="dark" type="button">Dark Pro Studio</button>' +
-        "    </div>" +
-        "  </div>" +
-
-        '  <div class="set-card">' +
-        '    <h4>Desktop Wallpaper</h4>' +
-        '    <div class="set-row">' +
-        '      <button class="btn-secondary btn-sm" data-st-wp="wp-blue" type="button">Royal Blue</button>' +
+        '      <button class="btn-secondary btn-sm" data-st-wp="wp-win10" type="button">Windows 10 Hero</button>' +
+        '      <button class="btn-secondary btn-sm" data-st-wp="wp-win10-light" type="button">Windows 10 Light</button>' +
+        '      <button class="btn-secondary btn-sm" data-st-wp="wp-blue" type="button">Classic Blue</button>' +
         '      <button class="btn-secondary btn-sm" data-st-wp="wp-teal" type="button">Deep Teal</button>' +
-        '      <button class="btn-secondary btn-sm" data-st-wp="wp-purple" type="button">Night Purple</button>' +
-        '      <button class="btn-secondary btn-sm" data-st-wp="wp-sunset" type="button">Sunset</button>' +
         '      <button class="btn-secondary btn-sm" data-st-wp="wp-dark" type="button">Midnight Dark</button>' +
-        '      <label class="btn-primary btn-sm" style="cursor:pointer;">Gallery Photo<input data-st="wp-file" type="file" accept="image/*" class="hidden"></label>' +
+        '      <label class="btn-primary btn-sm" style="cursor:pointer;">Browse Photo<input data-st="wp-file" type="file" accept="image/*" class="hidden"></label>' +
         "    </div>" +
         "  </div>" +
 
         '  <div class="set-card">' +
-        '    <h4>System Info &amp; Storage</h4>' +
-        '    <div style="font-size:12px;color:var(--win-muted);margin-bottom:8px;">SmartPC OS v1.0 &bull; Offline Android APK &bull; OTG Keyboard &amp; Mouse Ready</div>' +
+        '    <h4>System &amp; Storage</h4>' +
+        '    <div style="font-size:12px;color:var(--win-muted);margin-bottom:8px;">SmartPC Windows 10 Edition &bull; Offline Android APK &bull; OTG Keyboard &amp; Mouse Ready</div>' +
         '    <div class="set-row">' +
         '      <button class="btn-secondary btn-sm" data-st="backup" type="button">Backup Data (.json)</button>' +
-        '      <button class="btn-danger btn-sm" data-st="reset" type="button">Factory Reset SmartPC</button>' +
+        '      <button class="btn-danger btn-sm" data-st="reset" type="button">Reset This PC</button>' +
         "    </div>" +
         "  </div>" +
         "</div>";
@@ -921,9 +912,6 @@
 
       function highlightActive() {
         const cur = OS.getSettings();
-        body.querySelectorAll("[data-st-theme]").forEach(function (b) {
-          b.className = b.getAttribute("data-st-theme") === cur.theme ? "btn-primary btn-sm" : "btn-secondary btn-sm";
-        });
         body.querySelectorAll("[data-st-wp]").forEach(function (b) {
           const active = !cur.customWallpaper && b.getAttribute("data-st-wp") === cur.wallpaper;
           b.className = active ? "btn-primary btn-sm" : "btn-secondary btn-sm";
@@ -941,22 +929,14 @@
       body.querySelector('[data-st="clear-pin"]').onclick = function () {
         pinInput.value = "";
         OS.updateSettings({ pin: "" });
-        OS.toast("Lock Screen PIN hata diya gaya");
+        OS.toast("Lock Screen PIN removed");
       };
-
-      body.querySelectorAll("[data-st-theme]").forEach(function (b) {
-        b.onclick = function () {
-          OS.updateSettings({ theme: b.getAttribute("data-st-theme") });
-          highlightActive();
-          OS.toast("Theme applied");
-        };
-      });
 
       body.querySelectorAll("[data-st-wp]").forEach(function (b) {
         b.onclick = function () {
           OS.updateSettings({ wallpaper: b.getAttribute("data-st-wp"), customWallpaper: "" });
           highlightActive();
-          OS.toast("Wallpaper applied");
+          OS.toast("Desktop background updated");
         };
       });
 
@@ -976,7 +956,7 @@
             const dataUrl = c.toDataURL("image/jpeg", 0.78);
             OS.updateSettings({ customWallpaper: dataUrl });
             highlightActive();
-            OS.toast("Custom wallpaper set ho gaya");
+            OS.toast("Custom wallpaper set");
           };
           img.src = reader.result;
         };
@@ -995,7 +975,7 @@
       };
 
       body.querySelector('[data-st="reset"]').onclick = function () {
-        OS.confirm("Factory Reset", "Kya aap SmartPC ka saara data (Files, Excel, Tally, Typing history) reset karna chahte hain?", "Reset").then(function (ok) {
+        OS.confirm("Reset This PC", "Kya aap SmartPC ka saara data (Files, Excel, Tally, Typing history) reset karna chahte hain?", "Reset").then(function (ok) {
           if (ok) OS.resetAllData();
         });
       };
