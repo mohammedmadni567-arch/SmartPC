@@ -1,86 +1,24 @@
 /* =========================================================
-   SmartPC OS - Complete Offline Stylesheet (Zero External Deps)
+   SmartPC - Authentic Windows 10 Stylesheet (100% Offline)
    ========================================================= */
 :root {
-  --bg-accent: #2563eb;
-  --bg-accent-hover: #1d4ed8;
-  --win-bg: #f8fafc;
+  --w10-blue: #0078d7;
+  --w10-blue-hover: #0063b1;
+  --w10-blue-light: #4cc2ff;
+  --win-bg: #f3f3f3;
   --win-surface: #ffffff;
-  --win-border: rgba(15, 23, 42, 0.22);
-  --win-titlebar: #e2e8f0;
-  --win-titlebar-active: #dbeafe;
-  --win-text: #0f172a;
-  --win-muted: #475569;
-  --tb-bg: rgba(15, 23, 42, 0.86);
-  --tb-text: #f8fafc;
-  --menu-bg: rgba(248, 250, 252, 0.96);
-  --menu-text: #0f172a;
-  --menu-border: rgba(148, 163, 184, 0.35);
-  --win-radius: 10px;
-  --tb-height: 44px;
-  --shadow-lg: 0 14px 36px rgba(2, 6, 23, 0.42);
-  --shadow-sm: 0 4px 14px rgba(2, 6, 23, 0.24);
-}
-
-/* Theme: Windows 10 Classic */
-body[data-theme="win10"] {
-  --win-radius: 2px;
-  --win-titlebar: #e5e7eb;
-  --win-titlebar-active: #0078d4;
-  --tb-bg: rgba(16, 20, 26, 0.96);
-  --menu-bg: rgba(24, 28, 36, 0.97);
-  --menu-text: #f8fafc;
+  --win-border: #b8b8b8;
+  --win-titlebar: #e6e6e6;
+  --win-titlebar-active: #0078d7;
+  --win-text: #111111;
+  --win-muted: #555555;
+  --bg-accent: #0078d7;
+  --tb-bg: rgba(16, 16, 16, 0.96);
+  --tb-height: 40px;
+  --menu-bg: rgba(31, 31, 31, 0.97);
   --menu-border: rgba(255, 255, 255, 0.14);
-}
-
-body[data-theme="win10"] .os-window.focused .win-titlebar {
-  color: #ffffff;
-}
-body[data-theme="win10"] .os-window.focused .win-ctrl-btn {
-  color: #ffffff;
-}
-body[data-theme="win10"] .taskbar-main {
-  justify-content: flex-start;
-}
-body[data-theme="win10"] .start-menu {
-  left: 6px;
-  transform: none;
-  border-radius: 3px;
-}
-
-/* Theme: Dark Pro Studio */
-body[data-theme="dark"] {
-  --bg-accent: #38bdf8;
-  --bg-accent-hover: #0ea5e9;
-  --win-bg: #0f172a;
-  --win-surface: #1e293b;
-  --win-border: rgba(148, 163, 184, 0.28);
-  --win-titlebar: #1e293b;
-  --win-titlebar-active: #0c4a6e;
-  --win-text: #f1f5f9;
-  --win-muted: #94a3b8;
-  --tb-bg: rgba(2, 6, 23, 0.94);
-  --menu-bg: rgba(15, 23, 42, 0.97);
-  --menu-text: #f1f5f9;
-  --menu-border: rgba(148, 163, 184, 0.24);
-  --win-radius: 10px;
-}
-
-/* Wallpapers */
-body[data-wallpaper="wp-blue"] .desktop {
-  background: radial-gradient(circle at 22% 28%, #1d4ed8 0%, #0f172a 55%, #020617 100%);
-}
-body[data-wallpaper="wp-teal"] .desktop {
-  background: linear-gradient(135deg, #042f2e 0%, #0f766e 48%, #0c4a6e 100%);
-}
-body[data-wallpaper="wp-purple"] .desktop {
-  background: radial-gradient(circle at 75% 25%, #6d28d9 0%, #1e1b4b 55%, #090d1f 100%);
-}
-body[data-wallpaper="wp-sunset"] .desktop {
-  background: linear-gradient(135deg, #1e1b4b 0%, #7c2d12 52%, #b45309 100%);
-}
-body[data-wallpaper="wp-dark"] .desktop {
-  background: radial-gradient(circle at 50% 30%, #1e293b 0%, #090d16 70%, #020617 100%);
+  --shadow-win: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --shadow-pop: 0 6px 22px rgba(0, 0, 0, 0.5);
 }
 
 * {
@@ -94,10 +32,10 @@ html, body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
   font-size: 13px;
   color: var(--win-text);
-  background: #0a192f;
+  background: #001833;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -112,31 +50,60 @@ input, textarea, select {
   display: none !important;
 }
 
-/* Buttons */
+/* =========================================================
+   AUTHENTIC WINDOWS 10 WALLPAPERS (100% Offline CSS/SVG)
+   ========================================================= */
+body[data-wallpaper="wp-win10"] .desktop {
+  background-color: #001a3a;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3CradialGradient id='g1' cx='62%25' cy='48%25' r='62%25'%3E%3Cstop offset='0%25' stop-color='%232bb2ff' stop-opacity='0.95'/%3E%3Cstop offset='32%25' stop-color='%230068c8' stop-opacity='0.72'/%3E%3Cstop offset='70%25' stop-color='%2300214d' stop-opacity='0.96'/%3E%3Cstop offset='100%25' stop-color='%23000c1e'/%3E%3C/radialGradient%3E%3ClinearGradient id='beam' x1='0' y1='0' x2='1' y2='0.3'%3E%3Cstop offset='0%25' stop-color='%23000d24' stop-opacity='0'/%3E%3Cstop offset='45%25' stop-color='%231890ff' stop-opacity='0.28'/%3E%3Cstop offset='100%25' stop-color='%238ce0ff' stop-opacity='0.82'/%3E%3C/linearGradient%3E%3ClinearGradient id='pane' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2388e5ff'/%3E%3Cstop offset='55%25' stop-color='%231da1f2'/%3E%3Cstop offset='100%25' stop-color='%23004ea8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1280' height='720' fill='url(%23g1)'/%3E%3Cpolygon points='280,0 820,175 820,545 280,720' fill='url(%23beam)'/%3E%3Cpolygon points='460,55 960,115 960,605 460,665' fill='%23004c99' fill-opacity='0.25'/%3E%3Cg transform='translate(590,150)'%3E%3Cpolygon points='10,62 175,36 175,202 10,202' fill='url(%23pane)' stroke='%23bceeff' stroke-opacity='0.45' stroke-width='2'/%3E%3Cpolygon points='196,33 410,0 410,202 196,202' fill='url(%23pane)' stroke='%23bceeff' stroke-opacity='0.5' stroke-width='2'/%3E%3Cpolygon points='10,222 175,222 175,388 10,362' fill='url(%23pane)' stroke='%23bceeff' stroke-opacity='0.45' stroke-width='2'/%3E%3Cpolygon points='196,222 410,222 410,424 196,391' fill='url(%23pane)' stroke='%23bceeff' stroke-opacity='0.5' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: cover;
+  background-position: center;
+}
+body[data-wallpaper="wp-win10-light"] .desktop {
+  background: linear-gradient(135deg, #0078d7 0%, #37b4ff 48%, #c7eeff 100%);
+}
+body[data-wallpaper="wp-blue"] .desktop {
+  background: linear-gradient(135deg, #0b2447 0%, #19376d 50%, #005a9e 100%);
+}
+body[data-wallpaper="wp-teal"] .desktop {
+  background: linear-gradient(135deg, #002b36 0%, #006666 55%, #004e64 100%);
+}
+body[data-wallpaper="wp-dark"] .desktop {
+  background: linear-gradient(135deg, #111111 0%, #1f2937 60%, #0b1120 100%);
+}
+
+/* Windows 10 Flat Crisp Buttons */
 .btn-primary, .btn-secondary, .btn-danger, .btn-sm {
-  border: none;
-  border-radius: 6px;
-  padding: 6px 12px;
+  border-radius: 0;
+  padding: 5px 12px;
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
-  transition: opacity 0.15s, transform 0.1s;
-}
-.btn-primary:active, .btn-secondary:active, .btn-danger:active {
-  transform: scale(0.97);
+  border: 1px solid transparent;
+  transition: background 0.12s;
 }
 .btn-primary {
-  background: var(--bg-accent);
+  background: var(--w10-blue);
   color: #ffffff;
+}
+.btn-primary:hover {
+  background: var(--w10-blue-hover);
 }
 .btn-secondary {
-  background: rgba(148, 163, 184, 0.25);
-  color: var(--win-text);
-  border: 1px solid var(--win-border);
+  background: #e1e1e1;
+  color: #111111;
+  border-color: #adadad;
+}
+.btn-secondary:hover {
+  background: #d5e8fa;
+  border-color: var(--w10-blue);
 }
 .btn-danger {
-  background: #dc2626;
+  background: #d13438;
   color: #ffffff;
+}
+.btn-danger:hover {
+  background: #a4262c;
 }
 .btn-sm {
   padding: 4px 8px;
@@ -144,119 +111,123 @@ input, textarea, select {
 }
 
 /* =========================================================
-   1. BOOT SCREEN
+   1. WINDOWS 10 BOOT SCREEN
    ========================================================= */
 .boot-screen {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: radial-gradient(circle at center, #102a4c 0%, #071326 70%, #020617 100%);
+  background: #000000;
   color: #ffffff;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  transition: opacity 0.4s ease;
+  gap: 24px;
+  transition: opacity 0.35s ease;
 }
 .boot-screen.fade-out {
   opacity: 0;
   pointer-events: none;
 }
-.boot-title {
-  font-size: 26px;
-  font-weight: 700;
-  letter-spacing: 1px;
-}
 .boot-spinner {
-  width: 30px;
-  height: 30px;
-  border: 3px solid rgba(255, 255, 255, 0.22);
-  border-top-color: #38bdf8;
+  width: 28px;
+  height: 28px;
+  border: 3px dotted rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  border-right-color: #ffffff;
   border-radius: 50%;
-  animation: spin 0.85s linear infinite;
-  margin-top: 6px;
+  animation: spin 1s linear infinite;
 }
 .boot-sub {
   font-size: 12px;
-  color: #93c5fd;
+  color: #a6a6a6;
+  letter-spacing: 0.4px;
 }
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
 
 /* =========================================================
-   2. LOCK SCREEN
+   2. WINDOWS 10 LOCK SCREEN
    ========================================================= */
 .lock-screen {
   position: fixed;
   inset: 0;
   z-index: 9000;
-  background: linear-gradient(135deg, #0a192f 0%, #1e3a8a 55%, #0f172a 100%);
+  background: linear-gradient(135deg, #001833 0%, #004e8c 55%, #001f3f 100%);
   color: #ffffff;
   display: flex;
   align-items: center;
-  justify-content: space-evenly;
-  padding: 20px;
+  justify-content: space-between;
+  padding: 36px 54px;
 }
 .lock-clock-box {
-  text-align: left;
+  align-self: flex-end;
 }
 .lock-time {
-  font-size: 56px;
+  font-size: 62px;
   font-weight: 300;
-  line-height: 1.05;
+  line-height: 1;
 }
 .lock-date {
-  font-size: 16px;
-  color: #bfdbfe;
-  margin-top: 4px;
+  font-size: 20px;
+  font-weight: 300;
+  margin-top: 6px;
 }
 .lock-card {
-  background: rgba(15, 23, 42, 0.65);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 14px;
-  padding: 20px 28px;
-  width: 240px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  box-shadow: var(--shadow-lg);
+  width: 240px;
 }
 .lock-avatar {
-  width: 58px;
-  height: 58px;
+  width: 80px;
+  height: 80px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #38bdf8, #2563eb);
+  background: rgba(255, 255, 255, 0.22);
+  border: 2px solid rgba(255, 255, 255, 0.65);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 800;
-  font-size: 20px;
 }
 .lock-username {
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 20px;
+  font-weight: 400;
 }
 .lock-pin-wrap input {
-  width: 170px;
+  width: 190px;
   padding: 7px 10px;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  background: rgba(255, 255, 255, 0.12);
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  background: rgba(0, 0, 0, 0.45);
   color: #ffffff;
-  text-align: center;
-  font-size: 14px;
+  font-size: 13px;
   outline: none;
 }
+.lock-pin-wrap input:focus {
+  border-color: #ffffff;
+  background: #ffffff;
+  color: #111111;
+}
 .lock-error {
-  color: #fca5a5;
+  color: #ffd6d6;
   font-size: 12px;
+}
+.w10-signin-btn {
+  padding: 7px 26px;
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  font-size: 13px;
+  cursor: pointer;
+}
+.w10-signin-btn:hover {
+  background: rgba(255, 255, 255, 0.35);
 }
 
 /* =========================================================
-   3. DESKTOP & ICONS
+   3. WINDOWS 10 DESKTOP & PURE DESKTOP ICONS (NO MOBILE BOXES)
    ========================================================= */
 .desktop {
   position: relative;
@@ -268,21 +239,21 @@ input, textarea, select {
 }
 .desktop-icons {
   position: absolute;
-  top: 8px;
-  left: 8px;
-  right: 8px;
-  bottom: calc(var(--tb-height) + 8px);
+  top: 6px;
+  left: 6px;
+  right: 6px;
+  bottom: calc(var(--tb-height) + 6px);
   display: flex;
   flex-direction: column;
   flex-wrap: wrap;
   align-content: flex-start;
-  gap: 6px;
+  gap: 4px;
   z-index: 1;
 }
 .desktop-icon {
-  width: 78px;
-  padding: 6px 4px;
-  border-radius: 8px;
+  width: 74px;
+  padding: 5px 4px;
+  border-radius: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -291,33 +262,39 @@ input, textarea, select {
   color: #ffffff;
   text-align: center;
   border: 1px solid transparent;
-  transition: background 0.15s;
 }
-.desktop-icon:hover, .desktop-icon.selected {
-  background: rgba(255, 255, 255, 0.16);
-  border-color: rgba(255, 255, 255, 0.28);
+.desktop-icon:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.32);
+}
+.desktop-icon.selected {
+  background: rgba(0, 120, 215, 0.35);
+  border-color: rgba(120, 198, 255, 0.8);
 }
 .desktop-icon-glyph {
   width: 38px;
   height: 38px;
-  border-radius: 9px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 20px;
-  font-weight: 800;
-  color: #ffffff;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+  background: transparent;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
+}
+.desktop-icon-glyph svg {
+  width: 34px;
+  height: 34px;
+  display: block;
 }
 .desktop-icon-label {
   font-size: 11px;
   line-height: 1.2;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95), 0 0 4px rgba(0, 0, 0, 0.85);
   word-break: break-word;
 }
 
 /* =========================================================
-   4. MULTI-WINDOW SYSTEM
+   4. SHARP WINDOWS 10 MULTI-WINDOW SYSTEM
    ========================================================= */
 .windows-layer {
   position: absolute;
@@ -332,9 +309,9 @@ input, textarea, select {
   position: absolute;
   background: var(--win-bg);
   color: var(--win-text);
-  border: 1px solid var(--win-border);
-  border-radius: var(--win-radius);
-  box-shadow: var(--shadow-lg);
+  border: 1px solid #767676;
+  border-radius: 0;
+  box-shadow: var(--shadow-win);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -342,71 +319,84 @@ input, textarea, select {
   min-width: 280px;
   min-height: 200px;
 }
+.os-window.focused {
+  border-color: var(--w10-blue);
+}
 .os-window.maximized {
   top: 0 !important;
   left: 0 !important;
   width: 100% !important;
   height: 100% !important;
-  border-radius: 0 !important;
+  border: none !important;
 }
 .os-window.minimized {
   display: none !important;
 }
 .win-titlebar {
-  height: 32px;
+  height: 30px;
   background: var(--win-titlebar);
+  color: #444444;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 6px 0 10px;
+  padding: 0 0 0 8px;
   cursor: move;
   flex-shrink: 0;
-  border-bottom: 1px solid var(--win-border);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
   touch-action: none;
 }
 .os-window.focused .win-titlebar {
   background: var(--win-titlebar-active);
+  color: #ffffff;
 }
 .win-title-left {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   overflow: hidden;
 }
 .win-title-icon {
-  font-size: 14px;
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.win-title-icon svg {
+  width: 15px;
+  height: 15px;
 }
 .win-title-text {
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 400;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .win-controls {
   display: flex;
-  align-items: center;
-  gap: 2px;
+  align-items: stretch;
+  height: 100%;
 }
 .win-ctrl-btn {
-  width: 28px;
-  height: 24px;
+  width: 38px;
+  height: 100%;
   border: none;
+  border-radius: 0;
   background: transparent;
-  color: var(--win-text);
-  font-size: 13px;
-  font-weight: 700;
-  border-radius: 4px;
+  color: inherit;
+  font-size: 12px;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 .win-ctrl-btn:hover {
-  background: rgba(148, 163, 184, 0.25);
+  background: rgba(255, 255, 255, 0.18);
 }
 .win-ctrl-btn.close:hover {
-  background: #dc2626;
+  background: #e81123;
   color: #ffffff;
 }
 .win-body {
@@ -421,19 +411,19 @@ input, textarea, select {
   position: absolute;
   right: 0;
   bottom: 0;
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   cursor: nwse-resize;
   touch-action: none;
   z-index: 20;
-  background: linear-gradient(135deg, transparent 55%, rgba(100, 116, 139, 0.55) 55%);
+  background: linear-gradient(135deg, transparent 58%, rgba(0, 0, 0, 0.28) 58%);
 }
 .os-window.maximized .win-resize-handle {
   display: none;
 }
 
 /* =========================================================
-   5. TASKBAR, START MENU, QUICK PANEL, CALENDAR, CONTEXT MENU
+   5. AUTHENTIC WINDOWS 10 TASKBAR
    ========================================================= */
 .taskbar {
   position: absolute;
@@ -442,31 +432,29 @@ input, textarea, select {
   bottom: 0;
   height: var(--tb-height);
   background: var(--tb-bg);
-  color: var(--tb-text);
+  color: #ffffff;
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: space-between;
-  padding: 0 6px;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
   z-index: 500;
 }
 .taskbar-main {
   flex: 1;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
+  align-items: stretch;
+  justify-content: flex-start;
   overflow-x: auto;
   scrollbar-width: none;
 }
 .taskbar-main::-webkit-scrollbar {
   display: none;
 }
-.tb-start, .tb-icon-btn {
-  width: 34px;
-  height: 34px;
+.tb-start {
+  width: 44px;
+  height: 100%;
   border: none;
-  border-radius: 7px;
+  border-radius: 0;
   background: transparent;
   color: #ffffff;
   cursor: pointer;
@@ -475,335 +463,480 @@ input, textarea, select {
   justify-content: center;
   flex-shrink: 0;
 }
-.tb-start:hover, .tb-icon-btn:hover, .tb-start.active {
-  background: rgba(255, 255, 255, 0.16);
+.tb-start:hover, .tb-start.active {
+  background: rgba(255, 255, 255, 0.12);
+  color: #4cc2ff;
 }
+
+/* Classic White Windows 10 Taskbar Search Box */
+.tb-search-box {
+  width: 158px;
+  background: #ffffff;
+  color: #111111;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 9px;
+  border-top: 1px solid #d1d1d1;
+  border-right: 1px solid #333333;
+  flex-shrink: 0;
+}
+.tb-search-icon {
+  color: #444444;
+  flex-shrink: 0;
+}
+.tb-search-box input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #111111;
+  font-size: 12px;
+}
+.tb-search-box input::placeholder {
+  color: #666666;
+}
+
 .taskbar-apps {
   display: flex;
-  align-items: center;
-  gap: 4px;
+  align-items: stretch;
+  height: 100%;
 }
 .tb-app-btn {
-  height: 32px;
-  max-width: 120px;
-  padding: 0 9px;
+  height: 100%;
+  min-width: 42px;
+  max-width: 136px;
+  padding: 0 10px;
   border: none;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.08);
-  color: #e2e8f0;
+  border-radius: 0;
+  background: transparent;
+  color: #f3f3f3;
   font-size: 11px;
-  font-weight: 600;
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   cursor: pointer;
   position: relative;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.tb-app-btn.active {
-  background: rgba(56, 189, 248, 0.28);
-  color: #ffffff;
+.tb-app-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
 }
-.tb-app-btn.active::after {
+.tb-app-btn.running::after {
   content: "";
   position: absolute;
-  bottom: 2px;
-  left: 22%;
-  right: 22%;
-  height: 2.5px;
-  border-radius: 2px;
-  background: #38bdf8;
+  bottom: 0;
+  left: 6px;
+  right: 6px;
+  height: 2px;
+  background: #76b9ed;
 }
-.taskbar-tray {
-  display: flex;
+.tb-app-btn.active {
+  background: rgba(255, 255, 255, 0.18);
+}
+.tb-app-btn.active::after {
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: #4cc2ff;
+}
+.tb-app-icon {
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
   align-items: center;
-  gap: 4px;
+  justify-content: center;
   flex-shrink: 0;
 }
-.tray-btn, .tray-clock-btn {
-  border: none;
-  background: transparent;
-  color: #f8fafc;
-  padding: 4px 7px;
-  border-radius: 6px;
-  cursor: pointer;
+.tb-app-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Windows 10 System Tray */
+.taskbar-tray {
+  display: flex;
+  align-items: stretch;
+  flex-shrink: 0;
+}
+.tray-icons-group {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 7px;
+  padding: 0 6px;
+  color: #ffffff;
+}
+.tray-svg-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
   font-size: 11px;
 }
-.tray-btn:hover, .tray-clock-btn:hover {
-  background: rgba(255, 255, 255, 0.14);
+.tray-batt {
+  font-size: 11px;
 }
-.tray-pill {
-  background: #0284c7;
+.tray-lang {
+  display: flex;
+  align-items: center;
+  padding: 0 6px;
+  font-size: 11px;
   color: #ffffff;
-  font-size: 10px;
-  font-weight: 800;
-  padding: 1px 5px;
-  border-radius: 4px;
 }
 .tray-clock-btn {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: #ffffff;
+  padding: 0 8px;
+  cursor: pointer;
+  display: flex;
   flex-direction: column;
-  gap: 0;
-  align-items: flex-end;
-  line-height: 1.15;
+  justify-content: center;
+  align-items: center;
+  line-height: 1.25;
+}
+.tray-clock-btn:hover, .tray-ac-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
 }
 #tray-clock {
-  font-weight: 700;
   font-size: 11px;
 }
 #tray-date {
   font-size: 10px;
-  color: #cbd5e1;
+}
+.tray-ac-btn {
+  width: 34px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .tray-desktop-sliver {
-  width: 8px;
-  height: 30px;
+  width: 6px;
   border: none;
   border-left: 1px solid rgba(255, 255, 255, 0.25);
   background: transparent;
   cursor: pointer;
 }
 .tray-desktop-sliver:hover {
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.2);
 }
 
-/* Start Menu */
+/* =========================================================
+   6. AUTHENTIC 3-COLUMN WINDOWS 10 START MENU
+   ========================================================= */
 .start-menu {
   position: absolute;
-  bottom: calc(var(--tb-height) + 8px);
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(470px, calc(100vw - 16px));
-  max-height: calc(100vh - var(--tb-height) - 18px);
+  left: 0;
+  bottom: var(--tb-height);
+  width: min(555px, 100vw);
+  height: min(322px, calc(100vh - var(--tb-height)));
   background: var(--menu-bg);
-  color: var(--menu-text);
-  border: 1px solid var(--menu-border);
-  border-radius: 12px;
-  box-shadow: var(--shadow-lg);
+  color: #ffffff;
+  border-top: 1px solid var(--menu-border);
+  border-right: 1px solid var(--menu-border);
+  border-radius: 0;
+  box-shadow: var(--shadow-pop);
   display: flex;
-  flex-direction: column;
-  overflow: hidden;
   z-index: 600;
 }
-.start-search-wrap {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 10px 12px 6px;
-  padding: 6px 10px;
-  border-radius: 8px;
-  background: rgba(148, 163, 184, 0.16);
-  border: 1px solid var(--menu-border);
-}
-.start-search-wrap input {
-  flex: 1;
-  border: none;
-  background: transparent;
-  color: var(--menu-text);
-  outline: none;
-  font-size: 12px;
-}
-.start-section-title {
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  opacity: 0.7;
-  padding: 6px 14px 4px;
-}
-.start-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
-  padding: 4px 12px 8px;
-}
-.start-tile {
-  border: none;
-  background: rgba(148, 163, 184, 0.12);
-  color: var(--menu-text);
-  border-radius: 8px;
-  padding: 8px 4px;
+
+/* Column 1: Slim Rail */
+.w10-start-rail {
+  width: 44px;
+  background: rgba(18, 18, 18, 0.92);
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  cursor: pointer;
-  font-size: 11px;
-  font-weight: 600;
+  justify-content: space-between;
+  position: relative;
+  flex-shrink: 0;
 }
-.start-tile:hover {
-  background: rgba(56, 189, 248, 0.22);
+.w10-rail-bottom {
+  display: flex;
+  flex-direction: column;
 }
-.start-tile-badge {
-  width: 28px;
-  height: 28px;
-  border-radius: 7px;
+.w10-rail-btn {
+  width: 44px;
+  height: 40px;
+  border: none;
+  background: transparent;
   color: #ffffff;
+  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 800;
-  font-size: 14px;
+}
+.w10-rail-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+.w10-power-flyout {
+  position: absolute;
+  left: 0;
+  bottom: 40px;
+  width: 165px;
+  background: #2b2b2b;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: var(--shadow-pop);
+  z-index: 620;
+}
+.w10-power-user {
+  padding: 8px 12px;
+  font-size: 11px;
+  color: #a6a6a6;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.w10-power-item {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  padding: 9px 12px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  text-align: left;
+}
+.w10-power-item:hover {
+  background: var(--w10-blue);
+}
+
+/* Column 2: All Apps Vertical List */
+.w10-start-list-col {
+  width: 196px;
+  padding: 10px 6px 8px 10px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.w10-col-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: #d4d4d4;
+  padding: 2px 4px 6px;
 }
 .start-list {
   flex: 1;
   overflow-y: auto;
-  padding: 0 12px 8px;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 4px;
-  max-height: 110px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 .start-list-item {
+  width: 100%;
   border: none;
+  border-radius: 0;
   background: transparent;
-  color: var(--menu-text);
-  text-align: left;
-  padding: 5px 8px;
-  border-radius: 6px;
-  cursor: pointer;
+  color: #ffffff;
+  padding: 5px 6px;
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 9px;
+  cursor: pointer;
+  text-align: left;
   font-size: 12px;
 }
 .start-list-item:hover {
-  background: rgba(148, 163, 184, 0.18);
+  background: rgba(255, 255, 255, 0.12);
 }
-.start-footer {
+.start-list-icon {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.start-list-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Column 3: Windows 10 Live Tiles */
+.w10-start-tiles-col {
+  flex: 1;
+  padding: 10px 12px;
+  overflow-y: auto;
+}
+.w10-tiles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.w10-tile {
+  height: 76px;
+  border: 2px solid transparent;
+  border-radius: 0;
+  color: #ffffff;
+  padding: 7px;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 12px;
-  background: rgba(15, 23, 42, 0.08);
-  border-top: 1px solid var(--menu-border);
+  cursor: pointer;
+  position: relative;
 }
-.start-user {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.w10-tile:hover {
+  border-color: rgba(255, 255, 255, 0.65);
 }
-.start-avatar {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: #2563eb;
-  color: #ffffff;
-  font-weight: 800;
-  font-size: 11px;
+.w10-tile-icon {
+  flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.start-uname {
-  font-size: 12px;
-  font-weight: 700;
+.w10-tile-icon svg {
+  width: 28px;
+  height: 28px;
 }
-.start-ustatus {
-  font-size: 10px;
-  opacity: 0.7;
-}
-.start-power {
-  display: flex;
-  gap: 5px;
-}
-.power-btn {
-  width: 30px;
-  height: 30px;
-  border: none;
-  border-radius: 7px;
-  background: rgba(148, 163, 184, 0.2);
-  color: var(--menu-text);
-  cursor: pointer;
-  font-size: 14px;
-}
-.power-btn.danger:hover {
-  background: #dc2626;
-  color: #ffffff;
+.w10-tile-label {
+  width: 100%;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 400;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-/* Quick Panel & Calendar Popup */
-.quick-panel, .calendar-popup {
+/* =========================================================
+   7. WINDOWS 10 ACTION CENTER, CALENDAR & CONTEXT MENU
+   ========================================================= */
+.quick-panel {
   position: absolute;
-  bottom: calc(var(--tb-height) + 8px);
-  right: 8px;
-  width: 256px;
+  top: 0;
+  right: 0;
+  bottom: var(--tb-height);
+  width: 285px;
   background: var(--menu-bg);
-  color: var(--menu-text);
-  border: 1px solid var(--menu-border);
-  border-radius: 12px;
+  color: #ffffff;
+  border-left: 1px solid var(--menu-border);
   padding: 12px;
-  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow-pop);
   z-index: 600;
 }
 .qp-header {
-  font-weight: 700;
   font-size: 13px;
-  margin-bottom: 8px;
-}
-.qp-label {
-  font-size: 11px;
-  opacity: 0.75;
-  margin: 6px 0 4px;
-}
-.qp-btn-row {
-  display: flex;
-  gap: 5px;
-}
-.qp-chip {
-  flex: 1;
-  border: 1px solid var(--menu-border);
-  background: rgba(148, 163, 184, 0.14);
-  color: var(--menu-text);
-  border-radius: 7px;
-  padding: 6px 4px;
-  font-size: 11px;
   font-weight: 600;
-  cursor: pointer;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
-.qp-chip.active {
-  background: var(--bg-accent);
-  color: #ffffff;
-  border-color: transparent;
+.qp-noti-area {
+  flex: 1;
+  padding: 10px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.qp-noti-card {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 9px 10px;
+  border-left: 3px solid var(--w10-blue);
+}
+.qp-noti-title {
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+.qp-noti-text {
+  font-size: 11px;
+  color: #cccccc;
+  line-height: 1.4;
 }
 .qp-info-row {
   display: flex;
   justify-content: space-between;
   font-size: 11px;
-  margin-top: 10px;
-  padding-top: 8px;
+  color: #d4d4d4;
+  padding-top: 6px;
+}
+.qp-tiles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+.qp-tile {
+  height: 56px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  padding: 7px 9px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  cursor: pointer;
+  font-size: 11px;
+}
+.qp-tile:hover {
+  background: var(--w10-blue);
+  border-color: var(--w10-blue-light);
+}
+
+/* Windows 10 Calendar Flyout */
+.calendar-popup {
+  position: absolute;
+  right: 0;
+  bottom: var(--tb-height);
+  width: 280px;
+  background: var(--menu-bg);
+  color: #ffffff;
   border-top: 1px solid var(--menu-border);
+  border-left: 1px solid var(--menu-border);
+  padding: 14px;
+  box-shadow: var(--shadow-pop);
+  z-index: 600;
 }
 .cal-clock-big {
-  font-size: 22px;
-  font-weight: 700;
+  font-size: 28px;
+  font-weight: 300;
 }
 .cal-date-big {
-  font-size: 11px;
-  opacity: 0.75;
-  margin-bottom: 8px;
+  font-size: 12px;
+  color: #76b9ed;
+  margin-top: 2px;
+}
+.cal-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.12);
+  margin: 10px 0;
 }
 .cal-nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 6px;
-}
-.cal-nav-btn {
-  width: 24px;
-  height: 24px;
-  border: none;
-  border-radius: 5px;
-  background: rgba(148, 163, 184, 0.2);
-  color: var(--menu-text);
-  cursor: pointer;
+  margin-bottom: 8px;
 }
 .cal-month-label {
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 600;
+}
+.cal-nav-arrows {
+  display: flex;
+  gap: 4px;
+}
+.cal-nav-btn {
+  width: 26px;
+  height: 24px;
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  cursor: pointer;
+}
+.cal-nav-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
 }
 .cal-weekdays, .cal-days {
   display: grid;
@@ -813,94 +946,93 @@ input, textarea, select {
   font-size: 11px;
 }
 .cal-weekdays span {
-  font-weight: 700;
-  opacity: 0.65;
-  padding: 2px 0;
+  color: #aaaaaa;
+  padding: 3px 0;
 }
 .cal-day {
-  padding: 4px 0;
-  border-radius: 5px;
+  padding: 5px 0;
 }
 .cal-day.today {
-  background: var(--bg-accent);
+  background: var(--w10-blue);
   color: #ffffff;
   font-weight: 700;
 }
 
-/* Context Menu */
+/* Windows 10 Classic Light Context Menu */
 .context-menu {
   position: absolute;
-  width: 185px;
-  background: var(--menu-bg);
-  color: var(--menu-text);
-  border: 1px solid var(--menu-border);
-  border-radius: 9px;
-  padding: 5px;
-  box-shadow: var(--shadow-lg);
+  width: 195px;
+  background: #f2f2f2;
+  color: #111111;
+  border: 1px solid #a0a0a0;
+  border-radius: 0;
+  padding: 3px 0;
+  box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.35);
   z-index: 700;
 }
 .ctx-item {
   width: 100%;
   border: none;
   background: transparent;
-  color: var(--menu-text);
+  color: #111111;
   text-align: left;
-  padding: 7px 9px;
-  border-radius: 6px;
+  padding: 6px 16px;
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 8px;
   font-size: 12px;
 }
 .ctx-item:hover {
-  background: rgba(56, 189, 248, 0.2);
+  background: #91c9f7;
 }
 .ctx-sep {
   height: 1px;
-  background: var(--menu-border);
-  margin: 4px 0;
+  background: #d7d7d7;
+  margin: 3px 6px;
 }
 
 /* Modal & Toast */
 .os-modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(2, 6, 23, 0.58);
+  background: rgba(0, 0, 0, 0.45);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 8000;
 }
 .os-modal {
-  width: min(340px, 90vw);
-  background: var(--win-surface);
-  color: var(--win-text);
-  border: 1px solid var(--win-border);
-  border-radius: 12px;
+  width: min(350px, 90vw);
+  background: #ffffff;
+  color: #111111;
+  border: 1px solid var(--w10-blue);
+  border-radius: 0;
   padding: 16px;
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-win);
 }
 .os-modal-title {
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
+  color: var(--w10-blue);
   margin-bottom: 6px;
 }
 .os-modal-message {
   font-size: 12px;
-  color: var(--win-muted);
+  color: #333333;
   margin-bottom: 10px;
   line-height: 1.4;
+  white-space: pre-line;
 }
 .os-modal-input {
   width: 100%;
-  padding: 8px 10px;
-  border-radius: 6px;
-  border: 1px solid var(--win-border);
-  background: var(--win-bg);
-  color: var(--win-text);
+  padding: 7px 9px;
+  border-radius: 0;
+  border: 1px solid #888888;
+  background: #ffffff;
+  color: #111111;
   margin-bottom: 12px;
   outline: none;
+}
+.os-modal-input:focus {
+  border-color: var(--w10-blue);
 }
 .os-modal-actions {
   display: flex;
@@ -909,8 +1041,8 @@ input, textarea, select {
 }
 .os-toast-container {
   position: fixed;
-  top: 12px;
-  right: 12px;
+  bottom: calc(var(--tb-height) + 10px);
+  right: 10px;
   z-index: 8500;
   display: flex;
   flex-direction: column;
@@ -918,109 +1050,121 @@ input, textarea, select {
   pointer-events: none;
 }
 .os-toast {
-  background: rgba(15, 23, 42, 0.94);
-  color: #f8fafc;
-  border: 1px solid rgba(56, 189, 248, 0.45);
-  padding: 8px 12px;
-  border-radius: 8px;
+  background: #1f1f1f;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-left: 3px solid var(--w10-blue);
+  padding: 9px 14px;
   font-size: 12px;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-pop);
 }
 
 /* =========================================================
-   6. BASIC COMPUTER APPS (File Manager, Notepad, Calc, Paint, Media, Settings)
+   8. BASIC COMPUTER APPS (File Explorer, Notepad, Calc, Paint, Media, Settings)
    ========================================================= */
 .app-toolbar {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 8px;
-  background: var(--win-surface);
-  border-bottom: 1px solid var(--win-border);
+  gap: 5px;
+  padding: 5px 8px;
+  background: #f5f6f7;
+  border-bottom: 1px solid #d9d9d9;
   flex-wrap: wrap;
   flex-shrink: 0;
 }
 .app-statusbar {
-  padding: 4px 10px;
+  padding: 3px 10px;
   font-size: 11px;
-  color: var(--win-muted);
-  background: var(--win-surface);
-  border-top: 1px solid var(--win-border);
+  color: #444444;
+  background: #f0f0f0;
+  border-top: 1px solid #d9d9d9;
   display: flex;
   justify-content: space-between;
   flex-shrink: 0;
 }
 
-/* File Manager */
+/* File Explorer */
 .fm-layout {
   flex: 1;
   display: flex;
   overflow: hidden;
+  background: #ffffff;
 }
 .fm-sidebar {
-  width: 135px;
-  background: var(--win-surface);
-  border-right: 1px solid var(--win-border);
-  padding: 6px;
+  width: 142px;
+  background: #f7f7f7;
+  border-right: 1px solid #d9d9d9;
+  padding: 6px 4px;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
   overflow-y: auto;
 }
 .fm-side-btn {
   border: none;
   background: transparent;
-  color: var(--win-text);
+  color: #111111;
   text-align: left;
   padding: 6px 8px;
-  border-radius: 6px;
   font-size: 12px;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 7px;
 }
-.fm-side-btn.active, .fm-side-btn:hover {
-  background: rgba(56, 189, 248, 0.18);
+.fm-side-btn:hover {
+  background: #e5f3ff;
+}
+.fm-side-btn.active {
+  background: #cce8ff;
   font-weight: 600;
 }
 .fm-content {
   flex: 1;
   overflow-y: auto;
   padding: 10px;
+  background: #ffffff;
 }
 .fm-path-bar {
   flex: 1;
   min-width: 120px;
   padding: 4px 8px;
-  border-radius: 5px;
-  border: 1px solid var(--win-border);
-  background: var(--win-bg);
+  border: 1px solid #c8c8c8;
+  background: #ffffff;
   font-size: 11px;
-  font-weight: 600;
 }
 .fm-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 6px;
 }
 .fm-item {
   border: 1px solid transparent;
-  border-radius: 8px;
-  padding: 8px 6px;
+  padding: 8px 5px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   cursor: pointer;
   text-align: center;
 }
 .fm-item:hover {
-  background: rgba(148, 163, 184, 0.15);
+  background: #e5f3ff;
 }
 .fm-item.selected {
-  background: rgba(37, 99, 235, 0.18);
-  border-color: var(--bg-accent);
+  background: #cce8ff;
+  border-color: #99d1ff;
 }
 .fm-item-icon {
-  font-size: 26px;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.fm-item-icon svg {
+  width: 32px;
+  height: 32px;
 }
 .fm-item-name {
   font-size: 11px;
@@ -1035,36 +1179,36 @@ input, textarea, select {
   outline: none;
   resize: none;
   padding: 10px;
-  background: var(--win-bg);
-  color: var(--win-text);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: #ffffff;
+  color: #111111;
+  font-family: Consolas, ui-monospace, monospace;
   font-size: 13px;
   line-height: 1.5;
 }
 
-/* Calculator */
+/* Windows 10 Calculator */
 .calc-wrap {
   flex: 1;
   display: flex;
   flex-direction: column;
-  padding: 10px;
-  gap: 8px;
+  padding: 8px;
+  gap: 6px;
+  background: #f2f2f2;
 }
 .calc-display {
-  background: var(--win-surface);
-  border: 1px solid var(--win-border);
-  border-radius: 8px;
-  padding: 8px 12px;
+  background: transparent;
+  padding: 6px 8px;
   text-align: right;
 }
 .calc-expr {
-  font-size: 11px;
-  color: var(--win-muted);
+  font-size: 12px;
+  color: #666666;
   min-height: 16px;
 }
 .calc-val {
-  font-size: 26px;
-  font-weight: 700;
+  font-size: 30px;
+  font-weight: 600;
+  color: #111111;
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -1072,35 +1216,37 @@ input, textarea, select {
   flex: 1;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
+  gap: 3px;
 }
 .calc-btn {
-  border: 1px solid var(--win-border);
-  border-radius: 7px;
-  background: var(--win-surface);
-  color: var(--win-text);
-  font-size: 15px;
-  font-weight: 700;
+  border: 1px solid #e0e0e0;
+  border-radius: 0;
+  background: #fafafa;
+  color: #111111;
+  font-size: 16px;
+  font-weight: 600;
   cursor: pointer;
 }
-.calc-btn.op {
-  background: rgba(37, 99, 235, 0.16);
-  color: var(--bg-accent);
+.calc-btn:hover {
+  background: #dadada;
+}
+.calc-btn.op, .calc-btn.fn {
+  background: #f0f0f0;
+  font-weight: 400;
 }
 .calc-btn.eq {
-  background: var(--bg-accent);
+  background: var(--w10-blue);
   color: #ffffff;
   border-color: transparent;
 }
-.calc-btn.fn {
-  background: rgba(239, 68, 68, 0.14);
-  color: #ef4444;
+.calc-btn.eq:hover {
+  background: var(--w10-blue-hover);
 }
 
 /* Paint */
 .paint-canvas-wrap {
   flex: 1;
-  background: #cbd5e1;
+  background: #cfd8e3;
   overflow: auto;
   display: flex;
   align-items: center;
@@ -1109,27 +1255,25 @@ input, textarea, select {
 }
 .paint-canvas {
   background: #ffffff;
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
   touch-action: none;
   cursor: crosshair;
 }
 .paint-swatch {
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  border: 2px solid #ffffff;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3);
+  width: 19px;
+  height: 19px;
+  border: 1px solid #666666;
   cursor: pointer;
 }
 .paint-swatch.active {
-  transform: scale(1.18);
-  box-shadow: 0 0 0 2px var(--bg-accent);
+  outline: 2px solid var(--w10-blue);
+  outline-offset: 1px;
 }
 
 /* Media Player */
 .media-stage {
   flex: 1;
-  background: #020617;
+  background: #0c0c0c;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1140,7 +1284,6 @@ input, textarea, select {
 .media-stage video, .media-stage img {
   max-width: 100%;
   max-height: 100%;
-  border-radius: 6px;
 }
 .media-stage audio {
   width: 90%;
@@ -1155,15 +1298,17 @@ input, textarea, select {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  background: #f3f3f3;
 }
 .set-card {
-  background: var(--win-surface);
-  border: 1px solid var(--win-border);
-  border-radius: 9px;
-  padding: 10px 12px;
+  background: #ffffff;
+  border: 1px solid #d9d9d9;
+  padding: 12px;
 }
 .set-card h4 {
   font-size: 13px;
+  font-weight: 600;
+  color: var(--w10-blue);
   margin-bottom: 8px;
 }
 .set-row {
@@ -1173,23 +1318,22 @@ input, textarea, select {
   flex-wrap: wrap;
 }
 .set-input {
-  padding: 6px 8px;
-  border-radius: 6px;
-  border: 1px solid var(--win-border);
-  background: var(--win-bg);
-  color: var(--win-text);
+  padding: 5px 8px;
+  border: 1px solid #999999;
+  background: #ffffff;
+  color: #111111;
   font-size: 12px;
 }
 
 /* =========================================================
-   7. SONMA TYPING APP
+   9. SONMA TYPING APP
    ========================================================= */
 .typ-wrap {
   flex: 1;
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: var(--win-bg);
+  background: #f3f3f3;
 }
 .typ-controls {
   display: flex;
@@ -1197,45 +1341,44 @@ input, textarea, select {
   gap: 6px;
   flex-wrap: wrap;
   padding: 6px 10px;
-  background: #0f294a;
+  background: #004e8c;
   color: #ffffff;
   font-size: 11px;
 }
 .typ-controls select, .typ-controls button {
   padding: 4px 7px;
-  border-radius: 5px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.3);
   background: rgba(255, 255, 255, 0.14);
   color: #ffffff;
   font-size: 11px;
   font-weight: 600;
+  cursor: pointer;
 }
 .typ-controls select option {
-  color: #0f172a;
+  color: #111111;
 }
 .typ-stats-bar {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 6px;
   padding: 6px 10px;
-  background: var(--win-surface);
-  border-bottom: 1px solid var(--win-border);
+  background: #ffffff;
+  border-bottom: 1px solid #d9d9d9;
 }
 .typ-stat {
-  background: var(--win-bg);
-  border: 1px solid var(--win-border);
-  border-radius: 7px;
+  background: #f7f7f7;
+  border: 1px solid #d9d9d9;
   padding: 4px 6px;
   text-align: center;
 }
 .typ-stat-label {
   font-size: 10px;
-  color: var(--win-muted);
+  color: #555555;
 }
 .typ-stat-val {
   font-size: 15px;
-  font-weight: 800;
-  color: var(--bg-accent);
+  font-weight: 700;
+  color: var(--w10-blue);
 }
 .typ-body {
   flex: 1;
@@ -1247,38 +1390,35 @@ input, textarea, select {
 }
 .typ-passage {
   flex: 1;
-  min-height: 90px;
+  min-height: 88px;
   max-height: 155px;
   overflow-y: auto;
-  background: var(--win-surface);
-  border: 2px solid var(--win-border);
-  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #b8b8b8;
   padding: 10px 12px;
   font-size: 17px;
   line-height: 1.75;
-  letter-spacing: 0.2px;
 }
 .typ-word {
   display: inline-block;
   padding: 0 3px;
   margin: 0 2px;
-  border-radius: 4px;
 }
 .typ-word.current {
-  background: #fde047;
-  color: #0f172a;
+  background: #fff176;
+  color: #111111;
   font-weight: 700;
 }
 .typ-word.current-err {
-  background: #ef4444;
+  background: #e81123;
   color: #ffffff;
   font-weight: 700;
 }
 .typ-word.done-ok {
-  color: #16a34a;
+  color: #107c10;
 }
 .typ-word.done-err {
-  color: #dc2626;
+  color: #d13438;
   text-decoration: underline;
 }
 .typ-input-row {
@@ -1288,19 +1428,17 @@ input, textarea, select {
 }
 .typ-input {
   flex: 1;
-  padding: 9px 12px;
+  padding: 8px 10px;
   font-size: 16px;
-  border-radius: 8px;
-  border: 2px solid var(--bg-accent);
-  background: var(--win-surface);
-  color: var(--win-text);
+  border: 2px solid var(--w10-blue);
+  background: #ffffff;
+  color: #111111;
   outline: none;
 }
 .typ-result-card {
-  background: var(--win-surface);
-  border: 2px solid #16a34a;
-  border-radius: 10px;
-  padding: 12px;
+  background: #ffffff;
+  border: 2px solid #107c10;
+  padding: 10px 12px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -1312,7 +1450,7 @@ input, textarea, select {
 }
 
 /* =========================================================
-   8. EXCEL SPREADSHEET APP
+   10. EXCEL SPREADSHEET APP
    ========================================================= */
 .xl-wrap {
   flex: 1;
@@ -1326,12 +1464,11 @@ input, textarea, select {
   gap: 5px;
   flex-wrap: wrap;
   padding: 5px 8px;
-  background: #14532d;
+  background: #217346;
   color: #ffffff;
 }
 .xl-ribbon button, .xl-ribbon select {
   padding: 4px 7px;
-  border-radius: 4px;
   border: 1px solid rgba(255, 255, 255, 0.25);
   background: rgba(255, 255, 255, 0.14);
   color: #ffffff;
@@ -1340,34 +1477,33 @@ input, textarea, select {
   cursor: pointer;
 }
 .xl-ribbon select option {
-  color: #0f172a;
+  color: #111111;
 }
 .xl-formula-bar {
   display: flex;
   align-items: center;
   gap: 6px;
   padding: 4px 8px;
-  background: var(--win-surface);
-  border-bottom: 1px solid var(--win-border);
+  background: #f3f3f3;
+  border-bottom: 1px solid #d4d4d4;
 }
 .xl-cell-ref {
   width: 52px;
   text-align: center;
-  font-weight: 800;
+  font-weight: 700;
   font-size: 12px;
   padding: 4px;
-  border-radius: 4px;
-  background: rgba(20, 83, 45, 0.14);
-  color: #15803d;
+  border: 1px solid #c8c8c8;
+  background: #ffffff;
+  color: #217346;
 }
 .xl-fx-input {
   flex: 1;
   padding: 4px 8px;
-  border: 1px solid var(--win-border);
-  border-radius: 4px;
-  background: var(--win-bg);
-  color: var(--win-text);
-  font-family: ui-monospace, monospace;
+  border: 1px solid #c8c8c8;
+  background: #ffffff;
+  color: #111111;
+  font-family: Consolas, ui-monospace, monospace;
   font-size: 12px;
   outline: none;
 }
@@ -1379,15 +1515,15 @@ input, textarea, select {
 .xl-table {
   border-collapse: collapse;
   table-layout: fixed;
-  color: #0f172a;
+  color: #111111;
   font-size: 12px;
 }
 .xl-table th {
-  background: #e2e8f0;
-  color: #334155;
-  border: 1px solid #cbd5e1;
+  background: #e6e6e6;
+  color: #333333;
+  border: 1px solid #c8c8c8;
   padding: 3px 6px;
-  font-weight: 700;
+  font-weight: 600;
   position: sticky;
   top: 0;
   z-index: 2;
@@ -1400,9 +1536,9 @@ input, textarea, select {
   z-index: 3;
 }
 .xl-table td {
-  border: 1px solid #cbd5e1;
+  border: 1px solid #d4d4d4;
   padding: 3px 6px;
-  height: 26px;
+  height: 25px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1410,13 +1546,13 @@ input, textarea, select {
   background: #ffffff;
 }
 .xl-table td.selected {
-  outline: 2px solid #15803d;
+  outline: 2px solid #217346;
   outline-offset: -2px;
-  background: #f0fdf4 !important;
+  background: #f2fbf6 !important;
 }
 
 /* =========================================================
-   9. TALLY ACCOUNTING & GST APP
+   11. TALLY ACCOUNTING & GST APP
    ========================================================= */
 .tally-wrap {
   flex: 1;
@@ -1424,7 +1560,7 @@ input, textarea, select {
   flex-direction: column;
   overflow: hidden;
   background: #f4fbe8;
-  color: #0f172a;
+  color: #111111;
 }
 .tally-topbar {
   background: #0d4a5a;
@@ -1469,8 +1605,7 @@ input, textarea, select {
 .tally-key-btn {
   border: 1px solid #86b8a6;
   background: #ffffff;
-  color: #0f172a;
-  border-radius: 4px;
+  color: #111111;
   padding: 5px 6px;
   text-align: left;
   font-size: 11px;
@@ -1490,14 +1625,12 @@ input, textarea, select {
 .tally-panel {
   background: #ffffff;
   border: 1px solid #94c5b2;
-  border-radius: 6px;
   padding: 10px;
 }
 .tally-panel-title {
   background: #155e75;
   color: #ffffff;
   padding: 5px 10px;
-  border-radius: 4px;
   font-weight: 700;
   font-size: 12px;
   margin-bottom: 8px;
@@ -1512,11 +1645,10 @@ input, textarea, select {
 .tally-menu-item {
   width: 100%;
   text-align: left;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #d4d4d4;
   background: #f8fafc;
-  color: #0f172a;
+  color: #111111;
   padding: 7px 10px;
-  border-radius: 5px;
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
@@ -1544,10 +1676,9 @@ input, textarea, select {
 .tally-field input, .tally-field select {
   padding: 6px 8px;
   border: 1px solid #94a3b8;
-  border-radius: 4px;
   font-size: 12px;
   background: #ffffff;
-  color: #0f172a;
+  color: #111111;
 }
 .tally-table {
   width: 100%;
