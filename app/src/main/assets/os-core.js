@@ -1,115 +1,166 @@
 /* =========================================================
-   SmartPC - Authentic Windows 10 OS Core, Icons & Window Mgr
+   SmartPC - Authentic Windows 7 Aero (Win7 Simu OS Core)
    ========================================================= */
 (function () {
   "use strict";
 
   const STORAGE_KEYS = {
-    SETTINGS: "smartpc_settings_w10_v2",
+    SETTINGS: "smartpc_settings_w7_v3",
     FS: "smartpc_fs_v1"
   };
 
-  const WALLPAPERS = ["wp-win10", "wp-win10-light", "wp-blue", "wp-teal", "wp-dark"];
+  const WALLPAPERS = ["wp-win7", "wp-nature", "wp-sunset", "wp-night", "wp-classic"];
+  const AERO_COLORS = ["sky", "twilight", "sea", "leaf", "ruby", "graphite", "frost"];
 
   const DEFAULT_SETTINGS = {
     username: "SmartPC User",
     pin: "",
-    wallpaper: "wp-win10",
-    customWallpaper: ""
+    wallpaper: "wp-win7",
+    customWallpaper: "",
+    aero: "sky",
+    winstyle: "aero",
+    showGadgets: true
   };
 
   const SYSTEM_FOLDERS = [
-    { id: "desktop", name: "Desktop", iconKey: "files" },
+    { id: "computer", name: "Computer", iconKey: "files" },
+    { id: "desktop", name: "Desktop", iconKey: "folder" },
     { id: "documents", name: "Documents", iconKey: "folder" },
     { id: "downloads", name: "Downloads", iconKey: "folder" },
     { id: "pictures", name: "Pictures", iconKey: "file_img" },
     { id: "recycle", name: "Recycle Bin", iconKey: "recycle" }
   ];
 
-  const TASKBAR_PINNED = ["files", "excel", "tally", "typing"];
+  const TASKBAR_PINNED = ["files", "excel", "tally", "typing", "media"];
+  const START_PINNED_ORDER = [
+    "excel",
+    "tally",
+    "typing",
+    "notepad",
+    "calculator",
+    "paint",
+    "media",
+    "sticky",
+    "cmd"
+  ];
 
-  /* ================= AUTHENTIC WINDOWS 10 SVG ICONS ================= */
+  /* ================= AUTHENTIC WINDOWS 7 SVG ICONS ================= */
   const ICON_SVGS = {
     files:
       '<svg viewBox="0 0 36 36" aria-hidden="true">' +
-      '<rect x="3" y="5" width="30" height="20" rx="1.5" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.5"/>' +
-      '<rect x="5" y="7" width="26" height="16" fill="#0078d7"/>' +
-      '<polygon points="5,23 19,11 31,23" fill="#28a8ea" opacity="0.65"/>' +
+      '<rect x="3" y="4" width="30" height="21" rx="2" fill="#1e3a5f" stroke="#dceeff" stroke-width="1.4"/>' +
+      '<rect x="5" y="6" width="26" height="17" fill="#1a8cff"/>' +
+      '<path d="M5,19 C13,13 22,17 31,10 L31,23 L5,23 Z" fill="#6bd6ff" opacity="0.55"/>' +
       '<rect x="14" y="25" width="8" height="4" fill="#94a3b8"/>' +
-      '<rect x="10" y="29" width="16" height="2.5" rx="1" fill="#e2e8f0"/>' +
+      '<ellipse cx="18" cy="30.5" rx="9" ry="2.2" fill="#e2e8f0" stroke="#64748b" stroke-width="0.8"/>' +
+      "</svg>",
+
+    drive:
+      '<svg viewBox="0 0 36 36" aria-hidden="true">' +
+      '<path d="M5,19 L10,11 L26,11 L31,19 Z" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2"/>' +
+      '<rect x="5" y="19" width="26" height="9" rx="1.5" fill="#e2e8f0" stroke="#475569" stroke-width="1.3"/>' +
+      '<rect x="8" y="22.5" width="10" height="2.2" fill="#1d70b8"/>' +
+      '<circle cx="27" cy="23.5" r="1.5" fill="#22c55e"/>' +
       "</svg>",
 
     recycle:
       '<svg viewBox="0 0 36 36" aria-hidden="true">' +
-      '<path d="M9,10 L27,10 L25,31 L11,31 Z" fill="#dbeafe" fill-opacity="0.88" stroke="#64748b" stroke-width="1.5"/>' +
-      '<rect x="7" y="7" width="22" height="3.2" rx="1" fill="#94a3b8" stroke="#475569" stroke-width="1"/>' +
-      '<rect x="14" y="4.5" width="8" height="2.5" rx="1" fill="#64748b"/>' +
-      '<line x1="14" y1="13" x2="14.6" y2="28" stroke="#64748b" stroke-width="1.3"/>' +
-      '<line x1="18" y1="13" x2="18" y2="28" stroke="#64748b" stroke-width="1.3"/>' +
-      '<line x1="22" y1="13" x2="21.4" y2="28" stroke="#64748b" stroke-width="1.3"/>' +
+      '<path d="M9,9 L27,9 L24.5,31 L11.5,31 Z" fill="#e0f2fe" fill-opacity="0.85" stroke="#64748b" stroke-width="1.4"/>' +
+      '<ellipse cx="18" cy="9" rx="9.5" ry="2.5" fill="#bae6fd" stroke="#475569" stroke-width="1.1"/>' +
+      '<line x1="14" y1="12.5" x2="14.7" y2="28.5" stroke="#64748b" stroke-width="1.2"/>' +
+      '<line x1="18" y1="12.5" x2="18" y2="28.5" stroke="#64748b" stroke-width="1.2"/>' +
+      '<line x1="22" y1="12.5" x2="21.3" y2="28.5" stroke="#64748b" stroke-width="1.2"/>' +
       "</svg>",
 
     notepad:
       '<svg viewBox="0 0 36 36" aria-hidden="true">' +
-      '<rect x="7" y="5" width="22" height="27" rx="1" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>' +
-      '<rect x="7" y="5" width="22" height="6" fill="#0078d7"/>' +
-      '<circle cx="11.5" cy="5.5" r="1.4" fill="#cbd5e1"/>' +
-      '<circle cx="18" cy="5.5" r="1.4" fill="#cbd5e1"/>' +
-      '<circle cx="24.5" cy="5.5" r="1.4" fill="#cbd5e1"/>' +
-      '<line x1="11" y1="15.5" x2="25" y2="15.5" stroke="#94a3b8" stroke-width="1.5"/>' +
-      '<line x1="11" y1="20" x2="25" y2="20" stroke="#94a3b8" stroke-width="1.5"/>' +
-      '<line x1="11" y1="24.5" x2="21" y2="24.5" stroke="#94a3b8" stroke-width="1.5"/>' +
+      '<rect x="7" y="5" width="22" height="27" rx="1.5" fill="#ffffff" stroke="#5b7a99" stroke-width="1.3"/>' +
+      '<rect x="7" y="5" width="22" height="6" fill="#2b88d8"/>' +
+      '<circle cx="11.5" cy="5.5" r="1.4" fill="#e2e8f0"/>' +
+      '<circle cx="18" cy="5.5" r="1.4" fill="#e2e8f0"/>' +
+      '<circle cx="24.5" cy="5.5" r="1.4" fill="#e2e8f0"/>' +
+      '<line x1="10.5" y1="15.5" x2="25.5" y2="15.5" stroke="#94a3b8" stroke-width="1.4"/>' +
+      '<line x1="10.5" y1="20" x2="25.5" y2="20" stroke="#94a3b8" stroke-width="1.4"/>' +
+      '<line x1="10.5" y1="24.5" x2="21" y2="24.5" stroke="#94a3b8" stroke-width="1.4"/>' +
       "</svg>",
 
     calculator:
       '<svg viewBox="0 0 36 36" aria-hidden="true">' +
-      '<rect x="7" y="4" width="22" height="28" rx="1.5" fill="#1e293b" stroke="#94a3b8" stroke-width="1.4"/>' +
-      '<rect x="10" y="7" width="16" height="6" fill="#bae6fd"/>' +
-      '<rect x="10" y="15.5" width="4" height="3.5" fill="#e2e8f0"/>' +
-      '<rect x="16" y="15.5" width="4" height="3.5" fill="#e2e8f0"/>' +
-      '<rect x="22" y="15.5" width="4" height="3.5" fill="#38bdf8"/>' +
-      '<rect x="10" y="20.5" width="4" height="3.5" fill="#e2e8f0"/>' +
-      '<rect x="16" y="20.5" width="4" height="3.5" fill="#e2e8f0"/>' +
-      '<rect x="22" y="20.5" width="4" height="3.5" fill="#38bdf8"/>' +
-      '<rect x="10" y="25.5" width="10" height="3.5" fill="#e2e8f0"/>' +
-      '<rect x="22" y="25.5" width="4" height="3.5" fill="#0078d7"/>' +
+      '<rect x="7" y="4" width="22" height="28" rx="2.5" fill="#cbdcf0" stroke="#486a8f" stroke-width="1.4"/>' +
+      '<rect x="10" y="7" width="16" height="6.5" rx="1" fill="#e8f6ff" stroke="#7da2ce" stroke-width="1"/>' +
+      '<rect x="10" y="16" width="4" height="3.5" rx="0.6" fill="#ffffff" stroke="#7da2ce" stroke-width="0.7"/>' +
+      '<rect x="16" y="16" width="4" height="3.5" rx="0.6" fill="#ffffff" stroke="#7da2ce" stroke-width="0.7"/>' +
+      '<rect x="22" y="16" width="4" height="3.5" rx="0.6" fill="#93c5fd" stroke="#486a8f" stroke-width="0.7"/>' +
+      '<rect x="10" y="21" width="4" height="3.5" rx="0.6" fill="#ffffff" stroke="#7da2ce" stroke-width="0.7"/>' +
+      '<rect x="16" y="21" width="4" height="3.5" rx="0.6" fill="#ffffff" stroke="#7da2ce" stroke-width="0.7"/>' +
+      '<rect x="22" y="21" width="4" height="3.5" rx="0.6" fill="#93c5fd" stroke="#486a8f" stroke-width="0.7"/>' +
+      '<rect x="10" y="26" width="10" height="3.5" rx="0.6" fill="#ffffff" stroke="#7da2ce" stroke-width="0.7"/>' +
+      '<rect x="22" y="26" width="4" height="3.5" rx="0.6" fill="#f59e0b" stroke="#b45309" stroke-width="0.7"/>' +
       "</svg>",
 
     paint:
       '<svg viewBox="0 0 36 36" aria-hidden="true">' +
-      '<path d="M18,5 C10.5,5 5,10.5 5,17.5 C5,24.5 10.5,30 17.5,30 C20,30 21.5,28.5 21.5,26.8 C21.5,25.5 20.5,24.5 20.5,23.2 C20.5,21.8 21.8,21 23.5,21 L26,21 C29,21 31,18.8 31,15.8 C31,9.8 25.2,5 18,5 Z" fill="#fef3c7" stroke="#b45309" stroke-width="1.4"/>' +
+      '<path d="M18,5 C10.5,5 5,10.5 5,17.5 C5,24.5 10.5,30 17.5,30 C20,30 21.5,28.5 21.5,26.8 C21.5,25.5 20.5,24.5 20.5,23.2 C20.5,21.8 21.8,21 23.5,21 L26,21 C29,21 31,18.8 31,15.8 C31,9.8 25.2,5 18,5 Z" fill="#fffbeb" stroke="#b45309" stroke-width="1.3"/>' +
       '<circle cx="12" cy="14" r="2.3" fill="#ef4444"/>' +
       '<circle cx="17.5" cy="10.5" r="2.3" fill="#eab308"/>' +
       '<circle cx="23.5" cy="12.5" r="2.3" fill="#22c55e"/>' +
-      '<circle cx="11.5" cy="20.5" r="2.3" fill="#3b82f6"/>' +
+      '<circle cx="11.5" cy="20.5" r="2.3" fill="#2563eb"/>' +
       "</svg>",
 
     media:
       '<svg viewBox="0 0 36 36" aria-hidden="true">' +
-      '<circle cx="18" cy="18" r="13.5" fill="#0078d7" stroke="#bae6fd" stroke-width="1.5"/>' +
-      '<polygon points="14.5,11.5 26,18 14.5,24.5" fill="#ffffff"/>' +
+      '<circle cx="18" cy="18" r="14" fill="#1d70b8" stroke="#bae6fd" stroke-width="1.5"/>' +
+      '<circle cx="18" cy="18" r="10.5" fill="none" stroke="#ff9800" stroke-width="2.2" stroke-dasharray="20 8"/>' +
+      '<polygon points="15,12 25.5,18 15,24" fill="#ffffff"/>' +
       "</svg>",
 
     settings:
       '<svg viewBox="0 0 36 36" aria-hidden="true">' +
-      '<path d="M15.6,4 L20.4,4 L21.2,8.1 C22.3,8.5 23.3,9 24.2,9.7 L28.1,8.3 L30.5,12.5 L27.3,15.2 C27.5,16.1 27.6,17 27.6,18 C27.6,19 27.5,19.9 27.3,20.8 L30.5,23.5 L28.1,27.7 L24.2,26.3 C23.3,27 22.3,27.5 21.2,27.9 L20.4,32 L15.6,32 L14.8,27.9 C13.7,27.5 12.7,27 11.8,26.3 L7.9,27.7 L5.5,23.5 L8.7,20.8 C8.5,19.9 8.4,19 8.4,18 C8.4,17 8.5,16.1 8.7,15.2 L5.5,12.5 L7.9,8.3 L11.8,9.7 C12.7,9 13.7,8.5 14.8,8.1 Z" fill="#cbd5e1" stroke="#475569" stroke-width="1.3"/>' +
-      '<circle cx="18" cy="18" r="5" fill="#0078d7" stroke="#ffffff" stroke-width="1.5"/>' +
+      '<rect x="4" y="6" width="28" height="22" rx="2" fill="#e2effa" stroke="#3c7fb1" stroke-width="1.4"/>' +
+      '<rect x="4" y="6" width="28" height="5.5" fill="#1d70b8"/>' +
+      '<rect x="8" y="15" width="7" height="3.5" fill="#16a34a"/>' +
+      '<rect x="18" y="15" width="10" height="2" fill="#64748b"/>' +
+      '<rect x="8" y="21" width="7" height="3.5" fill="#ea580c"/>' +
+      '<rect x="18" y="21" width="10" height="2" fill="#64748b"/>' +
+      "</svg>",
+
+    personalize:
+      '<svg viewBox="0 0 36 36" aria-hidden="true">' +
+      '<rect x="4" y="6" width="24" height="18" rx="1.5" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="1.4"/>' +
+      '<polygon points="4,24 14,14 21,20 28,13 28,24" fill="#0369a1"/>' +
+      '<path d="M22,25 L31,16 L33,18 L24,27 Z" fill="#f59e0b" stroke="#78350f" stroke-width="0.8"/>' +
+      '<circle cx="21" cy="28" r="2.8" fill="#ef4444"/>' +
+      "</svg>",
+
+    cmd:
+      '<svg viewBox="0 0 36 36" aria-hidden="true">' +
+      '<rect x="4" y="6" width="28" height="24" rx="2" fill="#111111" stroke="#94a3b8" stroke-width="1.4"/>' +
+      '<rect x="4" y="6" width="28" height="5" fill="#3b82f6"/>' +
+      '<text x="8" y="22" fill="#f8fafc" font-family="Consolas,monospace" font-size="10" font-weight="700">C:\_</text>' +
+      "</svg>",
+
+    sticky:
+      '<svg viewBox="0 0 36 36" aria-hidden="true">' +
+      '<path d="M6,6 L30,6 L30,24 L24,30 L6,30 Z" fill="#fef08a" stroke="#ca8a04" stroke-width="1.3"/>' +
+      '<polygon points="24,24 30,24 24,30" fill="#eab308"/>' +
+      '<line x1="10" y1="13" x2="26" y2="13" stroke="#a16207" stroke-width="1.3"/>' +
+      '<line x1="10" y1="18" x2="24" y2="18" stroke="#a16207" stroke-width="1.3"/>' +
       "</svg>",
 
     excel:
       '<svg viewBox="0 0 36 36" aria-hidden="true">' +
-      '<rect x="11" y="5" width="20" height="26" rx="1" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>' +
+      '<rect x="11" y="5" width="20" height="26" rx="1.5" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>' +
       '<rect x="16" y="9" width="12" height="3" fill="#bbf7d0"/>' +
       '<rect x="16" y="14" width="12" height="3" fill="#dcfce7"/>' +
       '<rect x="16" y="19" width="12" height="3" fill="#bbf7d0"/>' +
       '<rect x="16" y="24" width="12" height="3" fill="#dcfce7"/>' +
-      '<rect x="4" y="8" width="16" height="20" rx="1" fill="#217346"/>' +
+      '<rect x="4" y="8" width="16" height="20" rx="1.5" fill="#217346"/>' +
       '<path d="M8.5,13 L15.5,23 M15.5,13 L8.5,23" stroke="#ffffff" stroke-width="2.6" stroke-linecap="square"/>' +
       "</svg>",
 
     tally:
       '<svg viewBox="0 0 36 36" aria-hidden="true">' +
-      '<rect x="5" y="5" width="26" height="26" rx="1.5" fill="#0d4a5a" stroke="#67e8f9" stroke-width="1.4"/>' +
+      '<rect x="5" y="5" width="26" height="26" rx="2" fill="#0d4a5a" stroke="#67e8f9" stroke-width="1.4"/>' +
       '<rect x="9" y="9" width="18" height="4" fill="#fde047"/>' +
       '<rect x="16" y="13" width="4" height="14" fill="#fde047"/>' +
       '<line x1="9" y1="27" x2="27" y2="27" stroke="#67e8f9" stroke-width="1.5"/>' +
@@ -117,7 +168,7 @@
 
     typing:
       '<svg viewBox="0 0 36 36" aria-hidden="true">' +
-      '<rect x="3" y="9" width="30" height="19" rx="1.5" fill="#1e293b" stroke="#e2e8f0" stroke-width="1.4"/>' +
+      '<rect x="3" y="9" width="30" height="19" rx="2" fill="#1e293b" stroke="#e2e8f0" stroke-width="1.4"/>' +
       '<rect x="6" y="12.5" width="4" height="3" fill="#f8fafc"/>' +
       '<rect x="11.5" y="12.5" width="4" height="3" fill="#f8fafc"/>' +
       '<rect x="17" y="12.5" width="4" height="3" fill="#f8fafc"/>' +
@@ -140,7 +191,7 @@
       '<svg viewBox="0 0 36 36" aria-hidden="true">' +
       '<path d="M8,4 L22,4 L28,10 L28,32 L8,32 Z" fill="#ffffff" stroke="#64748b" stroke-width="1.3"/>' +
       '<polygon points="22,4 22,10 28,10" fill="#cbd5e1"/>' +
-      '<line x1="12" y1="15" x2="24" y2="15" stroke="#0078d7" stroke-width="1.5"/>' +
+      '<line x1="12" y1="15" x2="24" y2="15" stroke="#1d70b8" stroke-width="1.5"/>' +
       '<line x1="12" y1="20" x2="24" y2="20" stroke="#94a3b8" stroke-width="1.5"/>' +
       '<line x1="12" y1="25" x2="20" y2="25" stroke="#94a3b8" stroke-width="1.5"/>' +
       "</svg>",
@@ -211,18 +262,17 @@
     return [
       {
         id: "file_welcome",
-        name: "Welcome_SmartPC.txt",
+        name: "Welcome_Win7.txt",
         type: "file",
         parentId: "documents",
         ext: "txt",
         content:
-          "Welcome to SmartPC - Windows 10 Edition!\n\n" +
-          "Aapke offline computer apps:\n" +
-          "1. SmartPC Excel - Formulas, GST billing aur CSV export\n" +
-          "2. SmartPC Tally - Company, Ledgers, Vouchers (F4-F9), GST Invoice, P&L aur Balance Sheet\n" +
-          "3. Sonma Typing - English & Hindi typing test, Live WPM aur Accuracy\n" +
-          "4. Windows 10 Tools - This PC, Recycle Bin, Notepad, Calculator, Paint, Media Player aur Settings\n\n" +
-          "Tip: OTG cable se USB Keyboard aur Mouse lagakar ise bilkul real Windows 10 PC ki tarah chalayein!",
+          "Welcome to SmartPC - Windows 7 Ultimate Edition!\n\n" +
+          "Aapke offline apps:\n" +
+          "1. SmartPC Excel - Formulas, GST Billing & CSV Export\n" +
+          "2. SmartPC Tally - Company, Ledgers, Vouchers (F4-F9), GST Invoice, P&L & Balance Sheet\n" +
+          "3. Sonma Typing - English & Hindi Typing Test, Live WPM & Accuracy\n" +
+          "4. Windows 7 Tools - Computer, Control Panel, Personalize (Aero Colors & Wallpapers), Command Prompt, Sticky Notes, Notepad, Calculator, Paint & Media Player",
         deletedFrom: null,
         updatedAt: t
       },
@@ -266,7 +316,8 @@
     zCounter: 20,
     calDate: new Date(),
     modalResolve: null,
-    fsListeners: []
+    fsListeners: [],
+    showingAllPrograms: false
   };
 
   if (!localStorage.getItem(STORAGE_KEYS.FS)) {
@@ -367,6 +418,9 @@
     getSystemFolders: function () {
       return SYSTEM_FOLDERS.slice();
     },
+    getAll: function () {
+      return state.fs.slice();
+    },
     list: function (parentId) {
       return state.fs
         .filter(function (item) {
@@ -382,11 +436,12 @@
     },
     createFolder: function (parentId, name) {
       const clean = String(name || "New Folder").trim() || "New Folder";
+      const target = parentId === "computer" ? "documents" : (parentId || "documents");
       const node = {
         id: uid("fld"),
         name: clean,
         type: "folder",
-        parentId: parentId || "documents",
+        parentId: target,
         ext: "",
         content: "",
         deletedFrom: null,
@@ -398,6 +453,7 @@
     },
     saveFile: function (parentId, name, content, existingId) {
       const clean = String(name || "Untitled.txt").trim() || "Untitled.txt";
+      const target = parentId === "computer" ? "documents" : (parentId || "documents");
       const dot = clean.lastIndexOf(".");
       const ext = dot > -1 ? clean.slice(dot + 1).toLowerCase() : "txt";
 
@@ -414,7 +470,7 @@
       }
 
       const same = state.fs.find(function (n) {
-        return n.parentId === (parentId || "documents") && n.type === "file" && n.name.toLowerCase() === clean.toLowerCase();
+        return n.parentId === target && n.type === "file" && n.name.toLowerCase() === clean.toLowerCase();
       });
       if (same) {
         same.content = String(content == null ? "" : content);
@@ -428,7 +484,7 @@
         id: uid("fil"),
         name: clean,
         type: "file",
-        parentId: parentId || "documents",
+        parentId: target,
         ext: ext,
         content: String(content == null ? "" : content),
         deletedFrom: null,
@@ -468,7 +524,7 @@
       if (!node || node.parentId !== "recycle") return false;
       const target = node.deletedFrom || "documents";
       const validParent =
-        SYSTEM_FOLDERS.some(function (f) { return f.id === target; }) ||
+        SYSTEM_FOLDERS.some(function (f) { return f.id === target && f.id !== "computer"; }) ||
         state.fs.some(function (f) { return f.id === target && f.type === "folder"; });
       node.parentId = validParent ? target : "documents";
       node.deletedFrom = null;
@@ -562,9 +618,11 @@
     }
   }
 
-  /* ================= SETTINGS & WALLPAPER ================= */
+  /* ================= SETTINGS, AERO & GADGETS ================= */
   function applySettings() {
-    document.body.setAttribute("data-wallpaper", state.settings.wallpaper || "wp-win10");
+    document.body.setAttribute("data-wallpaper", state.settings.wallpaper || "wp-win7");
+    document.body.setAttribute("data-aero", state.settings.aero || "sky");
+    document.body.setAttribute("data-winstyle", state.settings.winstyle || "aero");
 
     const desktop = document.getElementById("desktop");
     if (desktop) {
@@ -575,13 +633,16 @@
       }
     }
 
+    const gadgets = document.getElementById("desktop-gadgets");
+    if (gadgets) {
+      gadgets.classList.toggle("hidden", state.settings.showGadgets === false);
+    }
+
     const uname = state.settings.username || "SmartPC User";
     const sUser = document.getElementById("start-username");
     const lUser = document.getElementById("lock-username");
-    const railUser = document.getElementById("btn-rail-user");
     if (sUser) sUser.textContent = uname;
     if (lUser) lUser.textContent = uname;
-    if (railUser) railUser.title = uname;
   }
 
   function updateSettings(partial) {
@@ -597,6 +658,12 @@
     toast("Desktop background changed");
   }
 
+  function toggleGadgets(forceState) {
+    const next = typeof forceState === "boolean" ? forceState : state.settings.showGadgets === false;
+    updateSettings({ showGadgets: next });
+    toast(next ? "Desktop Gadgets shown" : "Desktop Gadgets hidden");
+  }
+
   /* ================= POPUPS & MENUS ================= */
   function closeAllPopups() {
     ["start-menu", "quick-panel", "calendar-popup", "context-menu", "power-flyout"].forEach(function (id) {
@@ -607,31 +674,24 @@
     if (startBtn) startBtn.classList.remove("active");
   }
 
-  function openStartMenu(keepSearch) {
-    closeAllPopups();
-    const menu = document.getElementById("start-menu");
-    const startBtn = document.getElementById("btn-start");
-    const search = document.getElementById("start-search");
-    if (menu) menu.classList.remove("hidden");
-    if (startBtn) startBtn.classList.add("active");
-    if (!keepSearch && search) {
-      search.value = "";
-      renderStartMenu("");
-    }
-  }
-
   function togglePopup(id) {
     const el = document.getElementById(id);
     if (!el) return;
     const wasHidden = el.classList.contains("hidden");
     closeAllPopups();
     if (wasHidden) {
+      el.classList.remove("hidden");
       if (id === "start-menu") {
-        openStartMenu(false);
-      } else {
-        el.classList.remove("hidden");
-        if (id === "calendar-popup") renderCalendar();
-        else if (id === "quick-panel") updateBattery();
+        const startBtn = document.getElementById("btn-start");
+        if (startBtn) startBtn.classList.add("active");
+        state.showingAllPrograms = false;
+        const search = document.getElementById("start-search");
+        if (search) search.value = "";
+        renderStartMenu("");
+      } else if (id === "calendar-popup") {
+        renderCalendar();
+      } else if (id === "quick-panel") {
+        updateBattery();
       }
     }
   }
@@ -690,91 +750,114 @@
     });
   }
 
+  function makeStartProgBtn(iconKey, label, onClick) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "w7-prog-item";
+    btn.innerHTML =
+      '<span class="w7-prog-icon">' + getIconSvg(iconKey) + "</span>" +
+      "<span>" + escapeHtml(label) + "</span>";
+    btn.onclick = onClick;
+    return btn;
+  }
+
   function renderStartMenu(filterText) {
-    const allEl = document.getElementById("start-all");
-    const headingEl = document.getElementById("start-list-heading");
-    const officeTilesEl = document.getElementById("start-tiles-office");
-    const toolsTilesEl = document.getElementById("start-tiles-tools");
-    if (!allEl) return;
+    const pinnedEl = document.getElementById("start-pinned-list");
+    const allEl = document.getElementById("start-all-list");
+    const allBtn = document.getElementById("btn-all-programs");
+    const allLabel = document.getElementById("all-prog-label");
+    if (!pinnedEl || !allEl) return;
 
     const q = String(filterText || "").trim().toLowerCase();
-    if (headingEl) headingEl.textContent = q ? "Search Results" : "All Apps";
+    pinnedEl.innerHTML = "";
     allEl.innerHTML = "";
 
-    const matched = state.appOrder
+    if (q) {
+      pinnedEl.classList.remove("hidden");
+      allEl.classList.add("hidden");
+      if (allBtn) allBtn.classList.add("hidden");
+
+      const matchedApps = state.appOrder
+        .map(function (id) { return state.apps[id]; })
+        .filter(function (app) {
+          return app && (app.title.toLowerCase().includes(q) || (app.keywords || "").toLowerCase().includes(q));
+        });
+
+      const matchedFiles = state.fs.filter(function (node) {
+        return node.parentId !== "recycle" && node.name.toLowerCase().includes(q);
+      });
+
+      if (matchedApps.length === 0 && matchedFiles.length === 0) {
+        pinnedEl.innerHTML = '<div style="padding:10px;font-size:11.5px;color:#666666;">No items match your search.</div>';
+        return;
+      }
+
+      matchedApps.forEach(function (app) {
+        pinnedEl.appendChild(
+          makeStartProgBtn(app.id, app.title, function () {
+            closeAllPopups();
+            openApp(app.id);
+          })
+        );
+      });
+
+      matchedFiles.forEach(function (node) {
+        const key = node.type === "folder" ? "folder" : (node.ext === "csv" ? "file_csv" : "file_txt");
+        pinnedEl.appendChild(
+          makeStartProgBtn(key, node.name, function () {
+            closeAllPopups();
+            fsAPI.openNode(node);
+          })
+        );
+      });
+      return;
+    }
+
+    if (allBtn) allBtn.classList.remove("hidden");
+
+    // Populate Pinned Programs (Default Win7 Left Pane)
+    START_PINNED_ORDER.forEach(function (id) {
+      const app = state.apps[id];
+      if (!app) return;
+      pinnedEl.appendChild(
+        makeStartProgBtn(app.id, app.title, function () {
+          closeAllPopups();
+          openApp(app.id);
+        })
+      );
+    });
+
+    // Populate All Programs (Alphabetical)
+    const sortedApps = state.appOrder
       .map(function (id) { return state.apps[id]; })
-      .filter(function (app) {
-        if (!app) return false;
-        if (!q) return true;
-        return app.title.toLowerCase().includes(q) || (app.keywords || "").toLowerCase().includes(q);
-      })
-      .sort(function (a, b) {
-        return a.title.localeCompare(b.title);
-      });
+      .filter(Boolean)
+      .sort(function (a, b) { return a.title.localeCompare(b.title); });
 
-    if (matched.length === 0) {
-      allEl.innerHTML = '<div style="padding:10px 6px;font-size:11px;color:#999999;">No matching apps found.</div>';
-    } else {
-      matched.forEach(function (app) {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "start-list-item";
-        btn.innerHTML =
-          '<span class="start-list-icon">' + getIconSvg(app.id) + "</span>" +
-          "<span>" + escapeHtml(app.title) + "</span>";
-        btn.onclick = function () {
+    sortedApps.forEach(function (app) {
+      allEl.appendChild(
+        makeStartProgBtn(app.id, app.title, function () {
           closeAllPopups();
           openApp(app.id);
-        };
-        allEl.appendChild(btn);
-      });
+        })
+      );
+    });
+
+    pinnedEl.classList.toggle("hidden", state.showingAllPrograms);
+    allEl.classList.toggle("hidden", !state.showingAllPrograms);
+    if (allLabel) {
+      allLabel.textContent = state.showingAllPrograms ? "Back" : "All Programs";
     }
-
-    // Render authentic Windows 10 Metro Tiles
-    const officeDef = [
-      { id: "excel", bg: "#217346" },
-      { id: "tally", bg: "#0d4a5a" },
-      { id: "typing", bg: "#d83b01" },
-      { id: "files", bg: "#0078d7" },
-      { id: "notepad", bg: "#0063b1" },
-      { id: "calculator", bg: "#005a9e" }
-    ];
-    const toolsDef = [
-      { id: "paint", bg: "#881798" },
-      { id: "media", bg: "#5c2d91" },
-      { id: "settings", bg: "#0078d7" }
-    ];
-
-    function fillTiles(container, list) {
-      if (!container) return;
-      container.innerHTML = "";
-      list.forEach(function (t) {
-        const app = state.apps[t.id];
-        if (!app) return;
-        const tile = document.createElement("button");
-        tile.type = "button";
-        tile.className = "w10-tile";
-        tile.style.background = t.bg;
-        tile.innerHTML =
-          '<span class="w10-tile-icon">' + getIconSvg(app.id) + "</span>" +
-          '<span class="w10-tile-label">' + escapeHtml(app.shortTitle || app.title) + "</span>";
-        tile.onclick = function () {
-          closeAllPopups();
-          openApp(app.id);
-        };
-        container.appendChild(tile);
-      });
+    const arrow = allBtn ? allBtn.querySelector(".w7-all-arrow") : null;
+    if (arrow) {
+      arrow.innerHTML = state.showingAllPrograms ? "&#x25C2;" : "&#x25B8;";
     }
-
-    fillTiles(officeTilesEl, officeDef);
-    fillTiles(toolsTilesEl, toolsDef);
   }
 
   /* ================= WINDOW MANAGER ================= */
   function openApp(appId, launchParams) {
     const app = state.apps[appId];
     if (!app) {
-      toast("App not found: " + appId);
+      toast("Program not found: " + appId);
       return null;
     }
 
@@ -797,7 +880,7 @@
 
     const layer = document.getElementById("windows-layer");
     const layerW = layer.clientWidth || window.innerWidth;
-    const layerH = layer.clientHeight || (window.innerHeight - 40);
+    const layerH = layer.clientHeight || (window.innerHeight - 42);
 
     const winId = uid("win");
     const offset = (state.windowOrder.length % 5) * 18;
@@ -878,7 +961,7 @@
     setupDrag(titlebar, el, winObj);
     setupResize(el.querySelector(".win-resize-handle"), el, winObj);
 
-    if (app.defaultMaximized || layerH < 340) {
+    if (app.defaultMaximized || layerH < 330) {
       winObj.maximized = true;
       el.classList.add("maximized");
     }
@@ -893,7 +976,7 @@
       if (api && typeof api.onRelaunch === "function") winObj.onRelaunch = api.onRelaunch;
     } catch (err) {
       winObj.bodyEl.innerHTML =
-        '<div style="padding:16px;color:#d13438;">App load error: ' + escapeHtml(err.message) + "</div>";
+        '<div style="padding:16px;color:#c62828;">App load error: ' + escapeHtml(err.message) + "</div>";
     }
 
     return winId;
@@ -918,7 +1001,7 @@
       if (!dragging) return;
       const layer = document.getElementById("windows-layer");
       const maxL = (layer.clientWidth || window.innerWidth) - 80;
-      const maxT = (layer.clientHeight || window.innerHeight - 40) - 36;
+      const maxT = (layer.clientHeight || window.innerHeight - 42) - 34;
       const nl = Math.max(-winEl.offsetWidth + 80, Math.min(maxL, origL + (e.clientX - startX)));
       const nt = Math.max(0, Math.min(maxT, origT + (e.clientY - startY)));
       winEl.style.left = nl + "px";
@@ -1044,7 +1127,6 @@
 
     const renderedWinIds = new Set();
 
-    // 1. Pinned Windows 10 Taskbar Icons (Explorer, Excel, Tally, Typing)
     TASKBAR_PINNED.forEach(function (appId) {
       const app = state.apps[appId];
       if (!app) return;
@@ -1077,7 +1159,6 @@
       wrap.appendChild(btn);
     });
 
-    // 2. Other Running App Windows
     state.windowOrder.forEach(function (id) {
       if (renderedWinIds.has(id)) return;
       const w = state.windows[id];
@@ -1106,23 +1187,29 @@
     });
   }
 
-  /* ================= CLOCK, CALENDAR & BATTERY ================= */
+  /* ================= CLOCK, ANALOG GADGET, CALENDAR & BATTERY ================= */
   function updateClock() {
     const now = new Date();
     const hours = now.getHours();
-    const mins = String(now.getMinutes()).padStart(2, "0");
-    const secs = String(now.getSeconds()).padStart(2, "0");
+    const mins = now.getMinutes();
+    const secs = now.getSeconds();
+    const minsStr = String(mins).padStart(2, "0");
+    const secsStr = String(secs).padStart(2, "0");
     const ampm = hours >= 12 ? "PM" : "AM";
     const h12 = hours % 12 || 12;
 
-    const timeShort = h12 + ":" + mins + " " + ampm;
-    const time24 = String(hours).padStart(2, "0") + ":" + mins;
+    const timeShort = h12 + ":" + minsStr + " " + ampm;
     const dateShort = todayStr();
     const dateLong = now.toLocaleDateString("en-IN", {
       weekday: "long",
       day: "numeric",
       month: "long",
       year: "numeric"
+    });
+    const dateGadget = now.toLocaleDateString("en-IN", {
+      weekday: "short",
+      day: "numeric",
+      month: "short"
     });
 
     const elTrayClock = document.getElementById("tray-clock");
@@ -1131,13 +1218,26 @@
     const elLockDate = document.getElementById("lock-date");
     const elCalClock = document.getElementById("cal-clock-big");
     const elCalDate = document.getElementById("cal-date-big");
+    const elGDate = document.getElementById("gadget-date");
 
     if (elTrayClock) elTrayClock.textContent = timeShort;
     if (elTrayDate) elTrayDate.textContent = dateShort;
-    if (elLockTime) elLockTime.textContent = time24;
-    if (elLockDate) elLockDate.textContent = dateLong;
-    if (elCalClock) elCalClock.textContent = h12 + ":" + mins + ":" + secs + " " + ampm;
+    if (elLockTime) elLockTime.textContent = timeShort;
+    if (elLockDate) elLockDate.textContent = dateGadget;
+    if (elCalClock) elCalClock.textContent = h12 + ":" + minsStr + ":" + secsStr + " " + ampm;
     if (elCalDate) elCalDate.textContent = dateLong;
+    if (elGDate) elGDate.textContent = dateGadget;
+
+    // Live Analog Clock Gadget hands
+    const hrDeg = (hours % 12) * 30 + mins * 0.5;
+    const minDeg = mins * 6 + secs * 0.1;
+    const secDeg = secs * 6;
+    const hEl = document.getElementById("gadget-hour");
+    const mEl = document.getElementById("gadget-min");
+    const sEl = document.getElementById("gadget-sec");
+    if (hEl) hEl.setAttribute("transform", "rotate(" + hrDeg + " 50 50)");
+    if (mEl) mEl.setAttribute("transform", "rotate(" + minDeg + " 50 50)");
+    if (sEl) sEl.setAttribute("transform", "rotate(" + secDeg + " 50 50)");
   }
 
   function updateBattery() {
@@ -1150,8 +1250,12 @@
     const label = pct + "%";
     const tb = document.getElementById("tray-battery");
     const qb = document.getElementById("qp-battery");
+    const gb = document.getElementById("gadget-batt");
+    const gfill = document.getElementById("gadget-batt-fill");
     if (tb) tb.textContent = label;
     if (qb) qb.textContent = label;
+    if (gb) gb.textContent = label;
+    if (gfill) gfill.style.width = Math.max(5, Math.min(100, pct)) + "%";
   }
 
   function renderCalendar() {
@@ -1183,7 +1287,7 @@
     }
   }
 
-  /* ================= LOCK / RESTART / SHUTDOWN ================= */
+  /* ================= LOGON / LOCK / RESTART / SHUTDOWN ================= */
   function lockPC() {
     closeAllPopups();
     const ls = document.getElementById("lock-screen");
@@ -1223,7 +1327,7 @@
     boot.classList.remove("hidden", "fade-out");
     setTimeout(function () {
       location.reload();
-    }, 600);
+    }, 650);
   }
 
   function shutDownPC() {
@@ -1231,7 +1335,7 @@
     showModal({
       type: "confirm",
       title: "Shut down Windows",
-      message: "Kya aap SmartPC Windows 10 band karna chahte hain?",
+      message: "Kya aap SmartPC Windows 7 band karna chahte hain?",
       okText: "Shut down"
     }).then(function (ok) {
       if (!ok) return;
@@ -1249,10 +1353,10 @@
     const menu = document.getElementById("context-menu");
     if (!menu) return;
     menu.classList.remove("hidden");
-    const mw = menu.offsetWidth || 195;
-    const mh = menu.offsetHeight || 190;
+    const mw = menu.offsetWidth || 196;
+    const mh = menu.offsetHeight || 225;
     const left = Math.min(window.innerWidth - mw - 6, Math.max(6, x));
-    const top = Math.min(window.innerHeight - 40 - mh - 6, Math.max(6, y));
+    const top = Math.min(window.innerHeight - 42 - mh - 6, Math.max(6, y));
     menu.style.left = left + "px";
     menu.style.top = top + "px";
   }
@@ -1276,7 +1380,8 @@
 
     let pressTimer = null;
     desktop.addEventListener("touchstart", function (e) {
-      if (e.target.closest(".os-window") || e.target.closest(".taskbar") || e.target.closest(".desktop-icon")) return;
+      if (e.target.closest(".os-window") || e.target.closest(".taskbar") ||
+          e.target.closest(".desktop-icon") || e.target.closest(".w7-gadgets")) return;
       const touch = e.touches[0];
       if (!touch) return;
       pressTimer = setTimeout(function () {
@@ -1325,77 +1430,87 @@
               openApp("notepad", { fileId: node.id });
             }
           });
+        } else if (action === "toggle-gadgets") {
+          toggleGadgets();
         } else if (action === "next-wallpaper") {
           nextWallpaper();
-        } else if (action === "open-settings") {
+        } else if (action === "open-personalize") {
+          openApp("personalize");
+        } else if (action === "open-control") {
           openApp("settings");
         }
       };
     });
 
-    // Start Button & Taskbar Search Box
+    // Start Orb
     document.getElementById("btn-start").onclick = function (e) {
       e.stopPropagation();
       togglePopup("start-menu");
     };
 
+    // All Programs toggle
+    document.getElementById("btn-all-programs").onclick = function (e) {
+      e.stopPropagation();
+      state.showingAllPrograms = !state.showingAllPrograms;
+      renderStartMenu("");
+    };
+
+    // Start Menu Search
     const searchInput = document.getElementById("start-search");
     if (searchInput) {
-      searchInput.addEventListener("focus", function () {
-        openStartMenu(true);
-      });
       searchInput.addEventListener("input", function (e) {
-        const menu = document.getElementById("start-menu");
-        if (menu && menu.classList.contains("hidden")) {
-          openStartMenu(true);
-        }
         renderStartMenu(e.target.value);
       });
       searchInput.addEventListener("keydown", function (e) {
         if (e.key === "Enter") {
-          const firstItem = document.querySelector("#start-all .start-list-item");
-          if (firstItem) {
+          const first = document.querySelector("#start-pinned-list .w7-prog-item");
+          if (first) {
             e.preventDefault();
-            firstItem.click();
-            searchInput.blur();
+            first.click();
           }
         }
       });
     }
 
-    // Start Menu Left Rail Buttons
-    const railUser = document.getElementById("btn-rail-user");
-    const railFiles = document.getElementById("btn-rail-files");
-    const railSettings = document.getElementById("btn-rail-settings");
-    const railPower = document.getElementById("btn-rail-power");
-    const powerFlyout = document.getElementById("power-flyout");
-
-    if (railUser) {
-      railUser.onclick = function (e) {
-        e.stopPropagation();
-        if (powerFlyout) powerFlyout.classList.toggle("hidden");
-      };
-    }
-    if (railFiles) {
-      railFiles.onclick = function () {
+    // Start Menu Right Glass Places
+    document.querySelectorAll("[data-start-place]").forEach(function (btn) {
+      btn.onclick = function () {
+        const place = btn.getAttribute("data-start-place");
         closeAllPopups();
-        openApp("files", { folderId: "documents" });
+        if (place === "user") openApp("files", { folderId: "desktop" });
+        else if (place === "documents") openApp("files", { folderId: "documents" });
+        else if (place === "pictures") openApp("files", { folderId: "pictures" });
+        else if (place === "computer") openApp("files", { folderId: "computer" });
+        else if (place === "control") openApp("settings");
+        else if (place === "personalize") openApp("personalize");
+        else if (place === "cmd") openApp("cmd");
       };
-    }
-    if (railSettings) {
-      railSettings.onclick = function () {
-        closeAllPopups();
-        openApp("settings");
-      };
-    }
-    if (railPower) {
-      railPower.onclick = function (e) {
+    });
+
+    // Shut down split button & flyout
+    document.getElementById("btn-power-shutdown").onclick = shutDownPC;
+    document.getElementById("btn-power-arrow").onclick = function (e) {
+      e.stopPropagation();
+      const pf = document.getElementById("power-flyout");
+      if (pf) pf.classList.toggle("hidden");
+    };
+    document.getElementById("btn-power-lock").onclick = lockPC;
+    document.getElementById("btn-power-logoff").onclick = function () {
+      toast("Logging off...");
+      lockPC();
+    };
+    document.getElementById("btn-power-restart").onclick = restartPC;
+
+    // Gadget close button
+    const btnCloseGadgets = document.getElementById("btn-close-gadgets");
+    if (btnCloseGadgets) {
+      btnCloseGadgets.onclick = function (e) {
         e.stopPropagation();
-        if (powerFlyout) powerFlyout.classList.toggle("hidden");
+        toggleGadgets(false);
       };
     }
 
-    // Action Center, Clock & Show Desktop
+    // Tray buttons
     document.getElementById("btn-quick-panel").onclick = function (e) {
       e.stopPropagation();
       togglePopup("quick-panel");
@@ -1409,28 +1524,29 @@
       minimizeAllWindows();
     };
 
-    // Action Center Tiles
-    document.getElementById("qp-wallpaper").onclick = nextWallpaper;
-    document.getElementById("qp-settings").onclick = function () {
+    // Quick Panel buttons
+    document.getElementById("qp-personalize").onclick = function () {
+      closeAllPopups();
+      openApp("personalize");
+    };
+    document.getElementById("qp-control").onclick = function () {
       closeAllPopups();
       openApp("settings");
     };
-    document.getElementById("qp-lock").onclick = lockPC;
-    const qpShut = document.getElementById("qp-shutdown");
-    if (qpShut) qpShut.onclick = shutDownPC;
+    document.getElementById("qp-wallpaper").onclick = nextWallpaper;
+    document.getElementById("qp-gadgets").onclick = function () {
+      toggleGadgets();
+    };
 
-    // Power Flyout Actions
-    document.getElementById("btn-power-lock").onclick = lockPC;
-    document.getElementById("btn-power-restart").onclick = restartPC;
-    document.getElementById("btn-power-shutdown").onclick = shutDownPC;
-
-    // Lock Screen
+    // Lock Screen controls
     document.getElementById("btn-unlock").onclick = unlockPC;
     document.getElementById("lock-pin-input").addEventListener("keydown", function (e) {
       if (e.key === "Enter") unlockPC();
     });
+    const lockShut = document.getElementById("btn-lock-shutdown");
+    if (lockShut) lockShut.onclick = shutDownPC;
 
-    // Calendar Navigation
+    // Calendar navigation
     document.getElementById("cal-prev").onclick = function () {
       state.calDate = new Date(state.calDate.getFullYear(), state.calDate.getMonth() - 1, 1);
       renderCalendar();
@@ -1440,7 +1556,7 @@
       renderCalendar();
     };
 
-    // OTG Keyboard Global Forwarding
+    // OTG Keyboard forwarding
     window.addEventListener("keydown", function (e) {
       if (state.modalResolve) {
         if (e.key === "Escape") state.modalResolve();
@@ -1502,9 +1618,9 @@
           if (state.settings.pin) {
             lockPC();
           }
-        }, 380);
+        }, 400);
       }
-    }, 900);
+    }, 1050);
   }
 
   document.addEventListener("DOMContentLoaded", init);
@@ -1539,7 +1655,9 @@
     },
     updateSettings: updateSettings,
     wallpapers: WALLPAPERS,
+    aeroColors: AERO_COLORS,
     nextWallpaper: nextWallpaper,
+    toggleGadgets: toggleGadgets,
     lockPC: lockPC,
     restartPC: restartPC,
     shutDownPC: shutDownPC,
