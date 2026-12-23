@@ -1,6 +1,7 @@
 /* =========================================================
-   SmartPC - Windows 10 Built-in Apps
-   (This PC, Recycle Bin, Notepad, Calculator, Paint, Media, Settings)
+   SmartPC - Authentic Windows 7 Built-in Apps (Win7 Simu)
+   (Computer, Recycle Bin, Control Panel, Personalize, CMD,
+    Sticky Notes, Notepad, Calculator, Paint, Media Player)
    ========================================================= */
 (function () {
   "use strict";
@@ -8,44 +9,49 @@
   const OS = window.SmartPC;
   if (!OS) return;
 
-  function smallIcon(key) {
-    return '<span style="width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">' +
+  const STICKY_STORAGE_KEY = "smartpc_sticky_w7_v1";
+
+  function smallIcon(key, px) {
+    const s = px || 16;
+    return (
+      '<span style="width:' + s + "px;height:" + s + 'px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">' +
       OS.getIconSvg(key) +
-      "</span>";
+      "</span>"
+    );
   }
 
   /* =========================================================
-     1. THIS PC (FILE EXPLORER) & RECYCLE BIN
+     1. COMPUTER (WINDOWS 7 EXPLORER) & RECYCLE BIN
      ========================================================= */
   function mountFileManager(body, winObj, launchParams, defaultFolder) {
-    let currentFolder = (launchParams && launchParams.folderId) || defaultFolder || "documents";
+    let currentFolder = (launchParams && launchParams.folderId) || defaultFolder || "computer";
     let selectedId = null;
     let folderHistory = [];
 
     body.innerHTML =
       '<div class="app-toolbar">' +
       '  <button class="btn-secondary btn-sm" data-fm="up" type="button">&uarr; Up</button>' +
-      '  <div class="fm-path-bar" data-fm="path">This PC</div>' +
-      '  <button class="btn-primary btn-sm" data-fm="new-folder" type="button">+ New Folder</button>' +
-      '  <button class="btn-secondary btn-sm" data-fm="new-file" type="button">+ Text File</button>' +
+      '  <div class="fm-path-bar" data-fm="path">Computer</div>' +
+      '  <button class="btn-primary btn-sm" data-fm="new-folder" type="button">New folder</button>' +
+      '  <button class="btn-secondary btn-sm" data-fm="new-file" type="button">+ Text</button>' +
       '  <button class="btn-secondary btn-sm" data-fm="open" type="button">Open</button>' +
       '  <button class="btn-secondary btn-sm" data-fm="rename" type="button">Rename</button>' +
       '  <button class="btn-secondary btn-sm" data-fm="export" type="button">Export</button>' +
       '  <button class="btn-secondary btn-sm hidden" data-fm="restore" type="button">Restore</button>' +
       '  <button class="btn-danger btn-sm" data-fm="delete" type="button">Delete</button>' +
-      '  <button class="btn-danger btn-sm hidden" data-fm="empty" type="button">Empty Bin</button>' +
+      '  <button class="btn-danger btn-sm hidden" data-fm="empty" type="button">Empty Recycle Bin</button>' +
       "</div>" +
       '<div class="fm-layout">' +
       '  <div class="fm-sidebar" data-fm="sidebar"></div>' +
-      '  <div class="fm-content"><div class="fm-grid" data-fm="grid"></div></div>' +
+      '  <div class="fm-content" data-fm="content"></div>' +
       "</div>" +
       '<div class="app-statusbar">' +
       '  <span data-fm="count">0 items</span>' +
-      '  <span>Tap to select, tap again or click Open</span>' +
+      '  <span>SmartPC Windows 7 Explorer</span>' +
       "</div>";
 
     const sidebarEl = body.querySelector('[data-fm="sidebar"]');
-    const gridEl = body.querySelector('[data-fm="grid"]');
+    const contentEl = body.querySelector('[data-fm="content"]');
     const pathEl = body.querySelector('[data-fm="path"]');
     const countEl = body.querySelector('[data-fm="count"]');
     const btnNewFolder = body.querySelector('[data-fm="new-folder"]');
@@ -65,6 +71,8 @@
     }
 
     function getFullPath(id) {
+      if (id === "computer") return "Computer";
+      if (id === "recycle") return "Recycle Bin";
       const parts = [];
       let cur = id;
       let guard = 0;
@@ -80,7 +88,16 @@
         parts.unshift(node.name);
         cur = node.parentId;
       }
-      return "This PC > " + (parts.join(" > ") || "Documents");
+      return "Computer > Local Disk (C:) > " + (parts.join(" > ") || "Documents");
+    }
+
+    function navigateTo(folderId) {
+      if (folderId !== currentFolder) {
+        folderHistory.push(currentFolder);
+        currentFolder = folderId;
+        selectedId = null;
+        render();
+      }
     }
 
     function renderSidebar() {
@@ -89,7 +106,7 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "fm-side-btn" + (currentFolder === sf.id ? " active" : "");
-        btn.innerHTML = smallIcon(sf.iconKey || "folder") + "<span>" + OS.escapeHtml(sf.name) + "</span>";
+        btn.innerHTML = smallIcon(sf.iconKey || "folder", 16) + "<span>" + OS.escapeHtml(sf.name) + "</span>";
         btn.onclick = function () {
           folderHistory = [];
           currentFolder = sf.id;
@@ -100,30 +117,81 @@
       });
     }
 
+    function renderComputerRoot() {
+      const allFiles = OS.fs.getAll().filter(function (x) { return x.parentId !== "recycle"; });
+      const usedPct = Math.min(82, 24 + allFiles.length * 2);
+      const freeGB = (128 - (128 * usedPct) / 100).toFixed(1);
+
+      contentEl.innerHTML =
+        '<div class="w7-drive-section-title">Hard Disk Drives (2)</div>' +
+        '<div class="w7-drive-grid">' +
+        '  <div class="w7-drive-card" data-drive="documents">' +
+        '    <div style="width:40px;height:40px;flex-shrink:0;">' + OS.getIconSvg("drive") + "</div>" +
+        '    <div class="w7-drive-info">' +
+        '      <div class="w7-drive-name">Local Disk (C:)</div>' +
+        '      <div class="w7-drive-bar"><div class="w7-drive-fill" style="width:' + usedPct + '%"></div></div>' +
+        '      <div class="w7-drive-meta">' + freeGB + " GB free of 128 GB</div>" +
+        "    </div>" +
+        "  </div>" +
+        '  <div class="w7-drive-card" data-drive="downloads">' +
+        '    <div style="width:40px;height:40px;flex-shrink:0;">' + OS.getIconSvg("drive") + "</div>" +
+        '    <div class="w7-drive-info">' +
+        '      <div class="w7-drive-name">Data &amp; Export (D:)</div>' +
+        '      <div class="w7-drive-bar"><div class="w7-drive-fill" style="width:18%"></div></div>' +
+        '      <div class="w7-drive-meta">52.4 GB free of 64.0 GB</div>' +
+        "    </div>" +
+        "  </div>" +
+        "</div>" +
+        '<div class="w7-drive-section-title">Libraries &amp; Personal Folders</div>' +
+        '<div class="fm-grid">' +
+        '  <div class="fm-item" data-drive="documents"><div class="fm-item-icon">' + OS.getIconSvg("folder") + '</div><div class="fm-item-name">Documents</div></div>' +
+        '  <div class="fm-item" data-drive="desktop"><div class="fm-item-icon">' + OS.getIconSvg("folder") + '</div><div class="fm-item-name">Desktop</div></div>' +
+        '  <div class="fm-item" data-drive="pictures"><div class="fm-item-icon">' + OS.getIconSvg("file_img") + '</div><div class="fm-item-name">Pictures</div></div>' +
+        '  <div class="fm-item" data-drive="downloads"><div class="fm-item-icon">' + OS.getIconSvg("folder") + '</div><div class="fm-item-name">Downloads</div></div>' +
+        '  <div class="fm-item" data-drive="recycle"><div class="fm-item-icon">' + OS.getIconSvg("recycle") + '</div><div class="fm-item-name">Recycle Bin</div></div>' +
+        "</div>";
+
+      contentEl.querySelectorAll("[data-drive]").forEach(function (el) {
+        el.onclick = function () {
+          navigateTo(el.getAttribute("data-drive"));
+        };
+      });
+      countEl.textContent = "2 drives, 5 libraries | " + allFiles.length + " saved items";
+    }
+
     function render() {
+      const isComputer = currentFolder === "computer";
       const isRecycle = currentFolder === "recycle";
       renderSidebar();
       pathEl.textContent = getFullPath(currentFolder);
-      winObj.setTitle(isRecycle ? "Recycle Bin" : "File Explorer - " + getFolderName(currentFolder));
+      winObj.setTitle(isComputer ? "Computer" : isRecycle ? "Recycle Bin" : getFolderName(currentFolder));
 
-      btnNewFolder.classList.toggle("hidden", isRecycle);
-      btnNewFile.classList.toggle("hidden", isRecycle);
-      btnRename.classList.toggle("hidden", isRecycle);
-      btnExport.classList.toggle("hidden", isRecycle);
+      btnNewFolder.classList.toggle("hidden", isComputer || isRecycle);
+      btnNewFile.classList.toggle("hidden", isComputer || isRecycle);
+      btnOpen.classList.toggle("hidden", isComputer);
+      btnRename.classList.toggle("hidden", isComputer || isRecycle);
+      btnExport.classList.toggle("hidden", isComputer || isRecycle);
+      btnDelete.classList.toggle("hidden", isComputer);
       btnRestore.classList.toggle("hidden", !isRecycle);
       btnEmpty.classList.toggle("hidden", !isRecycle);
       btnDelete.textContent = isRecycle ? "Delete Forever" : "Delete";
+
+      if (isComputer) {
+        renderComputerRoot();
+        return;
+      }
 
       const items = OS.fs.list(currentFolder);
       if (selectedId && !items.some(function (x) { return x.id === selectedId; })) {
         selectedId = null;
       }
       countEl.textContent = items.length + (items.length === 1 ? " item" : " items");
-      gridEl.innerHTML = "";
+      contentEl.innerHTML = '<div class="fm-grid" data-fm="grid"></div>';
+      const gridEl = contentEl.querySelector('[data-fm="grid"]');
 
       if (items.length === 0) {
         gridEl.innerHTML =
-          '<div style="grid-column:1/-1;padding:26px;text-align:center;color:var(--win-muted);">' +
+          '<div style="grid-column:1/-1;padding:28px;text-align:center;color:var(--win-muted);">' +
           (isRecycle ? "Recycle Bin is empty." : "This folder is empty.") +
           "</div>";
         return;
@@ -168,14 +236,11 @@
       const node = OS.fs.getById(selectedId);
       if (!node) return;
       if (currentFolder === "recycle") {
-        OS.toast("Recycle Bin se open karne ke liye pehle Restore karein");
+        OS.toast("Recycle Bin se kholne ke liye pehle Restore karein");
         return;
       }
       if (node.type === "folder") {
-        folderHistory.push(currentFolder);
-        currentFolder = node.id;
-        selectedId = null;
-        render();
+        navigateTo(node.id);
       } else {
         OS.fs.openNode(node);
       }
@@ -191,9 +256,11 @@
       const curNode = OS.fs.getById(currentFolder);
       if (curNode && curNode.parentId) {
         currentFolder = curNode.parentId;
-        selectedId = null;
-        render();
+      } else {
+        currentFolder = "computer";
       }
+      selectedId = null;
+      render();
     };
 
     btnNewFolder.onclick = function () {
@@ -220,7 +287,7 @@
 
     btnRename.onclick = function () {
       if (!selectedId) {
-        OS.toast("Rename ke liye file/folder select karein");
+        OS.toast("Rename ke liye item select karein");
         return;
       }
       const node = OS.fs.getById(selectedId);
@@ -269,11 +336,11 @@
       const node = OS.fs.getById(selectedId);
       if (!node) return;
       if (currentFolder === "recycle") {
-        OS.confirm("Permanent Delete", '"' + node.name + '" ko hamesha ke liye delete karein?', "Delete").then(function (ok) {
+        OS.confirm("Delete Permanently", '"' + node.name + '" ko hamesha ke liye delete karein?', "Yes").then(function (ok) {
           if (ok) {
             OS.fs.deletePermanent(node.id);
             selectedId = null;
-            OS.toast("Permanently deleted");
+            OS.toast("Deleted permanently");
           }
         });
       } else {
@@ -289,7 +356,7 @@
         OS.toast("Recycle Bin is already empty");
         return;
       }
-      OS.confirm("Empty Recycle Bin", "Saari " + items.length + " files hamesha ke liye delete karein?", "Empty Bin").then(function (ok) {
+      OS.confirm("Empty Recycle Bin", "Saari " + items.length + " files hamesha ke liye delete karein?", "Yes").then(function (ok) {
         if (ok) {
           OS.fs.emptyRecycle();
           selectedId = null;
@@ -317,14 +384,14 @@
 
   OS.registerApp({
     id: "files",
-    title: "This PC",
-    shortTitle: "This PC",
-    keywords: "file explorer manager folder documents computer",
+    title: "Computer",
+    shortTitle: "Computer",
+    keywords: "my computer explorer drive c folder documents files",
     width: 660,
     height: 350,
     singleInstance: true,
     mount: function (body, winObj, params) {
-      return mountFileManager(body, winObj, params, "documents");
+      return mountFileManager(body, winObj, params, "computer");
     }
   });
 
@@ -415,7 +482,6 @@
       }
 
       ta.addEventListener("input", updateStatus);
-
       body.querySelector('[data-np="new"]').onclick = function () {
         currentFileId = null;
         currentFileName = "Untitled.txt";
@@ -453,7 +519,7 @@
   });
 
   /* =========================================================
-     3. WINDOWS 10 CALCULATOR
+     3. WINDOWS 7 CALCULATOR
      ========================================================= */
   OS.registerApp({
     id: "calculator",
@@ -468,12 +534,6 @@
       let operator = null;
       let resetNext = false;
 
-      const bsSvg =
-        '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;">' +
-        '<path d="M9,5 L21,5 L21,19 L9,19 L3,12 Z"/>' +
-        '<line x1="12" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="12" y2="15"/>' +
-        "</svg>";
-
       body.innerHTML =
         '<div class="calc-wrap">' +
         '  <div class="calc-display">' +
@@ -482,7 +542,7 @@
         "  </div>" +
         '  <div class="calc-grid">' +
         '    <button class="calc-btn fn" data-k="C" type="button">C</button>' +
-        '    <button class="calc-btn fn" data-k="BS" type="button" title="Backspace">' + bsSvg + "</button>" +
+        '    <button class="calc-btn fn" data-k="BS" type="button">&larr;</button>' +
         '    <button class="calc-btn op" data-k="%" type="button">%</button>' +
         '    <button class="calc-btn op" data-k="/" type="button">&divide;</button>' +
         '    <button class="calc-btn" data-k="7" type="button">7</button>' +
@@ -775,13 +835,13 @@
   });
 
   /* =========================================================
-     5. MEDIA PLAYER
+     5. WINDOWS MEDIA PLAYER
      ========================================================= */
   OS.registerApp({
     id: "media",
-    title: "Media Player",
-    shortTitle: "Media",
-    keywords: "music audio video photo gallery player",
+    title: "Windows Media Player",
+    shortTitle: "Media Player",
+    keywords: "music audio video photo gallery wmp player",
     width: 600,
     height: 350,
     mount: function (body, winObj, launchParams) {
@@ -790,10 +850,10 @@
       body.innerHTML =
         '<div class="app-toolbar">' +
         '  <label class="btn-primary btn-sm" style="cursor:pointer;">Open Audio / Video / Photo<input data-mp="file" type="file" accept="audio/*,video/*,image/*" class="hidden"></label>' +
-        '  <span data-mp="name" style="font-size:11px;color:var(--win-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">No file selected</span>' +
+        '  <span data-mp="name" style="font-size:11px;color:var(--win-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">No media loaded</span>' +
         "</div>" +
         '<div class="media-stage" data-mp="stage">' +
-        '  <div style="color:#a6a6a6;text-align:center;font-size:13px;">Upar button dabakar phone se koi bhi Audio, Video ya Photo chala sakte hain.</div>' +
+        '  <div style="color:#bfdbfe;text-align:center;font-size:13px;">Windows Media Player &mdash; Upar button se phone ka koi bhi Audio, Video ya Photo chalayein.</div>' +
         "</div>";
 
       const fileInput = body.querySelector('[data-mp="file"]');
@@ -810,7 +870,7 @@
       function showMedia(url, mime, title) {
         stageEl.innerHTML = "";
         nameEl.textContent = title || "Media";
-        winObj.setTitle("Media Player - " + (title || "Media"));
+        winObj.setTitle("Windows Media Player - " + (title || "Media"));
 
         if (mime.startsWith("video/")) {
           const v = document.createElement("video");
@@ -823,7 +883,7 @@
           box.style.textAlign = "center";
           box.style.color = "#ffffff";
           box.innerHTML =
-            '<div style="margin-bottom:10px;"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#4cc2ff" stroke-width="1.8"><path d="M9,18 V5 L21,3 V16"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>' +
+            '<div style="margin-bottom:10px;">' + smallIcon("media", 52) + "</div>" +
             '<div style="margin-bottom:12px;font-weight:600;">' + OS.escapeHtml(title) + "</div>";
           const a = document.createElement("audio");
           a.src = url;
@@ -860,87 +920,296 @@
   });
 
   /* =========================================================
-     6. WINDOWS 10 SETTINGS
+     6. STICKY NOTES (WIN7 ACCESSORY)
      ========================================================= */
   OS.registerApp({
-    id: "settings",
-    title: "Settings",
-    shortTitle: "Settings",
-    keywords: "control panel personalize wallpaper pin password reset",
-    width: 600,
-    height: 355,
-    singleInstance: true,
+    id: "sticky",
+    title: "Sticky Notes",
+    shortTitle: "Sticky Notes",
+    keywords: "sticky note yellow reminder memo",
+    width: 320,
+    height: 290,
     mount: function (body) {
-      const s = OS.getSettings();
+      const COLORS = [
+        { bg: "#fff799", bar: "#f5e663", name: "Yellow" },
+        { bg: "#cceeff", bar: "#99dbff", name: "Blue" },
+        { bg: "#d4f8c4", bar: "#aef095", name: "Green" },
+        { bg: "#ffd6e7", bar: "#ffb3d1", name: "Pink" }
+      ];
+      let saved = { text: "Welcome to Windows 7 Sticky Notes!\nYahaan apne roz ke kaam ya reminders likh sakte hain.", colorIdx: 0 };
+      try {
+        const raw = localStorage.getItem(STICKY_STORAGE_KEY);
+        if (raw) saved = Object.assign(saved, JSON.parse(raw));
+      } catch (e) {}
+
+      body.innerHTML =
+        '<div class="sticky-wrap" data-sn="wrap">' +
+        '  <div class="sticky-bar" data-sn="bar">' +
+        '    <span style="font-size:11px;font-weight:700;color:#444;">Sticky Note</span>' +
+        '    <div style="display:flex;gap:4px;" data-sn="colors"></div>' +
+        "  </div>" +
+        '  <textarea class="sticky-area" data-sn="area" placeholder="Take a note..."></textarea>' +
+        "</div>";
+
+      const wrap = body.querySelector('[data-sn="wrap"]');
+      const bar = body.querySelector('[data-sn="bar"]');
+      const area = body.querySelector('[data-sn="area"]');
+      const colorsWrap = body.querySelector('[data-sn="colors"]');
+
+      area.value = saved.text || "";
+
+      function saveSticky() {
+        try {
+          localStorage.setItem(STICKY_STORAGE_KEY, JSON.stringify({ text: area.value, colorIdx: saved.colorIdx }));
+        } catch (e) {}
+      }
+
+      function applyColor() {
+        const c = COLORS[saved.colorIdx] || COLORS[0];
+        wrap.style.background = c.bg;
+        bar.style.background = c.bar;
+      }
+
+      COLORS.forEach(function (c, idx) {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.title = c.name;
+        dot.style.cssText = "width:14px;height:14px;border:1px solid #666;border-radius:2px;cursor:pointer;background:" + c.bg;
+        dot.onclick = function () {
+          saved.colorIdx = idx;
+          applyColor();
+          saveSticky();
+        };
+        colorsWrap.appendChild(dot);
+      });
+
+      area.addEventListener("input", saveSticky);
+      applyColor();
+    }
+  });
+
+  /* =========================================================
+     7. COMMAND PROMPT (WINDOWS 7 CMD)
+     ========================================================= */
+  OS.registerApp({
+    id: "cmd",
+    title: "Command Prompt",
+    shortTitle: "CMD",
+    keywords: "command prompt cmd terminal dos console",
+    width: 600,
+    height: 340,
+    mount: function (body, winObj) {
+      const uname = (OS.getSettings().username || "SmartPC").replace(/\s+/g, "");
+      const promptPrefix = "C:\\Users\\" + uname + ">";
+
+      body.innerHTML =
+        '<div class="cmd-wrap">' +
+        '  <div class="cmd-output" data-cmd="out">Microsoft Windows [Version 6.1.7601]\nCopyright (c) SmartPC Win7 Simulator. All rights reserved.\n\nType "help" for available commands.\n</div>' +
+        '  <div class="cmd-input-line">' +
+        '    <span data-cmd="prompt">' + OS.escapeHtml(promptPrefix) + "</span>" +
+        '    <input class="cmd-input" data-cmd="in" type="text" autocomplete="off" spellcheck="false">' +
+        "  </div>" +
+        "</div>";
+
+      const outEl = body.querySelector('[data-cmd="out"]');
+      const inEl = body.querySelector('[data-cmd="in"]');
+
+      function printLine(txt) {
+        outEl.textContent += txt + "\n";
+        outEl.scrollTop = outEl.scrollHeight;
+      }
+
+      function runCmd(raw) {
+        const line = String(raw || "").trim();
+        printLine(promptPrefix + " " + line);
+        if (!line) return;
+
+        const parts = line.split(/\s+/);
+        const cmd = parts[0].toLowerCase();
+        const arg = parts.slice(1).join(" ");
+
+        if (cmd === "help") {
+          printLine(
+            "HELP        Show available commands\n" +
+            "DIR         List files in Documents\n" +
+            "CLS         Clear screen\n" +
+            "VER         Show Windows version\n" +
+            "DATE / TIME Show current date or time\n" +
+            "WHOAMI      Show current user\n" +
+            "ECHO <msg>  Print text\n" +
+            "Apps: EXCEL, TALLY, TYPING, CALC, NOTEPAD, PAINT, CONTROL, PERSONALIZE\n" +
+            "EXIT        Close Command Prompt"
+          );
+        } else if (cmd === "cls") {
+          outEl.textContent = "";
+        } else if (cmd === "ver") {
+          printLine("Microsoft Windows 7 Ultimate [Version 6.1.7601 - SmartPC Offline]");
+        } else if (cmd === "whoami") {
+          printLine("smartpc\\" + uname.toLowerCase());
+        } else if (cmd === "date") {
+          printLine("Current date: " + OS.todayStr());
+        } else if (cmd === "time") {
+          printLine("Current time: " + new Date().toLocaleTimeString("en-IN"));
+        } else if (cmd === "echo") {
+          printLine(arg);
+        } else if (cmd === "dir") {
+          const list = OS.fs.list("documents");
+          printLine(" Directory of C:\\Users\\" + uname + "\\Documents\n");
+          list.forEach(function (n) {
+            const tag = n.type === "folder" ? "<DIR>   " : "        ";
+            printLine(" " + n.updatedAt + "   " + tag + n.name);
+          });
+          printLine("               " + list.length + " item(s)");
+        } else if (cmd === "excel") {
+          OS.openApp("excel");
+        } else if (cmd === "tally") {
+          OS.openApp("tally");
+        } else if (cmd === "typing") {
+          OS.openApp("typing");
+        } else if (cmd === "calc") {
+          OS.openApp("calculator");
+        } else if (cmd === "notepad") {
+          OS.openApp("notepad");
+        } else if (cmd === "paint") {
+          OS.openApp("paint");
+        } else if (cmd === "control") {
+          OS.openApp("settings");
+        } else if (cmd === "personalize") {
+          OS.openApp("personalize");
+        } else if (cmd === "exit") {
+          OS.closeWindow(winObj.id);
+        } else {
+          printLine("'" + cmd + "' is not recognized as an internal or external command.");
+        }
+      }
+
+      inEl.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          const val = inEl.value;
+          inEl.value = "";
+          runCmd(val);
+        }
+      });
+
+      body.querySelector(".cmd-wrap").onclick = function () {
+        inEl.focus();
+      };
+      setTimeout(function () { inEl.focus(); }, 40);
+    }
+  });
+
+  /* =========================================================
+     8. PERSONALIZE (WIN7 SIMU THEMES, AERO COLORS & WALLPAPERS)
+     ========================================================= */
+  OS.registerApp({
+    id: "personalize",
+    title: "Personalize",
+    shortTitle: "Personalize",
+    keywords: "personalize theme aero color glass wallpaper background gadgets classic",
+    width: 630,
+    height: 365,
+    singleInstance: true,
+    hideOnDesktop: true,
+    mount: function (body) {
+      const AERO_SWATCHES = [
+        { id: "sky", label: "Sky (Default)", hex: "#5cb3f2" },
+        { id: "twilight", label: "Twilight Blue", hex: "#3862b8" },
+        { id: "sea", label: "Sea Teal", hex: "#2ea89c" },
+        { id: "leaf", label: "Leaf Green", hex: "#5db548" },
+        { id: "ruby", label: "Ruby Red", hex: "#cc4452" },
+        { id: "graphite", label: "Graphite", hex: "#646d78" },
+        { id: "frost", label: "Frost Glass", hex: "#c7e2f7" }
+      ];
 
       body.innerHTML =
         '<div class="set-scroll">' +
+        '  <div class="cp-header">Change the visuals and sounds on your computer</div>' +
+
         '  <div class="set-card">' +
-        '    <h4>Accounts &amp; Sign-in PIN</h4>' +
+        '    <h4>Windows 7 Themes (Aero &amp; Classic)</h4>' +
         '    <div class="set-row">' +
-        '      <input class="set-input" data-st="username" value="' + OS.escapeHtml(s.username) + '" placeholder="User Name">' +
-        '      <input class="set-input" data-st="pin" type="password" inputmode="numeric" maxlength="12" value="' + OS.escapeHtml(s.pin) + '" placeholder="PIN (Empty = No Lock)">' +
-        '      <button class="btn-primary btn-sm" data-st="save-user" type="button">Save Profile</button>' +
-        '      <button class="btn-secondary btn-sm" data-st="clear-pin" type="button">Remove PIN</button>' +
+        '      <button class="btn-secondary btn-sm" data-preset="aero-win7" type="button">Windows 7 Aero (Default)</button>' +
+        '      <button class="btn-secondary btn-sm" data-preset="aero-nature" type="button">Nature Aero</button>' +
+        '      <button class="btn-secondary btn-sm" data-preset="aero-sunset" type="button">Sunset Aero</button>' +
+        '      <button class="btn-secondary btn-sm" data-preset="aero-night" type="button">Midnight Aero</button>' +
+        '      <button class="btn-secondary btn-sm" data-preset="classic" type="button">Windows Classic</button>' +
         "    </div>" +
         "  </div>" +
 
         '  <div class="set-card">' +
-        '    <h4>Personalization &mdash; Desktop Background</h4>' +
+        '    <h4>Window Color &amp; Aero Glass</h4>' +
+        '    <div class="set-row" data-p="aero-row"></div>' +
+        "  </div>" +
+
+        '  <div class="set-card">' +
+        '    <h4>Desktop Background (Wallpapers)</h4>' +
         '    <div class="set-row">' +
-        '      <button class="btn-secondary btn-sm" data-st-wp="wp-win10" type="button">Windows 10 Hero</button>' +
-        '      <button class="btn-secondary btn-sm" data-st-wp="wp-win10-light" type="button">Windows 10 Light</button>' +
-        '      <button class="btn-secondary btn-sm" data-st-wp="wp-blue" type="button">Classic Blue</button>' +
-        '      <button class="btn-secondary btn-sm" data-st-wp="wp-teal" type="button">Deep Teal</button>' +
-        '      <button class="btn-secondary btn-sm" data-st-wp="wp-dark" type="button">Midnight Dark</button>' +
-        '      <label class="btn-primary btn-sm" style="cursor:pointer;">Browse Photo<input data-st="wp-file" type="file" accept="image/*" class="hidden"></label>' +
+        '      <button class="btn-secondary btn-sm" data-wp="wp-win7" type="button">Windows 7 Harmony</button>' +
+        '      <button class="btn-secondary btn-sm" data-wp="wp-nature" type="button">Nature Hills</button>' +
+        '      <button class="btn-secondary btn-sm" data-wp="wp-sunset" type="button">Sunset Glow</button>' +
+        '      <button class="btn-secondary btn-sm" data-wp="wp-night" type="button">Night Blue</button>' +
+        '      <button class="btn-secondary btn-sm" data-wp="wp-classic" type="button">Classic Teal</button>' +
+        '      <label class="btn-primary btn-sm" style="cursor:pointer;">Browse Gallery Photo<input data-p="wp-file" type="file" accept="image/*" class="hidden"></label>' +
         "    </div>" +
         "  </div>" +
 
         '  <div class="set-card">' +
-        '    <h4>System &amp; Storage</h4>' +
-        '    <div style="font-size:12px;color:var(--win-muted);margin-bottom:8px;">SmartPC Windows 10 Edition &bull; Offline Android APK &bull; OTG Keyboard &amp; Mouse Ready</div>' +
+        '    <h4>Desktop Gadgets &amp; Control Panel</h4>' +
         '    <div class="set-row">' +
-        '      <button class="btn-secondary btn-sm" data-st="backup" type="button">Backup Data (.json)</button>' +
-        '      <button class="btn-danger btn-sm" data-st="reset" type="button">Reset This PC</button>' +
+        '      <button class="btn-secondary btn-sm" data-p="gadgets" type="button">Toggle Clock &amp; Battery Gadgets</button>' +
+        '      <button class="btn-secondary btn-sm" data-p="control" type="button">Open Control Panel</button>' +
         "    </div>" +
         "  </div>" +
         "</div>";
 
-      const unameInput = body.querySelector('[data-st="username"]');
-      const pinInput = body.querySelector('[data-st="pin"]');
+      const aeroRow = body.querySelector('[data-p="aero-row"]');
 
-      function highlightActive() {
+      function renderUI() {
         const cur = OS.getSettings();
-        body.querySelectorAll("[data-st-wp]").forEach(function (b) {
-          const active = !cur.customWallpaper && b.getAttribute("data-st-wp") === cur.wallpaper;
+        aeroRow.innerHTML = "";
+        AERO_SWATCHES.forEach(function (sw) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.title = sw.label;
+          b.className = "pers-swatch" + (cur.aero === sw.id && cur.winstyle !== "classic" ? " active" : "");
+          b.style.background = sw.hex;
+          b.onclick = function () {
+            OS.updateSettings({ aero: sw.id, winstyle: "aero" });
+            renderUI();
+            OS.toast("Aero color: " + sw.label);
+          };
+          aeroRow.appendChild(b);
+        });
+
+        body.querySelectorAll("[data-wp]").forEach(function (b) {
+          const active = !cur.customWallpaper && b.getAttribute("data-wp") === cur.wallpaper;
           b.className = active ? "btn-primary btn-sm" : "btn-secondary btn-sm";
         });
       }
 
-      body.querySelector('[data-st="save-user"]').onclick = function () {
-        OS.updateSettings({
-          username: unameInput.value.trim() || "SmartPC User",
-          pin: pinInput.value.trim()
-        });
-        OS.toast("Profile aur PIN save ho gaya");
-      };
-
-      body.querySelector('[data-st="clear-pin"]').onclick = function () {
-        pinInput.value = "";
-        OS.updateSettings({ pin: "" });
-        OS.toast("Lock Screen PIN removed");
-      };
-
-      body.querySelectorAll("[data-st-wp]").forEach(function (b) {
+      body.querySelectorAll("[data-preset]").forEach(function (b) {
         b.onclick = function () {
-          OS.updateSettings({ wallpaper: b.getAttribute("data-st-wp"), customWallpaper: "" });
-          highlightActive();
-          OS.toast("Desktop background updated");
+          const p = b.getAttribute("data-preset");
+          if (p === "aero-win7") OS.updateSettings({ winstyle: "aero", aero: "sky", wallpaper: "wp-win7", customWallpaper: "" });
+          else if (p === "aero-nature") OS.updateSettings({ winstyle: "aero", aero: "leaf", wallpaper: "wp-nature", customWallpaper: "" });
+          else if (p === "aero-sunset") OS.updateSettings({ winstyle: "aero", aero: "ruby", wallpaper: "wp-sunset", customWallpaper: "" });
+          else if (p === "aero-night") OS.updateSettings({ winstyle: "aero", aero: "twilight", wallpaper: "wp-night", customWallpaper: "" });
+          else if (p === "classic") OS.updateSettings({ winstyle: "classic", wallpaper: "wp-classic", customWallpaper: "" });
+          renderUI();
+          OS.toast("Theme applied");
         };
       });
 
-      body.querySelector('[data-st="wp-file"]').onchange = function (e) {
+      body.querySelectorAll("[data-wp]").forEach(function (b) {
+        b.onclick = function () {
+          OS.updateSettings({ wallpaper: b.getAttribute("data-wp"), customWallpaper: "" });
+          renderUI();
+          OS.toast("Wallpaper changed");
+        };
+      });
+
+      body.querySelector('[data-p="wp-file"]').onchange = function (e) {
         const f = e.target.files && e.target.files[0];
         if (!f) return;
         const reader = new FileReader();
@@ -953,34 +1222,165 @@
             c.width = Math.round(img.width * scale);
             c.height = Math.round(img.height * scale);
             c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-            const dataUrl = c.toDataURL("image/jpeg", 0.78);
-            OS.updateSettings({ customWallpaper: dataUrl });
-            highlightActive();
-            OS.toast("Custom wallpaper set");
+            OS.updateSettings({ customWallpaper: c.toDataURL("image/jpeg", 0.78) });
+            renderUI();
+            OS.toast("Custom desktop background set");
           };
           img.src = reader.result;
         };
         reader.readAsDataURL(f);
       };
 
-      body.querySelector('[data-st="backup"]').onclick = function () {
-        const dump = {};
-        for (let i = 0; i < localStorage.length; i++) {
-          const k = localStorage.key(i);
-          if (k && k.startsWith("smartpc_")) {
-            dump[k] = localStorage.getItem(k);
-          }
+      body.querySelector('[data-p="gadgets"]').onclick = function () {
+        OS.toggleGadgets();
+      };
+      body.querySelector('[data-p="control"]').onclick = function () {
+        OS.openApp("settings");
+      };
+
+      renderUI();
+    }
+  });
+
+  /* =========================================================
+     9. CONTROL PANEL (AUTHENTIC WINDOWS 7 CONTROL PANEL)
+     ========================================================= */
+  OS.registerApp({
+    id: "settings",
+    title: "Control Panel",
+    shortTitle: "Control Panel",
+    keywords: "control panel settings user account password pin system backup reset",
+    width: 630,
+    height: 365,
+    singleInstance: true,
+    mount: function (body) {
+      let tab = "home"; // home | user | system
+
+      function renderCP() {
+        const s = OS.getSettings();
+
+        if (tab === "home") {
+          body.innerHTML =
+            '<div class="set-scroll">' +
+            '  <div class="cp-header">Adjust your computer\'s settings</div>' +
+            '  <div class="cp-grid">' +
+            '    <button class="cp-item" data-cp="personalize" type="button">' +
+            smallIcon("personalize", 32) +
+            '      <div><div class="cp-item-title">Appearance and Personalization</div><div class="cp-item-desc">Change Windows 7 theme, Aero glass colors, wallpaper &amp; gadgets</div></div>' +
+            "    </button>" +
+            '    <button class="cp-item" data-cp="user" type="button">' +
+            smallIcon("settings", 32) +
+            '      <div><div class="cp-item-title">User Accounts &amp; Logon PIN</div><div class="cp-item-desc">Change account name, create or remove Windows logon password</div></div>' +
+            "    </button>" +
+            '    <button class="cp-item" data-cp="system" type="button">' +
+            smallIcon("files", 32) +
+            '      <div><div class="cp-item-title">System and Security</div><div class="cp-item-desc">View Windows 7 system info, backup data &amp; reset simulator</div></div>' +
+            "    </button>" +
+            '    <button class="cp-item" data-cp="gadgets" type="button">' +
+            smallIcon("sticky", 32) +
+            '      <div><div class="cp-item-title">Desktop Gadgets</div><div class="cp-item-desc">Show or hide Windows 7 Analog Clock &amp; Battery meter</div></div>' +
+            "    </button>" +
+            '    <button class="cp-item" data-cp="programs" type="button">' +
+            smallIcon("excel", 32) +
+            '      <div><div class="cp-item-title">Office &amp; Accounting Suite</div><div class="cp-item-desc">Quick launch Excel, Tally GST &amp; Sonma Typing</div></div>' +
+            "    </button>" +
+            '    <button class="cp-item" data-cp="cmd" type="button">' +
+            smallIcon("cmd", 32) +
+            '      <div><div class="cp-item-title">Administrative Tools (CMD)</div><div class="cp-item-desc">Open Windows 7 Command Prompt console</div></div>' +
+            "    </button>" +
+            "  </div>" +
+            "</div>";
+
+          body.querySelector('[data-cp="personalize"]').onclick = function () { OS.openApp("personalize"); };
+          body.querySelector('[data-cp="user"]').onclick = function () { tab = "user"; renderCP(); };
+          body.querySelector('[data-cp="system"]').onclick = function () { tab = "system"; renderCP(); };
+          body.querySelector('[data-cp="gadgets"]').onclick = function () { OS.toggleGadgets(); };
+          body.querySelector('[data-cp="programs"]').onclick = function () {
+            OS.toast("Desktop ya Start Menu se Excel, Tally ya Sonma Typing kholein");
+          };
+          body.querySelector('[data-cp="cmd"]').onclick = function () { OS.openApp("cmd"); };
+          return;
         }
-        OS.downloadText("SmartPC_Backup_" + Date.now() + ".json", JSON.stringify(dump, null, 2), "application/json");
-      };
 
-      body.querySelector('[data-st="reset"]').onclick = function () {
-        OS.confirm("Reset This PC", "Kya aap SmartPC ka saara data (Files, Excel, Tally, Typing history) reset karna chahte hain?", "Reset").then(function (ok) {
-          if (ok) OS.resetAllData();
-        });
-      };
+        if (tab === "user") {
+          body.innerHTML =
+            '<div class="app-toolbar"><button class="btn-secondary btn-sm" data-cp="back" type="button">&larr; Control Panel Home</button><strong>User Accounts</strong></div>' +
+            '<div class="set-scroll">' +
+            '  <div class="set-card">' +
+            '    <h4>Change Account Name &amp; Logon Password / PIN</h4>' +
+            '    <div class="set-row">' +
+            '      <input class="set-input" data-st="username" value="' + OS.escapeHtml(s.username) + '" placeholder="Account Name">' +
+            '      <input class="set-input" data-st="pin" type="password" inputmode="numeric" maxlength="12" value="' + OS.escapeHtml(s.pin) + '" placeholder="PIN (Khali = No Lock)">' +
+            '      <button class="btn-primary btn-sm" data-st="save-user" type="button">Apply Changes</button>' +
+            '      <button class="btn-secondary btn-sm" data-st="clear-pin" type="button">Remove Password</button>' +
+            '      <button class="btn-secondary btn-sm" data-st="test-lock" type="button">Test Logon Screen</button>' +
+            "    </div>" +
+            "  </div>" +
+            "</div>";
 
-      highlightActive();
+          body.querySelector('[data-cp="back"]').onclick = function () { tab = "home"; renderCP(); };
+          const unameIn = body.querySelector('[data-st="username"]');
+          const pinIn = body.querySelector('[data-st="pin"]');
+
+          body.querySelector('[data-st="save-user"]').onclick = function () {
+            OS.updateSettings({
+              username: unameIn.value.trim() || "SmartPC User",
+              pin: pinIn.value.trim()
+            });
+            OS.toast("User account updated");
+          };
+          body.querySelector('[data-st="clear-pin"]').onclick = function () {
+            pinIn.value = "";
+            OS.updateSettings({ pin: "" });
+            OS.toast("Logon password removed");
+          };
+          body.querySelector('[data-st="test-lock"]').onclick = function () {
+            OS.lockPC();
+          };
+          return;
+        }
+
+        // System & Security tab
+        body.innerHTML =
+          '<div class="app-toolbar"><button class="btn-secondary btn-sm" data-cp="back" type="button">&larr; Control Panel Home</button><strong>System and Security</strong></div>' +
+          '<div class="set-scroll">' +
+          '  <div class="set-card">' +
+          '    <h4>Windows Edition &amp; System Properties</h4>' +
+          '    <div style="font-size:12px;line-height:1.7;">' +
+          '      <div><strong>Edition:</strong> Windows 7 Ultimate (SmartPC Win7 Simulator)</div>' +
+          '      <div><strong>Installed Office Apps:</strong> SmartPC Excel, SmartPC Tally GST, Sonma Typing</div>' +
+          '      <div><strong>Hardware Support:</strong> 100% Offline APK &bull; OTG USB Keyboard &amp; Mouse Ready</div>' +
+          '      <div><strong>Export Folder:</strong> Phone Storage / Downloads / SmartPC</div>' +
+          "    </div>" +
+          "  </div>" +
+          '  <div class="set-card">' +
+          '    <h4>Backup and Restore</h4>' +
+          '    <div class="set-row">' +
+          '      <button class="btn-primary btn-sm" data-st="backup" type="button">Backup All Data (.json)</button>' +
+          '      <button class="btn-danger btn-sm" data-st="reset" type="button">Factory Reset SmartPC</button>' +
+          "    </div>" +
+          "  </div>" +
+          "</div>";
+
+        body.querySelector('[data-cp="back"]').onclick = function () { tab = "home"; renderCP(); };
+        body.querySelector('[data-st="backup"]').onclick = function () {
+          const dump = {};
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (k && k.startsWith("smartpc_")) {
+              dump[k] = localStorage.getItem(k);
+            }
+          }
+          OS.downloadText("SmartPC_Win7_Backup_" + Date.now() + ".json", JSON.stringify(dump, null, 2), "application/json");
+        };
+        body.querySelector('[data-st="reset"]').onclick = function () {
+          OS.confirm("Factory Reset", "Kya aap SmartPC ka saara data (Files, Excel, Tally, Typing history) reset karna chahte hain?", "Reset").then(function (ok) {
+            if (ok) OS.resetAllData();
+          });
+        };
+      }
+
+      renderCP();
     }
   });
 })();
